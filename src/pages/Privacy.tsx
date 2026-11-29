@@ -12,7 +12,7 @@ import { CONTACT_EMAIL } from '../lib/site';
  */
 export function Privacy() {
   return (
-    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: November 28, 2026">
+    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: November 29, 2026">
       <p>
         WindoM is a Chrome extension that replaces your new tab page with a personal productivity dashboard. This policy
         explains exactly what data we collect, what stays entirely on your device, and how we use it. We do not
@@ -146,13 +146,44 @@ export function Privacy() {
       </p>
       <h2>Spotify integration (optional)</h2>
       <p>
-        <strong>Playing a link, without an account.</strong> If you paste a Spotify link into WindoM's settings, the new
-        tab shows Spotify's own embedded player for it. The link is stored only on your device. While the player is
-        shown, your browser connects directly to Spotify, which receives your IP address and browser details, may use
-        cookies, and knows if you are signed in to Spotify. Spotify handles that under its{' '}
+        Parts marked <strong>version 1.10</strong> describe the next release, which is not in the Chrome Web Store yet.
+      </p>
+      <h3>Without an account or sign-in</h3>
+      <p>
+        <strong>Spotify&apos;s embedded player.</strong> If you paste a Spotify link into WindoM&apos;s settings, or
+        (version 1.10) pick a playlist in the music library, the new tab shows Spotify&apos;s own embedded player for
+        it. Your choice is stored only on your device. While the player is shown, your browser connects directly to
+        Spotify, which receives your IP address and browser details, may use cookies, and knows if you are signed in to
+        Spotify. Spotify handles that under its{' '}
         <a href="https://www.spotify.com/legal/privacy-policy/">privacy policy</a>. WindoM receives nothing from it
         except whether it is playing, which stays in your browser. Remove the player in settings to stop this.
       </p>
+      <p>
+        <strong>The music library (version 1.10).</strong> The extension contains a list of playlist identifiers. While
+        the library is open, your browser asks <code>open.spotify.com</code>, without cookies, for the name of each
+        playlist as it comes into view, and loads its cover from Spotify&apos;s image servers. Spotify therefore
+        receives your IP address and browser details, and which playlists were looked up. Nothing goes to WindoM.
+      </p>
+      <h3>Signing in on this device (version 1.10)</h3>
+      <p>
+        You can sign in to your own Spotify app without a WindoM account. The sign-in tokens, your Client ID and the
+        place playback reached (playlist, track and position) are then stored only in this browser (
+        <code>chrome.storage.local</code>, which the extension does not encrypt). Your browser talks to Spotify directly
+        and WindoM&apos;s servers receive none of it. WindoM reads what is playing, your Spotify devices and your most
+        played tracks, and sends the playback commands you give. Signing out, or resetting WindoM&apos;s settings,
+        removes all of it from the browser at once.
+      </p>
+      <p>
+        <strong>Playing inside WindoM (Premium).</strong> If you turn this on, Spotify also asks you to approve the{' '}
+        <code>streaming</code>, <code>user-read-email</code> and <code>user-read-private</code> permissions, which its
+        player requires. WindoM does not read or store your email address. Because Chrome does not allow an extension to
+        run remote code, Spotify&apos;s player runs on a page of ours, <code>player.windom.app</code>, opened in a
+        hidden document of the extension when you press play. That page loads Spotify&apos;s player script from Spotify,
+        receives a short-lived Spotify access token from the extension, reports what is playing back to it, and stores
+        nothing. The page is hosted by Cloudflare, which receives your IP address and browser details when it loads;
+        Cloudflare also asks the browser to report to it if loading the page fails (Network Error Logging).
+      </p>
+      <h3>Connecting through a WindoM account</h3>
       <p>
         WindoM uses a <strong>Bring Your Own App (BYOA)</strong> model for Spotify. You register a free Spotify
         Developer app and provide its Client ID in WindoM's settings, so the access is granted to your own Spotify app,
@@ -282,6 +313,16 @@ export function Privacy() {
               <code>chrome.identity.launchWebAuthFlow</code>.
             </td>
           </tr>
+          <tr>
+            <td>
+              <code>offscreen</code>
+            </td>
+            <td>
+              Version 1.10. Keep Spotify music playing after the new tab is closed: a hidden document, created only when
+              you have turned on playback inside WindoM and press play. It frames <code>player.windom.app</code> and
+              nothing else.
+            </td>
+          </tr>
         </tbody>
       </table>
       <p>
@@ -289,8 +330,9 @@ export function Privacy() {
         the browser lets the extension call them) and runs a content script on web pages (<code>http</code> and{' '}
         <code>https</code>) so that the search overlay can be opened on top of the page you are viewing. That script
         draws the overlay and reads one thing from the page, whether its text direction is left-to-right or
-        right-to-left. It does not read, store or send the content of the pages you visit. WindoM loads no code from a
-        remote server: all of its code ships inside the extension package.
+        right-to-left. It does not read, store or send the content of the pages you visit. All code that runs in the
+        extension ships inside its package. Spotify&apos;s own player, where you use it, runs in a frame from another
+        site, which has no access to the extension.
       </p>
       <h2>Third-party APIs called directly by the extension</h2>
       <p>
@@ -392,6 +434,21 @@ export function Privacy() {
           </tr>
           <tr>
             <td>
+              <strong>Spotify</strong> (<code>open.spotify.com</code>, <code>accounts.spotify.com</code>,{' '}
+              <code>api.spotify.com</code> and Spotify&apos;s image and streaming servers)
+            </td>
+            <td>Playlist identifiers; in version 1.10, your sign-in and playback commands</td>
+            <td>The embedded player, the music library and sign-in on this device, as described under Spotify</td>
+          </tr>
+          <tr>
+            <td>
+              <strong>Spotify player page on Cloudflare</strong> (<code>player.windom.app</code>)
+            </td>
+            <td>Your IP address and browser details (version 1.10)</td>
+            <td>Run Spotify's player for playback inside WindoM</td>
+          </tr>
+          <tr>
+            <td>
               <strong>WindoM API on Fly.io</strong> (<code>windom-api.fly.dev</code>)
             </td>
             <td>Everything in the Account section, only if you sign in</td>
@@ -413,9 +470,9 @@ export function Privacy() {
         specific service.
       </p>
       <p>
-        Unsplash, Google, GitHub, Spotify, Open-Meteo, OpenStreetMap, ipapi.co, Yahoo, CoinGecko, DuckDuckGo, Fly.io and
-        Chrome are the names of their respective owners and are used here only to say which service is meant. WindoM is
-        an independent project and is not affiliated with, sponsored or endorsed by any of them.
+        Unsplash, Google, GitHub, Spotify, Open-Meteo, OpenStreetMap, ipapi.co, Yahoo, CoinGecko, DuckDuckGo, Fly.io,
+        Cloudflare and Chrome are the names of their respective owners and are used here only to say which service is
+        meant. WindoM is an independent project and is not affiliated with, sponsored or endorsed by any of them.
       </p>
       <h2>This website</h2>
       <p>
@@ -444,6 +501,10 @@ export function Privacy() {
           <tr>
             <td>Calendar, Spotify and GitHub results</td>
             <td>In server memory only, for between a few seconds and about three minutes</td>
+          </tr>
+          <tr>
+            <td>Spotify sign-in on this device (version 1.10)</td>
+            <td>In your browser until you sign out, reset settings or uninstall</td>
           </tr>
           <tr>
             <td>Server request logs and database backups</td>

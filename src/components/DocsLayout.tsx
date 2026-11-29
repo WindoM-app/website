@@ -80,7 +80,6 @@ const UI = {
   en: {
     home: 'Home',
     onPage: 'On this page',
-    sections: 'Sections of this page',
     more: 'More documentation',
     prev: 'Previous',
     next: 'Next',
@@ -98,7 +97,6 @@ const UI = {
   he: {
     home: 'דף הבית',
     onPage: 'בעמוד הזה',
-    sections: 'הסעיפים בעמוד הזה',
     more: 'תיעוד נוסף',
     prev: 'הקודם',
     next: 'הבא',
@@ -155,8 +153,7 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
     .find((pg) => pg.path === path);
   const currentGroup = current?.group;
 
-  /* Sidebar groups the reader has folded, and whether the current page's own
-     section list is open. Remembered (lib/navMemory): each docs page mounts its
+  /* Sidebar groups the reader has folded. Remembered (lib/navMemory): each docs page mounts its
      own layout, so state held here alone reset on every navigation and the whole
      menu jumped open. The first render reads only the in-visit cache, never
      storage, because on a hard load it is hydrating prerendered HTML with every
@@ -170,7 +167,6 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
        remembered state is rendered on the very first frame. */
     navMemory.loaded() ? resolveClosed(navMemory.snapshot(), groupNames, currentGroup) : new Set(),
   );
-  const [sectionsOpen, setSectionsOpen] = useState(() => navMemory.snapshot().sections);
 
   const toggleGroup = (name: string, index: number) => {
     const next = new Set(closedGroups);
@@ -179,10 +175,6 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
     setClosedGroups(next);
     navMemory.save({ closed: [...next] });
     if (opening) revealGroup(index);
-  };
-  const toggleSections = () => {
-    setSectionsOpen(!sectionsOpen);
-    navMemory.save({ sections: !sectionsOpen });
   };
   const { active, select } = useActiveHeading(headings.map((h) => h.id));
   /* A group opened near the foot of the sidebar grows below the fold. Once its
@@ -210,18 +202,7 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
   const railBar = useRef<HTMLDivElement>(null);
   useReadingProgress(railBar, headRef, proseRef, path);
   useKeepActiveInView(railList, 'a[aria-current="location"]', active);
-  useKeepActiveInView(navRef, '.docs-nav-sections a[aria-current="location"]', active);
 
-  /* The current page's own sections, for the sidebar. Only the h2s: the
-     sidebar is a map of the site, and a page's outline one level deep is as
-     far into a page as a map should go. Each h3 is folded into the section it
-     sits under, so the mark follows the reader through subsections too. */
-  const sections = headings.filter((h) => h.level === 2);
-  const activeIndex = headings.findIndex((h) => h.id === active);
-  const activeSection = headings
-    .slice(0, activeIndex + 1)
-    .filter((h) => h.level === 2)
-    .pop()?.id;
   const { prev, next } = docsNeighbours(path);
 
   /* A hard load: apply what was saved, before the first paint of this commit.
@@ -235,7 +216,6 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
     /* The default is written down the first time it is shown, so that moving to
        another group later opens that group without folding this one again. */
     if (saved.fresh || closed.size !== saved.closed.length) navMemory.save({ closed: [...closed] });
-    setSectionsOpen(saved.sections);
     // Once, on mount: the page-change case is the effect below.
   }, []);
 
@@ -402,9 +382,9 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
 
       <div className="docs-shell">
         {/* A tree. Each group label is a button (`aria-expanded`) that folds its
-            pages; the pages hang off a guide line, the current page carries the
-            accent bar on that line, and the current page's own sections have a
-            second chevron. Groups start open so the prerendered HTML lists every
+            pages; the pages hang off a guide line and the current page carries
+            the accent bar on that line. A page's own sections are listed only in
+            the rail on the other side. Groups start open so the prerendered HTML lists every
             page, and the group holding the current page reopens on navigation. */}
         <button
           type="button"
@@ -438,64 +418,18 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
               >
                 <div className="docs-collapse-inner">
                   <ul className="docs-nav-tree" id={`docs-nav-tree-${gi}`} aria-labelledby={`docs-nav-label-${gi}`}>
-                    {pages.map((page) => {
-                      const isCurrent = page.path === path;
-                      const nested = isCurrent && sections.length > 1;
-                      return (
-                        <li key={page.path} className={nested ? 'has-sections' : undefined}>
-                          <div className="docs-nav-row">
-                            <Link
-                              to={page.path}
-                              className={`docs-nav-link${isCurrent ? ' is-current' : ''}`}
-                              aria-current={isCurrent ? 'page' : undefined}
-                              viewTransition
-                            >
-                              {page.title}
-                            </Link>
-                            {nested && (
-                              <button
-                                type="button"
-                                className="docs-nav-expander"
-                                aria-expanded={sectionsOpen}
-                                aria-controls="docs-nav-sections"
-                                aria-label={t.sections}
-                                onClick={toggleSections}
-                              >
-                                <ChevronGlyph />
-                              </button>
-                            )}
-                          </div>
-                          {nested && (
-                            <div
-                              className="docs-collapse docs-nav-sections-wrap"
-                              data-open={sectionsOpen}
-                              inert={!sectionsOpen}
-                            >
-                              <div className="docs-collapse-inner">
-                                <ul
-                                  className="docs-nav-tree docs-nav-sections"
-                                  id="docs-nav-sections"
-                                  aria-label={t.sections}
-                                >
-                                  {sections.map((h) => (
-                                    <li key={h.id}>
-                                      <a
-                                        href={`#${h.id}`}
-                                        className={`docs-nav-link${h.id === activeSection ? ' is-active' : ''}`}
-                                        aria-current={h.id === activeSection ? 'location' : undefined}
-                                        onClick={() => select(h.id)}
-                                      >
-                                        {h.text}
-                                      </a>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-                          )}
-                        </li>
-                      );
-                    })}
+                    {pages.map((page) => (
+                      <li key={page.path}>
+                        <Link
+                          to={page.path}
+                          className={`docs-nav-link${page.path === path ? ' is-current' : ''}`}
+                          aria-current={page.path === path ? 'page' : undefined}
+                          viewTransition
+                        >
+                          {page.title}
+                        </Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>

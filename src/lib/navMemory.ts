@@ -8,10 +8,9 @@
  *
  *   closed    the groups the reader folded (by name: group names are already
  *             per language, so English and Hebrew do not share an entry)
- *   sections  whether the current page's own section list is open
  *   scroll    the sidebar's scroll position
  *
- * `closed` and `sections` are written to localStorage so they survive a visit
+ * `closed` is written to localStorage so it survives a visit
  * and a reload. `scroll` is not: it only matters between two pages of one
  * visit, and the sidebar scrolls the current page into view on arrival
  * anyway, so a position from last week would only be wrong.
@@ -32,7 +31,6 @@ export interface NavMemory {
   /** Nothing has been saved: the reader has never opened or closed a group, so the default applies
    *  (only the group holding the current page open). Never stored; read from the absence of `closed`. */
   fresh: boolean;
-  sections: boolean;
   scroll: number;
 }
 
@@ -41,7 +39,7 @@ export const NAV_KEY = 'windom-docs-nav';
 /** More groups than the docs will ever have; a bound on what a bad value can cost. */
 const MAX_CLOSED = 40;
 
-export const emptyNav = (): NavMemory => ({ closed: [], fresh: true, sections: true, scroll: 0 });
+export const emptyNav = (): NavMemory => ({ closed: [], fresh: true, scroll: 0 });
 
 /** Tolerant of anything: a value from an older build, or one edited by hand. */
 export function parseNav(raw: string | null | undefined): NavMemory {
@@ -62,11 +60,11 @@ export function parseNav(raw: string | null | undefined): NavMemory {
         MAX_CLOSED,
       )
     : [];
-  return { closed, fresh, sections: typeof v.sections === 'boolean' ? v.sections : true, scroll: 0 };
+  return { closed, fresh, scroll: 0 };
 }
 
 export function serializeNav(memory: NavMemory): string {
-  return JSON.stringify({ closed: memory.closed, sections: memory.sections });
+  return JSON.stringify({ closed: memory.closed });
 }
 
 /** The two methods used, so a test can hand in a plain object. */

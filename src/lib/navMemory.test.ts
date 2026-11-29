@@ -18,18 +18,18 @@ function fakeStorage(initial: Record<string, string> = {}): NavStorage & { data:
 describe('parseNav', () => {
   it('is empty for nothing, garbage, or the wrong shape', () => {
     for (const raw of [null, undefined, '', 'not json', '42', 'null', '"x"', '[]']) {
-      assert.deepEqual(parseNav(raw), { closed: [], fresh: true, sections: true, scroll: 0 }, String(raw));
+      assert.deepEqual(parseNav(raw), { closed: [], fresh: true, scroll: 0 }, String(raw));
     }
   });
 
   it('reads what serializeNav wrote', () => {
-    const m = { closed: ['Settings', 'Using WindoM'], fresh: false, sections: false, scroll: 0 };
+    const m = { closed: ['Settings', 'Using WindoM'], fresh: false, scroll: 0 };
     assert.deepEqual(parseNav(serializeNav(m)), m);
   });
 
   it('keeps only usable group names, once each', () => {
-    const raw = JSON.stringify({ closed: ['A', 'A', 3, null, '', 'B', {}], sections: 'yes' });
-    assert.deepEqual(parseNav(raw), { closed: ['A', 'B'], fresh: false, sections: true, scroll: 0 });
+    const raw = JSON.stringify({ closed: ['A', 'A', 3, null, '', 'B', {}] });
+    assert.deepEqual(parseNav(raw), { closed: ['A', 'B'], fresh: false, scroll: 0 });
   });
 
   it('bounds how many groups a bad value can carry', () => {
@@ -38,7 +38,7 @@ describe('parseNav', () => {
   });
 
   it('is fresh until a list of closed groups has been saved, even an empty one', () => {
-    assert.equal(parseNav(JSON.stringify({ sections: false })).fresh, true);
+    assert.equal(parseNav(JSON.stringify({ other: false })).fresh, true);
     assert.equal(parseNav(JSON.stringify({ closed: [] })).fresh, false);
   });
 
@@ -59,7 +59,7 @@ describe('createNavMemory', () => {
     const store = createNavMemory(() => null);
     store.load();
     assert.equal(store.snapshot().fresh, true);
-    store.save({ sections: false });
+    store.save({});
     assert.equal(store.snapshot().fresh, false);
   });
 
@@ -69,21 +69,20 @@ describe('createNavMemory', () => {
   });
 
   it('loads from storage once, then serves the cache', () => {
-    const s = fakeStorage({ [NAV_KEY]: JSON.stringify({ closed: ['A'], sections: false }) });
+    const s = fakeStorage({ [NAV_KEY]: JSON.stringify({ closed: ['A'] }) });
     const store = createNavMemory(() => s);
     assert.deepEqual(store.load().closed, ['A']);
     s.data[NAV_KEY] = JSON.stringify({ closed: ['Z'] });
     assert.deepEqual(store.load().closed, ['A'], 'second load must not re-read');
-    assert.equal(store.snapshot().sections, false);
   });
 
-  it('writes closed groups and the section state, and not the scroll position', () => {
+  it('writes closed groups, and not the scroll position', () => {
     const s = fakeStorage();
     const store = createNavMemory(() => s);
     store.load();
     store.setScroll(480);
-    store.save({ closed: ['A', 'B'], sections: false });
-    assert.deepEqual(JSON.parse(s.data[NAV_KEY] ?? 'null'), { closed: ['A', 'B'], sections: false });
+    store.save({ closed: ['A', 'B'] });
+    assert.deepEqual(JSON.parse(s.data[NAV_KEY] ?? 'null'), { closed: ['A', 'B'] });
     assert.equal(store.snapshot().scroll, 480, 'scroll stays in memory');
   });
 
@@ -91,8 +90,8 @@ describe('createNavMemory', () => {
     const store = createNavMemory(() => fakeStorage());
     store.load();
     store.save({ closed: ['A'] });
-    store.save({ sections: false });
-    assert.deepEqual(store.snapshot(), { closed: ['A'], fresh: false, sections: false, scroll: 0 });
+    store.save({});
+    assert.deepEqual(store.snapshot(), { closed: ['A'], fresh: false, scroll: 0 });
   });
 
   it('survives storage that throws, on read and on write', () => {
@@ -105,16 +104,16 @@ describe('createNavMemory', () => {
       },
     };
     const store = createNavMemory(() => broken);
-    assert.deepEqual(store.load(), { closed: [], fresh: true, sections: true, scroll: 0 });
+    assert.deepEqual(store.load(), { closed: [], fresh: true, scroll: 0 });
     store.save({ closed: ['A'] });
     assert.deepEqual(store.snapshot().closed, ['A'], 'still remembered for this visit');
   });
 
   it('survives having no storage at all, as in the prerender', () => {
     const store = createNavMemory(() => null);
-    assert.deepEqual(store.load(), { closed: [], fresh: true, sections: true, scroll: 0 });
-    store.save({ sections: false });
-    assert.equal(store.snapshot().sections, false);
+    assert.deepEqual(store.load(), { closed: [], fresh: true, scroll: 0 });
+    store.save({ closed: ['B'] });
+    assert.deepEqual(store.snapshot().closed, ['B']);
   });
 
   it('ignores a scroll position that is not a positive number', () => {

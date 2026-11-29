@@ -104,12 +104,6 @@
   border-inline-start: 1px solid var(--border);
 }
 
-.docs-nav-row {
-  display: flex;
-  align-items: center;
-  gap: var(--s-1);
-}
-
 .docs-nav-link,
 .docs-rail a {
   position: relative;
@@ -201,109 +195,16 @@
   font-size: 0.84rem;
 }
 
-/* ── The current page's sections ────────────────────────────────────────
-   Nested under the current page as a second level of the tree, with its own
-   guide line one step in - but only between 761px and 1280px, where the rail
-   is hidden. Wider, the rail already lists them beside the page, and the same
-   list twice on one screen would leave the reader wondering which is which;
-   narrower, the sidebar is a block above the article, and seventeen section
-   links there would push the article itself off the first screen.
-
-   The chevron is the tree's only control. It is a real button, with its own
-   hover surface and `aria-expanded`, beside the page link rather than part of
-   it - so the page name always navigates and the chevron always toggles. */
-
-.docs-nav-sections {
-  margin-block: 2px var(--s-1);
-  margin-inline-start: var(--s-3);
-  font-size: 0.8125rem;
-}
-
-.docs-nav-sections .docs-nav-link {
-  padding-block: 0.25rem;
-  color: var(--muted);
-}
-
-.docs-nav-sections .docs-nav-link.is-active {
-  color: var(--text);
-}
-
-.docs-nav-expander {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  background: none;
-  border: 1px solid transparent;
-  border-radius: var(--r-sm);
-  color: var(--muted-strong);
-  cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
-}
-
-.docs-nav-expander:hover {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--text);
-}
-
-.docs-nav-expander svg {
-  transition: transform var(--dur-fast) var(--ease);
-}
-
-/* Closed it points along the line of reading - right in English, left in
-   Hebrew; open it points down at the list it opened. */
-.docs[dir='rtl'] .docs-nav-expander svg {
-  transform: scaleX(-1);
-}
-
-.docs-nav-expander[aria-expanded='true'] svg,
-.docs[dir='rtl'] .docs-nav-expander[aria-expanded='true'] svg {
-  transform: rotate(90deg);
-}
-
-.docs-nav-expander,
-.docs-nav-sections-wrap {
-  display: none;
-}
-
-@media (min-width: 761px) and (max-width: 1280px) {
-  .docs-nav-expander {
-    display: inline-flex;
-  }
-
-  .docs-nav-sections-wrap {
-    display: grid;
-  }
-}
-
-@media (pointer: coarse) {
-  .docs-nav-expander {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
 /* ── The page ───────────────────────────────────────────────────────── */
 
 .docs-main {
   min-width: 0;
 }
 
-/* A readable measure without being a narrow ribbon. `ch` tracks the font, so
-   this stays right if the type scale changes. 82ch ran to roughly 100
-   characters a line in Inter (about 8px each at 16px, not the 10px a `ch`
-   suggests); 60ch lands near 74, the top of the 65-75 range readers are
-   known to cope with, and the width it gives up stays as margin. */
+/* The page takes the whole column between the two side panels. */
 .docs-main .prose,
 .docs-main .docs-head {
-  max-width: 60ch;
+  max-width: none;
 }
 
 .docs-head {
@@ -511,21 +412,22 @@
 
 /* ── Narrow ─────────────────────────────────────────────────────────── */
 
-/* The rail goes first: it duplicates headings the reader can already see by
-   scrolling, so it is the least costly thing to lose. */
+/* The rail is the only list of a page's sections, so the columns narrow
+   before it goes. */
 @media (max-width: 1280px) {
   .docs-shell {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr) 200px;
+    gap: var(--s-6);
+  }
+}
+
+@media (max-width: 960px) {
+  .docs-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
   }
 
   .docs-rail {
     display: none;
-  }
-}
-
-@media (max-width: 1100px) {
-  .docs-shell {
-    grid-template-columns: 220px minmax(0, 1fr);
   }
 }
 
@@ -737,15 +639,15 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 1281px) {
+@media (min-width: 961px) {
   .docs.is-collapsed .docs-shell {
     grid-template-columns: minmax(0, 1fr) 240px;
   }
 }
 
-@media (max-width: 1100px) {
+@media (min-width: 961px) and (max-width: 1280px) {
   .docs.is-collapsed .docs-shell {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 200px;
   }
 }
 
