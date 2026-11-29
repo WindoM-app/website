@@ -10,7 +10,50 @@ import { DocsLayout } from '../../components/DocsLayout';
  */
 export function Spotify() {
   return (
-    <DocsLayout path="/guide/spotify" eyebrow="User Guide" title="Connect Spotify">
+    <DocsLayout path="/guide/spotify" eyebrow="User Guide" title="Spotify">
+      <p>WindoM works with Spotify in three ways. Pick the one that fits you; you can add the others later.</p>
+      <div className="callout">
+        <strong>Version 1.10</strong> adds a music library and playback inside WindoM. It is not in the Chrome Web Store
+        yet. In version 1.9 you can play a pasted link, or connect through a WindoM account.
+      </div>
+      <h2>Play music without an account</h2>
+      <p>
+        <strong>Today (1.9):</strong> in Spotify, choose <strong>Share → Copy link</strong>, open WindoM Settings → Apps
+        → <strong>Spotify</strong>, paste it under <strong>Play a Spotify link</strong> and press{' '}
+        <strong>Show player</strong>.
+      </p>
+      <p>
+        <strong>From 1.10:</strong> press the music note beside the Spotify logo at the top of the new tab, choose a
+        kind of music and then a playlist. There are hundreds of ready-made playlists, and no links to paste.
+      </p>
+      <p>
+        Either way, Spotify&apos;s own player appears in the bottom corner: press play there. If you hear only a
+        preview, sign in at open.spotify.com in this browser. Spotify decides what plays.
+      </p>
+      <h2>Play inside WindoM with Premium (1.10)</h2>
+      <p>No WindoM account is needed. You need Spotify Premium and your own free Spotify app.</p>
+      <ol>
+        <li>
+          Open WindoM Settings → Apps → <strong>Spotify</strong> and press <strong>Set up Premium playback</strong>.
+        </li>
+        <li>
+          Press <strong>Open Spotify dashboard</strong> and create an app with <strong>Web API</strong> and{' '}
+          <strong>Web Playback SDK</strong>.
+        </li>
+        <li>
+          Copy the Redirect URI WindoM shows into your app&apos;s <strong>Redirect URIs</strong>, then save.
+        </li>
+        <li>
+          Paste your app&apos;s <strong>Client ID</strong>, press <strong>Connect and play</strong> and approve once.
+        </li>
+        <li>Pick a playlist from the music note, or press play in the dock.</li>
+      </ol>
+      <p>
+        Music keeps playing after you close the tab. After a pause, press play again and WindoM returns to where you
+        were. The speaker button moves music from another device into WindoM. Some of Spotify&apos;s playlists may not
+        play this way; the library then offers Spotify&apos;s corner player.
+      </p>
+      <h2>Connect through a WindoM account</h2>
       <p>
         Once connected, WindoM shows what is playing on Spotify in the top dock, with play/pause, previous and next
         buttons, and can list your top tracks in the sidebar. Because of how Spotify's API works, each user connects
@@ -24,7 +67,7 @@ export function Spotify() {
         through a shared WindoM app (which has quota limits and privacy implications), each user creates their own free
         app - you get full control and there are no limits to worry about.
       </div>
-      <h2>Before you start</h2>
+      <h3>Before you start</h3>
       <ul>
         <li>
           You need a WindoM account (see <Link to="/guide/account">on the account page</Link> - free, takes 1 minute)
@@ -35,7 +78,7 @@ export function Spotify() {
           required.
         </li>
       </ul>
-      <h2>Step 1 - Create a Spotify Developer app</h2>
+      <h3>Step 1 - Create a Spotify Developer app</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -73,7 +116,7 @@ export function Spotify() {
           </p>
         </div>
       </div>
-      <h2>Step 2 - Copy your Redirect URI from WindoM</h2>
+      <h3>Step 2 - Copy your Redirect URI from WindoM</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -94,7 +137,7 @@ export function Spotify() {
           </p>
         </div>
       </div>
-      <h2>Step 3 - Add the Redirect URI to your Spotify app</h2>
+      <h3>Step 3 - Add the Redirect URI to your Spotify app</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -121,7 +164,7 @@ export function Spotify() {
         <em>Invalid Client</em> error when you try to connect. The URI must match exactly - copy it using the button in
         WindoM, don't type it by hand.
       </div>
-      <h2>Step 4 - Copy your Client ID and connect</h2>
+      <h3>Step 4 - Copy your Client ID and connect</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -149,12 +192,12 @@ export function Spotify() {
           <p>You're connected. The now-playing card will appear in the top dock the next time you play a track.</p>
         </div>
       </div>
-      <h2>Top tracks</h2>
+      <h3>Top tracks</h3>
       <p>
         On the same Spotify card, turn on <strong>Show top tracks in sidebar</strong> to list your ten most-played
         tracks of the last few weeks in the sidebar. Each one links to the track on Spotify.
       </p>
-      <h2>Troubleshooting</h2>
+      <h3>Troubleshooting</h3>
       <div className="callout">
         <strong>Error: Invalid Client</strong> - the Client ID is wrong or the Redirect URI wasn't saved correctly in
         the Spotify dashboard. Double-check both. The Redirect URI must be copied from WindoM's Spotify card, not typed

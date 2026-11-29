@@ -10,7 +10,52 @@ import { DocsLayout } from '../../../components/DocsLayout';
  */
 export function Spotify() {
   return (
-    <DocsLayout path="/he/guide/spotify" eyebrow="מדריך למשתמש" title="חיבור Spotify" dir="rtl">
+    <DocsLayout path="/he/guide/spotify" eyebrow="מדריך למשתמש" title="Spotify" dir="rtl">
+      <p>WindoM עובד עם Spotify בשלוש דרכים. בוחרים את המתאימה, ואפשר להוסיף את האחרות בהמשך.</p>
+      <div className="callout">
+        <strong>גרסה 1.10</strong> מוסיפה ספריית מוזיקה והשמעה בתוך WindoM. היא עדיין אינה בחנות האינטרנט של Chrome.
+        בגרסה 1.9 אפשר להשמיע קישור שהודבק, או להתחבר דרך חשבון WindoM.
+      </div>
+      <h2>השמעה בלי חשבון</h2>
+      <p>
+        <strong>היום (1.9):</strong> ב-Spotify בוחרים <strong>Share → Copy link</strong>, פותחים ב-WindoM את Settings →
+        Apps → <strong>Spotify</strong>, מדביקים תחת <strong>Play a Spotify link</strong> ולוחצים{' '}
+        <strong>Show player</strong>.
+      </p>
+      <p>
+        <strong>מגרסה 1.10:</strong> לוחצים על תו המוזיקה שליד הלוגו של Spotify בראש הלשונית, בוחרים סוג מוזיקה ואז
+        פלייליסט. יש מאות פלייליסטים מוכנים, ואין צורך להדביק קישורים.
+      </p>
+      <p>
+        בשני המקרים הנגן של Spotify מופיע בפינה התחתונה, ושם לוחצים על ניגון. אם שומעים רק קטע לדוגמה, מתחברים
+        ב-open.spotify.com באותו דפדפן. Spotify מחליטה מה מתנגן.
+      </p>
+      <h2>השמעה בתוך WindoM עם Premium (1.10)</h2>
+      <p>לא צריך חשבון WindoM. צריך Spotify Premium ואפליקציית Spotify חינמית משלך.</p>
+      <ol>
+        <li>
+          פותחים ב-WindoM את Settings → Apps → <strong>Spotify</strong> ולוחצים <strong>Set up Premium playback</strong>
+          .
+        </li>
+        <li>
+          לוחצים <strong>Open Spotify dashboard</strong> ויוצרים אפליקציה עם <strong>Web API</strong> ו-
+          <strong>Web Playback SDK</strong>.
+        </li>
+        <li>
+          מעתיקים את ה-Redirect URI ש-WindoM מציג אל <strong>Redirect URIs</strong> באפליקציה, ושומרים.
+        </li>
+        <li>
+          מדביקים את ה-<strong>Client ID</strong> של האפליקציה, לוחצים <strong>Connect and play</strong> ומאשרים פעם
+          אחת.
+        </li>
+        <li>בוחרים פלייליסט דרך תו המוזיקה, או לוחצים על ניגון בדוק.</li>
+      </ol>
+      <p>
+        המוזיקה ממשיכה להתנגן גם אחרי סגירת הלשונית. אחרי השהיה לוחצים שוב על ניגון ו-WindoM חוזר לאותו מקום. כפתור
+        הרמקול מעביר מוזיקה ממכשיר אחר אל WindoM. ייתכן שחלק מהפלייליסטים של Spotify לא יתנגנו כך; במקרה כזה הספרייה
+        מציעה את הנגן של Spotify בפינה.
+      </p>
+      <h2>חיבור דרך חשבון WindoM</h2>
       <p>
         אחרי החיבור, WindoM מציג בדוק העליון מה מתנגן ב-Spotify, עם כפתורי נגינה/השהיה, הקודם והבא, ויכול להציג את
         השירים המובילים שלך בסרגל הצד. בגלל אופן הפעולה של ה-API של Spotify, כל משתמש מחבר אפליקציית Spotify Developer
@@ -23,7 +68,7 @@ export function Spotify() {
         משותפת (שיש לה מגבלות מכסה והשלכות פרטיות), כל משתמש יוצר אפליקציה חינמית משלו - השליטה מלאה ואין מגבלות לדאוג
         להן.
       </div>
-      <h2>לפני שמתחילים</h2>
+      <h3>לפני שמתחילים</h3>
       <ul>
         <li>
           צריך חשבון WindoM (ראו <Link to="/he/guide/account">בעמוד החשבון</Link> - חינמי, לוקח דקה)
@@ -33,7 +78,7 @@ export function Spotify() {
           בחשבון חינמי הכפתורים לא עושים כלום ו-WindoM מציין שנדרש Premium.
         </li>
       </ul>
-      <h2>שלב 1 - יצירת אפליקציית Spotify Developer</h2>
+      <h3>שלב 1 - יצירת אפליקציית Spotify Developer</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -71,7 +116,7 @@ export function Spotify() {
           </p>
         </div>
       </div>
-      <h2>שלב 2 - העתקת ה-Redirect URI מ-WindoM</h2>
+      <h3>שלב 2 - העתקת ה-Redirect URI מ-WindoM</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -91,7 +136,7 @@ export function Spotify() {
           </p>
         </div>
       </div>
-      <h2>שלב 3 - הוספת ה-Redirect URI לאפליקציית Spotify</h2>
+      <h3>שלב 3 - הוספת ה-Redirect URI לאפליקציית Spotify</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -117,7 +162,7 @@ export function Spotify() {
         <strong>קל לפספס את השלב הזה.</strong> בלי ה-Redirect URI תתקבל שגיאת <em>Invalid Client</em> בניסיון החיבור.
         ה-URI חייב להתאים בדיוק - מעתיקים אותו בכפתור שב-WindoM, לא מקלידים ידנית.
       </div>
-      <h2>שלב 4 - העתקת ה-Client ID וחיבור</h2>
+      <h3>שלב 4 - העתקת ה-Client ID וחיבור</h3>
       <div className="step">
         <div className="step-num">1</div>
         <div className="step-body">
@@ -145,12 +190,12 @@ export function Spotify() {
           <p>החיבור הושלם. כרטיס השיר הנוכחי יופיע בדוק העליון בפעם הבאה שמתנגן שיר.</p>
         </div>
       </div>
-      <h2>שירים מובילים</h2>
+      <h3>שירים מובילים</h3>
       <p>
         באותו כרטיס Spotify, מפעילים את <strong>Show top tracks in sidebar</strong> כדי להציג בסרגל הצד את עשרת השירים
         שהכי הושמעו בשבועות האחרונים. כל אחד מקשר לשיר ב-Spotify.
       </p>
-      <h2>פתרון בעיות</h2>
+      <h3>פתרון בעיות</h3>
       <div className="callout">
         <strong>שגיאה: Invalid Client</strong> - ה-Client ID שגוי או שה-Redirect URI לא נשמר כראוי ב-Spotify Developer
         Dashboard. כדאי לבדוק את שניהם שוב. את ה-Redirect URI מעתיקים מכרטיס Spotify ב-WindoM, לא מקלידים ידנית.

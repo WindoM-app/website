@@ -12,7 +12,7 @@ import { CONTACT_EMAIL } from '../../lib/site';
  */
 export function Terms() {
   return (
-    <DocsLayout path="/he/terms" eyebrow="משפטי" title="תנאי שימוש" subtitle="עודכן לאחרונה: 28 בנובמבר 2026" dir="rtl">
+    <DocsLayout path="/he/terms" eyebrow="משפטי" title="תנאי שימוש" subtitle="עודכן לאחרונה: 29 בנובמבר 2026" dir="rtl">
       <div className="callout">
         <strong>הנוסח המחייב הוא האנגלי.</strong> תרגום זה ניתן לנוחות הקריאה בלבד. במקרה של סתירה או אי-בהירות,{' '}
         <Link to="/terms">הנוסח האנגלי</Link> הוא הקובע.
@@ -89,7 +89,9 @@ export function Terms() {
         </li>
         <li>
           <strong>Spotify:</strong> החיבור ל-Spotify משתמש במודל Bring Your Own App (BYOA) - אתה רושם אפליקציית Spotify
-          Developer חינמית ומספק את ה-Client ID שלה. השימוש בממשק של Spotify כפוף ל
+          Developer חינמית ומספק את ה-Client ID שלה. החל מגרסה 1.10 אפשר גם להתחבר במכשיר בלי חשבון WindoM, להשמיע בתוך
+          WindoM עם Spotify Premium ולעיין בפלייליסטים מוכנים; הפלייליסטים, שמותיהם ותמונות העטיפה שייכים ל-Spotify
+          וליוצריהם. השימוש בממשק של Spotify כפוף ל
           <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">
             תנאי השימוש של Spotify
           </a>{' '}
