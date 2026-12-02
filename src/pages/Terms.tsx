@@ -92,9 +92,9 @@ export function Terms() {
         </li>
         <li>
           <strong>Spotify:</strong> The Spotify integration uses a Bring Your Own App (BYOA) model - you register a free
-          Spotify Developer app and provide its Client ID. From version 1.10 you can also sign in on your device without
-          a WindoM account, play inside WindoM with Spotify Premium, and browse ready-made playlists; playlists, names
-          and covers belong to Spotify and their creators. Use of Spotify's API is governed by{' '}
+          Spotify Developer app and provide its Client ID. You can also sign in on your device without a WindoM account,
+          play inside WindoM with Spotify Premium, and browse ready-made playlists; playlists, names and covers belong
+          to Spotify and their creators. Use of Spotify's API is governed by{' '}
           <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">
             Spotify's Terms of Service
           </a>{' '}
