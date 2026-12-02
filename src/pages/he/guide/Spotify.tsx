@@ -193,7 +193,8 @@ export function Spotify() {
       <h3>שירים מובילים</h3>
       <p>
         באותו כרטיס Spotify, מפעילים את <strong>Show top tracks in sidebar</strong> כדי להציג בסרגל הצד את עשרת השירים
-        שהכי הושמעו בשבועות האחרונים. כל אחד מקשר לשיר ב-Spotify.
+        שהכי הושמעו בשבועות האחרונים. כל אחד מקשר לשיר ב-Spotify. כדי להשאיר אותם בלשונית החדשה עצמה, מוסיפים את{' '}
+        <strong>Spotify top tracks</strong> לרשת; ראו <Link to="/he/guide/layout">סידור ווידג'טים</Link>.
       </p>
       <h3>פתרון בעיות</h3>
       <div className="callout">

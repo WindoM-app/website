@@ -31,6 +31,8 @@ import { Finance as FinanceGuide } from './pages/guide/Finance';
 import { Finance as FinanceGuideHe } from './pages/he/guide/Finance';
 import { Templates as TemplatesGuide } from './pages/guide/Templates';
 import { Templates as TemplatesGuideHe } from './pages/he/guide/Templates';
+import { Layout as LayoutGuide } from './pages/guide/Layout';
+import { Layout as LayoutGuideHe } from './pages/he/guide/Layout';
 import { Account as AccountGuide } from './pages/guide/Account';
 import { Account as AccountGuideHe } from './pages/he/guide/Account';
 import { Calendar as CalendarGuide } from './pages/guide/Calendar';
@@ -277,15 +279,27 @@ export const ROUTES: SiteRoute[] = [
     twinOf: '/guide/finance',
   },
   {
+    path: '/guide/layout',
+    group: 'Everyday panels',
+    blurb: 'Move, resize and pin widgets',
+    element: <LayoutGuide />,
+    locale: 'en',
+    title: 'Arranging Widgets',
+    headTitle: 'Arrange the Widgets on Your New Tab',
+    description:
+      'Move and resize the widgets on your WindoM new tab, pin sidebar sections and a search box to the grid, by mouse or keyboard.',
+    twinOf: '/guide/layout',
+  },
+  {
     path: '/guide/templates',
     group: 'Everyday panels',
-    blurb: 'Minimal, Deep Focus, Dashboard',
+    blurb: 'Ready-made layouts, and your own',
     element: <TemplatesGuide />,
     locale: 'en',
     title: 'Layout Templates',
     headTitle: 'Layout Templates: Minimal, Deep Focus, Dashboard',
     description:
-      'Preset arrangements for your WindoM new tab, such as Minimal, Deep Focus and Dashboard, and how to switch between them.',
+      'Ready-made layouts for your WindoM new tab, such as Minimal, Deep Focus and Dashboard, and how to save your own.',
     twinOf: '/guide/templates',
   },
   {
@@ -563,14 +577,27 @@ export const ROUTES: SiteRoute[] = [
     twinOf: '/guide/finance',
   },
   {
+    path: '/he/guide/layout',
+    group: 'פאנלים יומיומיים',
+    blurb: "הזזה, שינוי גודל והצמדה של ווידג'טים",
+    element: <LayoutGuideHe />,
+    locale: 'he',
+    title: "סידור ווידג'טים",
+    headTitle: "סידור הווידג'טים בלשונית החדשה",
+    description:
+      "הזזה ושינוי גודל של הווידג'טים בלשונית החדשה של WindoM, והצמדה של חלקי סרגל הצד ותיבת חיפוש לרשת, בעכבר או במקלדת.",
+    twinOf: '/guide/layout',
+  },
+  {
     path: '/he/guide/templates',
     group: 'פאנלים יומיומיים',
-    blurb: 'מינימלי, פוקוס עמוק, לוח מחוונים',
+    blurb: 'פריסות מוכנות, וגם משלכם',
     element: <TemplatesGuideHe />,
     locale: 'he',
     title: 'תבניות פריסה',
     headTitle: 'תבניות פריסה: מינימלי, פוקוס עמוק, לוח מחוונים',
-    description: 'סידורים מוכנים ללשונית החדשה של WindoM, כמו מינימלי, פוקוס עמוק ולוח מחוונים, ואיך עוברים ביניהם.',
+    description:
+      'פריסות מוכנות ללשונית החדשה של WindoM, כמו מינימלי, פוקוס עמוק ולוח מחוונים, ואיך שומרים פריסה משלכם.',
     twinOf: '/guide/templates',
   },
   {

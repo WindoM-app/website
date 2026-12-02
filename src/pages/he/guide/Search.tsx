@@ -239,6 +239,9 @@ export function Search() {
       <h2>עמודים קשורים</h2>
       <ul>
         <li>
+          <Link to="/he/guide/layout">סידור ווידג'טים</Link> - הוספת תיבת חיפוש ללשונית החדשה
+        </li>
+        <li>
           <Link to="/he/guide/history">היסטוריית גלישה</Link> - מפעילה הצעות מההיסטוריה
         </li>
         <li>
