@@ -146,6 +146,9 @@ export function Todos() {
       <h2>Related pages</h2>
       <ul>
         <li>
+          <Link to="/guide/layout">Arranging Widgets</Link> - pin Today's Tasks to the new tab itself
+        </li>
+        <li>
           <Link to="/guide/focus">Focus Mode</Link> - set an intention and dim the tab
         </li>
         <li>

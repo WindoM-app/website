@@ -21,7 +21,7 @@ export function Links() {
         <div className="step-num">1</div>
         <div className="step-body">
           <p>
-            Click the <strong>+</strong> at the end of the dock, or open Settings → <strong>Links</strong> and click{' '}
+            Click the <strong>+</strong> to the right of the dock, or open Settings → <strong>Links</strong> and click{' '}
             <strong>+ Add Link</strong>.
           </p>
         </div>
@@ -38,7 +38,8 @@ export function Links() {
         <div className="step-num">3</div>
         <div className="step-body">
           <p>
-            To remove a link, click the <strong>×</strong> on it in the dock or next to it in Settings → Links.
+            To edit, move or delete a link, point at its icon in the dock (or <kbd>Tab</kbd> to it) and click the small{' '}
+            <strong>⋯</strong> button that appears. In Settings → Links, use the <strong>×</strong> next to it.
           </p>
         </div>
       </div>
@@ -67,6 +68,47 @@ export function Links() {
           <strong>+</strong> disappears; remove a link to make room.
         </li>
       </ul>
+
+      <h2>Editing, deleting and rearranging</h2>
+      <p>
+        Each icon in the dock has a small <strong>⋯</strong> button, shown when you point at the icon or reach it with
+        the keyboard. It opens a menu: <strong>Edit</strong>, <strong>Move left</strong>, <strong>Move right</strong>,{' '}
+        <strong>Rearrange links</strong> and <strong>Delete</strong>.
+      </p>
+      <ul>
+        <li>
+          <strong>Edit</strong> opens the same small form as adding, filled in, with a <strong>Save</strong> button.
+        </li>
+        <li>
+          <strong>Delete</strong> removes the link at once. <strong>&lt;name&gt; deleted. Undo</strong> appears under
+          the dock for about 8 seconds; <strong>Undo</strong> puts the link back where it was.
+        </li>
+        <li>
+          <strong>Move left</strong> and <strong>Move right</strong> move the link one place.
+        </li>
+      </ul>
+      <h3>Rearranging the dock</h3>
+      <p>
+        Hold an icon for about half a second to start rearranging, and keep holding to drag it; the spot it will land in
+        shows as a dashed outline. <strong>Rearrange links</strong> in the <strong>⋯</strong> menu starts the same mode
+        without holding.
+      </p>
+      <ul>
+        <li>While rearranging, the dock opens to show all its rows, and clicking an icon does not open the site.</li>
+        <li>The icons wiggle gently, unless your system is set to reduce motion.</li>
+        <li>Drag any icon to move it.</li>
+        <li>
+          With the keyboard, <kbd>Tab</kbd> to an icon and use the arrow keys: left and right move it one place, up and
+          down move it one row.
+        </li>
+        <li>
+          Press <strong>Done</strong> or <kbd>Escape</kbd>, or click anywhere outside the dock, to finish.
+        </li>
+      </ul>
+      <p>
+        Every change saves at once and syncs like your other settings. Moving the whole dock to another part of the new
+        tab is a different thing: see <Link to="/guide/layout">Arranging Widgets</Link>.
+      </p>
 
       <h2>Every setting explained</h2>
       <ul>
@@ -103,7 +145,10 @@ export function Links() {
 
       <h2>Tips and good setups</h2>
       <ul>
-        <li>Put the sites you open every day in the first row, since that row is the one visible without scrolling.</li>
+        <li>
+          Put the sites you open every day in the first row, since that row is the one visible without scrolling. Hold
+          an icon to drag it there.
+        </li>
         <li>Link to the exact page you want, such as a project board or a dashboard, not just a site's home page.</li>
         <li>Give links short names; they are shown on hover, so a word or two is enough.</li>
         <li>
@@ -126,6 +171,16 @@ export function Links() {
       <p>
         The icon comes from an online favicon service. If it has no icon for that site, if the host name has no dot or
         if the request fails, the generic link symbol is shown. The link still works.
+      </p>
+      <h3>I deleted a link by mistake.</h3>
+      <p>
+        Click <strong>Undo</strong> in the message under the dock within about 8 seconds, and the link goes back where
+        it was. After that, add it again.
+      </p>
+      <h3>Clicking an icon does not open the site.</h3>
+      <p>
+        The dock is probably still in rearranging mode. Press <strong>Done</strong> or <kbd>Escape</kbd>, or click
+        outside the dock.
       </p>
       <h3>Can I link to a file or a chrome:// page?</h3>
       <p>

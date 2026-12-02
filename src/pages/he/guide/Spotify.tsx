@@ -12,25 +12,21 @@ export function Spotify() {
   return (
     <DocsLayout path="/he/guide/spotify" eyebrow="מדריך למשתמש" title="Spotify" dir="rtl">
       <p>WindoM עובד עם Spotify בשלוש דרכים. בוחרים את המתאימה, ואפשר להוסיף את האחרות בהמשך.</p>
-      <div className="callout">
-        <strong>גרסה 1.10</strong> מוסיפה ספריית מוזיקה והשמעה בתוך WindoM. היא עדיין אינה בחנות האינטרנט של Chrome.
-        בגרסה 1.9 אפשר להשמיע קישור שהודבק, או להתחבר דרך חשבון WindoM.
-      </div>
       <h2>השמעה בלי חשבון</h2>
       <p>
-        <strong>היום (1.9):</strong> ב-Spotify בוחרים <strong>Share → Copy link</strong>, פותחים ב-WindoM את Settings →
+        <strong>הדבקת קישור:</strong> ב-Spotify בוחרים <strong>Share → Copy link</strong>, פותחים ב-WindoM את Settings →
         Apps → <strong>Spotify</strong>, מדביקים תחת <strong>Play a Spotify link</strong> ולוחצים{' '}
         <strong>Show player</strong>.
       </p>
       <p>
-        <strong>מגרסה 1.10:</strong> לוחצים על תו המוזיקה שליד הלוגו של Spotify בראש הלשונית, בוחרים סוג מוזיקה ואז
+        <strong>בחירת פלייליסט:</strong> לוחצים על תו המוזיקה שליד הלוגו של Spotify בראש הלשונית, בוחרים סוג מוזיקה ואז
         פלייליסט. יש מאות פלייליסטים מוכנים, ואין צורך להדביק קישורים.
       </p>
       <p>
         בשני המקרים הנגן של Spotify מופיע בפינה התחתונה, ושם לוחצים על ניגון. אם שומעים רק קטע לדוגמה, מתחברים
         ב-open.spotify.com באותו דפדפן. Spotify מחליטה מה מתנגן.
       </p>
-      <h2>השמעה בתוך WindoM עם Premium (1.10)</h2>
+      <h2>השמעה בתוך WindoM עם Premium</h2>
       <p>לא צריך חשבון WindoM. צריך Spotify Premium ואפליקציית Spotify חינמית משלך.</p>
       <ol>
         <li>
@@ -193,7 +189,8 @@ export function Spotify() {
       <h3>שירים מובילים</h3>
       <p>
         באותו כרטיס Spotify, מפעילים את <strong>Show top tracks in sidebar</strong> כדי להציג בסרגל הצד את עשרת השירים
-        שהכי הושמעו בשבועות האחרונים. כל אחד מקשר לשיר ב-Spotify.
+        שהכי הושמעו בשבועות האחרונים. כל אחד מקשר לשיר ב-Spotify. כדי להשאיר אותם בלשונית החדשה עצמה, מוסיפים את{' '}
+        <strong>Spotify top tracks</strong> לרשת; ראו <Link to="/he/guide/layout">סידור ווידג'טים</Link>.
       </p>
       <h3>פתרון בעיות</h3>
       <div className="callout">

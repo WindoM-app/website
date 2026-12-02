@@ -89,9 +89,9 @@ export function Terms() {
         </li>
         <li>
           <strong>Spotify:</strong> החיבור ל-Spotify משתמש במודל Bring Your Own App (BYOA) - אתה רושם אפליקציית Spotify
-          Developer חינמית ומספק את ה-Client ID שלה. החל מגרסה 1.10 אפשר גם להתחבר במכשיר בלי חשבון WindoM, להשמיע בתוך
-          WindoM עם Spotify Premium ולעיין בפלייליסטים מוכנים; הפלייליסטים, שמותיהם ותמונות העטיפה שייכים ל-Spotify
-          וליוצריהם. השימוש בממשק של Spotify כפוף ל
+          Developer חינמית ומספק את ה-Client ID שלה. אפשר גם להתחבר במכשיר בלי חשבון WindoM, להשמיע בתוך WindoM עם
+          Spotify Premium ולעיין בפלייליסטים מוכנים; הפלייליסטים, שמותיהם ותמונות העטיפה שייכים ל-Spotify וליוצריהם.
+          השימוש בממשק של Spotify כפוף ל
           <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">
             תנאי השימוש של Spotify
           </a>{' '}

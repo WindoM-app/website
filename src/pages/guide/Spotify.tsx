@@ -12,25 +12,21 @@ export function Spotify() {
   return (
     <DocsLayout path="/guide/spotify" eyebrow="User Guide" title="Spotify">
       <p>WindoM works with Spotify in three ways. Pick the one that fits you; you can add the others later.</p>
-      <div className="callout">
-        <strong>Version 1.10</strong> adds a music library and playback inside WindoM. It is not in the Chrome Web Store
-        yet. In version 1.9 you can play a pasted link, or connect through a WindoM account.
-      </div>
       <h2>Play music without an account</h2>
       <p>
-        <strong>Today (1.9):</strong> in Spotify, choose <strong>Share → Copy link</strong>, open WindoM Settings → Apps
-        → <strong>Spotify</strong>, paste it under <strong>Play a Spotify link</strong> and press{' '}
+        <strong>Paste a link:</strong> in Spotify, choose <strong>Share → Copy link</strong>, open WindoM Settings →
+        Apps → <strong>Spotify</strong>, paste it under <strong>Play a Spotify link</strong> and press{' '}
         <strong>Show player</strong>.
       </p>
       <p>
-        <strong>From 1.10:</strong> press the music note beside the Spotify logo at the top of the new tab, choose a
-        kind of music and then a playlist. There are hundreds of ready-made playlists, and no links to paste.
+        <strong>Pick a playlist:</strong> press the music note beside the Spotify logo at the top of the new tab, choose
+        a kind of music and then a playlist. There are hundreds of ready-made playlists, and no links to paste.
       </p>
       <p>
         Either way, Spotify&apos;s own player appears in the bottom corner: press play there. If you hear only a
         preview, sign in at open.spotify.com in this browser. Spotify decides what plays.
       </p>
-      <h2>Play inside WindoM with Premium (1.10)</h2>
+      <h2>Play inside WindoM with Premium</h2>
       <p>No WindoM account is needed. You need Spotify Premium and your own free Spotify app.</p>
       <ol>
         <li>
@@ -195,7 +191,9 @@ export function Spotify() {
       <h3>Top tracks</h3>
       <p>
         On the same Spotify card, turn on <strong>Show top tracks in sidebar</strong> to list your ten most-played
-        tracks of the last few weeks in the sidebar. Each one links to the track on Spotify.
+        tracks of the last few weeks in the sidebar. Each one links to the track on Spotify. To keep them on the new tab
+        itself, add <strong>Spotify top tracks</strong> to the grid; see{' '}
+        <Link to="/guide/layout">Arranging Widgets</Link>.
       </p>
       <h3>Troubleshooting</h3>
       <div className="callout">

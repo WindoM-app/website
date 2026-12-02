@@ -234,6 +234,9 @@ export function Search() {
       <h2>Related pages</h2>
       <ul>
         <li>
+          <Link to="/guide/layout">Arranging Widgets</Link> - add a search box to the new tab
+        </li>
+        <li>
           <Link to="/guide/history">Tab History</Link> - turns on history suggestions
         </li>
         <li>

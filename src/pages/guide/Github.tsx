@@ -185,6 +185,9 @@ export function Github() {
       <h2>Related pages</h2>
       <ul>
         <li>
+          <Link to="/guide/layout">Arranging Widgets</Link> - pin GitHub to the new tab itself
+        </li>
+        <li>
           <Link to="/guide/account">Create a WindoM Account</Link>
         </li>
         <li>

@@ -124,6 +124,9 @@ export function History() {
       <h2>דפים קשורים</h2>
       <ul>
         <li>
+          <Link to="/he/guide/layout">סידור ווידג'טים</Link> - הצמדה של Recently visited ללשונית החדשה עצמה
+        </li>
+        <li>
           <Link to="/he/guide/search">חיפוש</Link> - המקום שבו מופיעות הצעות ההיסטוריה
         </li>
         <li>
