@@ -139,7 +139,10 @@ export function Guide() {
           <Link to="/guide/finance">Finance</Link> - Live stocks and crypto
         </li>
         <li>
-          <Link to="/guide/templates">Layout Templates</Link> - Minimal, Deep Focus, Dashboard
+          <Link to="/guide/layout">Arranging Widgets</Link> - Move, resize and pin widgets
+        </li>
+        <li>
+          <Link to="/guide/templates">Layout Templates</Link> - Ready-made layouts, and your own
         </li>
       </ul>
       <h2 id="integrations">Account and integrations</h2>

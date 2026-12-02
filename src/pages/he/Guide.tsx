@@ -136,7 +136,10 @@ export function Guide() {
           <Link to="/he/guide/finance">פיננסים</Link> - מניות וקריפטו בזמן אמת
         </li>
         <li>
-          <Link to="/he/guide/templates">תבניות פריסה</Link> - מינימלי, פוקוס עמוק, לוח מחוונים
+          <Link to="/he/guide/layout">סידור ווידג'טים</Link> - הזזה, שינוי גודל והצמדה של ווידג'טים
+        </li>
+        <li>
+          <Link to="/he/guide/templates">תבניות פריסה</Link> - פריסות מוכנות, וגם משלכם
         </li>
       </ul>
       <h2 id="integrations">חשבון ואינטגרציות</h2>

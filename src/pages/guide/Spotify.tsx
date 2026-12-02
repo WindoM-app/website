@@ -195,7 +195,9 @@ export function Spotify() {
       <h3>Top tracks</h3>
       <p>
         On the same Spotify card, turn on <strong>Show top tracks in sidebar</strong> to list your ten most-played
-        tracks of the last few weeks in the sidebar. Each one links to the track on Spotify.
+        tracks of the last few weeks in the sidebar. Each one links to the track on Spotify. To keep them on the new tab
+        itself, add <strong>Spotify top tracks</strong> to the grid; see{' '}
+        <Link to="/guide/layout">Arranging Widgets</Link>.
       </p>
       <h3>Troubleshooting</h3>
       <div className="callout">

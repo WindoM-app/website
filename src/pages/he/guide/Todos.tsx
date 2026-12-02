@@ -141,6 +141,9 @@ export function Todos() {
       <h2>עמודים קשורים</h2>
       <ul>
         <li>
+          <Link to="/he/guide/layout">סידור ווידג'טים</Link> - הצמדה של Tasks ללשונית החדשה עצמה
+        </li>
+        <li>
           <Link to="/he/guide/focus">מצב פוקוס</Link> - קביעת כוונה והעמעום של הלשונית
         </li>
         <li>

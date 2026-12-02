@@ -144,6 +144,9 @@ export function Calendar() {
       <h2>עמודים קשורים</h2>
       <ul>
         <li>
+          <Link to="/he/guide/layout">סידור ווידג'טים</Link> - הצמדה של Calendar ללשונית החדשה עצמה
+        </li>
+        <li>
           <Link to="/he/guide/account">יצירת חשבון WindoM</Link>
         </li>
         <li>

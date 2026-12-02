@@ -135,6 +135,9 @@ export function History() {
       <h2>Related pages</h2>
       <ul>
         <li>
+          <Link to="/guide/layout">Arranging Widgets</Link> - pin Recently visited to the new tab itself
+        </li>
+        <li>
           <Link to="/guide/search">Search</Link> - where history suggestions appear
         </li>
         <li>
