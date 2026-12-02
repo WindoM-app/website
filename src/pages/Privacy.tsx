@@ -171,6 +171,14 @@ export function Privacy() {
         removes all of it from the browser at once.
       </p>
       <p>
+        <strong>Your music (version 1.12).</strong> Signed in, the music library can also list your Liked Songs, your
+        playlists and your saved albums. For that Spotify asks you to approve three read-only permissions,{' '}
+        <code>playlist-read-private</code>, <code>playlist-read-collaborative</code> and <code>user-library-read</code>.
+        WindoM reads each playlist&apos;s or album&apos;s name, cover, owner or artists and number of songs, and how
+        many Liked Songs you have, only while that part of the library is open, and keeps none of it. It never changes
+        your playlists or library.
+      </p>
+      <p>
         <strong>Playing inside WindoM (Premium).</strong> If you turn this on, Spotify also asks you to approve the{' '}
         <code>streaming</code>, <code>user-read-email</code> and <code>user-read-private</code> permissions, which its
         player requires. WindoM does not read or store your email address. Because Chrome does not allow an extension to
@@ -192,7 +200,11 @@ export function Privacy() {
         cover art, link, position and whether it is playing) and the list of your Spotify devices, so it knows where to
         play. It sends play, pause, next and previous when you press them, which can start playback on one of those
         devices. If you turn on <strong>Show top tracks</strong>, it also reads your most played tracks of the last few
-        weeks. It does not read or change your playlists or saved library, or your followers.
+        weeks. From version 1.12, when you open <strong>Your music</strong> in the music library, it also reads your
+        playlists, saved albums and the number of your Liked Songs (names, covers, owners or artists and song counts,
+        under the read-only permissions above), passes them to the extension and does not store them; and it can start
+        one of them on your device when you pick it. It never changes your playlists or saved library, and does not read
+        your followers.
       </p>
       <p>
         When you connect, we store your Spotify account identifier and the tokens, encrypted, on our servers.
