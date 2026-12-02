@@ -31,8 +31,9 @@ export function Layout() {
         <li>Spotify player (the corner player)</li>
       </ul>
       <p>
-        Whether each one shows is still its own setting. The layout only says where it goes. You can also add sidebar
-        sections, such as Tasks or Calendar, and a search box to the grid, as described below.
+        Whether each one shows is still its own setting. The layout only says where it goes. Arranging widgets moves the
+        quick-links dock as a whole; to reorder the links inside it, see <Link to="/guide/links">Quick Links</Link>. You
+        can also add sidebar sections, such as Tasks or Calendar, and a search box to the grid, as described below.
       </p>
 
       <h2>Moving and resizing</h2>
