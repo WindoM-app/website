@@ -3,7 +3,7 @@ import { RouterProvider, createMemoryRouter } from 'react-router';
 import { ROUTES, legacyPathOf, titleFor, type SiteRoute } from './routes';
 import { RouteChrome } from './components/RouteChrome';
 import { NotFound } from './pages/NotFound';
-import { AUTHOR, FEATURES, GITHUB_URL, PROJECT_PAGE, STORE_URL } from './lib/site';
+import { AUTHOR, CSP_META, FEATURES, GITHUB_URL, PROJECT_PAGE, STORE_URL } from './lib/site';
 // The extension's own version, so the structured data cannot lag a release.
 // It was a hardcoded string that every release had to remember to bump.
 import { readFileSync } from 'node:fs';
@@ -66,6 +66,15 @@ function escapeHtml(s: string): string {
 }
 
 /**
+ * The Content-Security-Policy every page carries, as a <meta> because GitHub Pages
+ * cannot set headers. `connect-src` is the one that matters for the community
+ * area: the page's script may only talk to this site, the blog feed and the API.
+ */
+function cspMeta(): string {
+  return `    <meta http-equiv="Content-Security-Policy" content="${escapeHtml(CSP_META)}" />`;
+}
+
+/**
  * The head for one route.
  *
  * Canonical points at the clean URL even in the `.html` twin, so a search
@@ -77,7 +86,7 @@ function headFor(route: SiteRoute): string {
   const title = titleFor(route);
   const image = `${ORIGIN}/images/banner.png`;
 
-  const twins = route.twinOf ? ROUTES.filter((r) => r.twinOf === route.twinOf) : [];
+  const twins = route.twinOf && !route.noindex ? ROUTES.filter((r) => r.twinOf === route.twinOf) : [];
   const alternates = twins.length
     ? [
         ...twins.map((r) => `    <link rel="alternate" hreflang="${r.locale}" href="${ORIGIN}${r.path}" />`),
@@ -148,7 +157,10 @@ function headFor(route: SiteRoute): string {
     `    <link rel="canonical" href="${canonical}" />`,
     alternates,
     `    <meta name="author" content="${AUTHOR.name}" />`,
-    '    <meta name="robots" content="index, follow, max-image-preview:large" />',
+    route.noindex
+      ? '    <meta name="robots" content="noindex, follow" />'
+      : '    <meta name="robots" content="index, follow, max-image-preview:large" />',
+    cspMeta(),
     '    <meta property="og:type" content="website" />',
     `    <meta property="og:locale" content="${route.locale === 'he' ? 'he_IL' : 'en_US'}" />`,
     '    <meta property="og:site_name" content="WindoM" />',
@@ -190,6 +202,7 @@ function renderNotFound(): Rendered {
     head: [
       '    <title>Page not found - WindoM</title>',
       '    <meta name="robots" content="noindex" />',
+      cspMeta(),
       '    <meta name="description" content="That address does not exist on windom.app." />',
     ].join('\n'),
     lang: 'en',

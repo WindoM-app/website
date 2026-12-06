@@ -65,6 +65,36 @@ export const BLOG_URL = 'https://yehudabriskman.com/blog';
 export const UPDATES_API = 'https://yehudabriskman.com/api/blog/posts?collection=windom';
 
 /**
+ * The WindoM API, which the community area (templates, sign-in, account) talks to.
+ *
+ * `api.windom.app` is the intended host: it is same-site with windom.app, so the
+ * HttpOnly refresh cookie is a first-party cookie and the silent sign-in works in
+ * browsers that block third-party cookies. Until its DNS and certificate exist
+ * (an owner-side step), build with `VITE_API_URL=https://windom-api.fly.dev` - the
+ * same app under its Fly name. That host is cross-site, so the cookie may be
+ * blocked and visitors then sign in again on each visit; browsing needs no
+ * account and is unaffected.
+ *
+ * `import.meta.env` is undefined under plain `node --test`, hence the `?.`.
+ */
+export const API_URL_DEFAULT = 'https://api.windom.app';
+export const API_URL_FALLBACK = 'https://windom-api.fly.dev';
+export const API_URL = (import.meta.env?.VITE_API_URL || API_URL_DEFAULT).replace(/\/+$/, '');
+
+/**
+ * `connect-src` for the page's CSP <meta>: this site, the blog feed the home
+ * page reads, and the API hosts. Script that lands on a page cannot send a
+ * token anywhere else.
+ */
+export function connectSrc(): string {
+  const origins = new Set([API_URL, API_URL_DEFAULT, API_URL_FALLBACK].map((u) => new URL(u).origin));
+  return ["'self'", new URL(UPDATES_API).origin, ...origins].join(' ');
+}
+
+/** The CSP <meta> every prerendered page carries. Only directives a <meta> may set. */
+export const CSP_META = `connect-src ${connectSrc()}; object-src 'none'; base-uri 'self'; form-action 'self'`;
+
+/**
  * What WindoM does, as the structured data states it. Each line is in the
  * README's feature tables and on the home page; nothing here is aspirational,
  * because a feature list a crawler reads and a visitor cannot find is the

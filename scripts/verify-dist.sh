@@ -52,8 +52,8 @@ done
 # Pages the published extension or the store listing link to by their .html
 # address. They are in the sitemap today; this keeps them required even if one
 # is ever dropped from it.
-for f in guide privacy terms support contact local-setup \
-         he/guide he/privacy he/terms he/support he/contact he/local-setup; do
+for f in guide privacy terms support contact local-setup templates signin account \
+         he/guide he/privacy he/terms he/support he/contact he/local-setup he/templates he/signin he/account; do
   test -f "dist/$f.html" || { echo "::error::dist/$f.html is missing - it is linked from the published extension or the store listing."; missing=1; }
 done
 for f in index.html 404.html sitemap.xml CNAME; do

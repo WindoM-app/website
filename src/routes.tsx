@@ -1,5 +1,11 @@
 import type { ReactElement } from 'react';
 import { Home } from './pages/Home';
+import { Templates } from './pages/Templates';
+import { Templates as TemplatesHe } from './pages/he/Templates';
+import { Signin } from './pages/Signin';
+import { Signin as SigninHe } from './pages/he/Signin';
+import { Account } from './pages/Account';
+import { Account as AccountHe } from './pages/he/Account';
 import { Install } from './pages/Install';
 import { Guide } from './pages/Guide';
 import { About } from './pages/About';
@@ -98,6 +104,11 @@ export interface SiteRoute {
    * do not reads as ragged, and as though the bare ones were unfinished.
    */
   blurb?: string;
+  /**
+   * Served with `noindex`, left out of the sitemap and out of the search index.
+   * For pages that are only useful signed in: a crawler has nothing to read there.
+   */
+  noindex?: boolean;
 }
 
 export const ROUTES: SiteRoute[] = [
@@ -716,6 +727,62 @@ export const ROUTES: SiteRoute[] = [
     title: 'הצהרת נגישות',
     description: 'מצב עבודת הנגישות ב-WindoM ובאתר, ואיך לדווח על בעיה.',
     twinOf: '/accessibility',
+  },
+  {
+    path: '/templates',
+    element: <Templates />,
+    locale: 'en',
+    title: 'Community templates',
+    headTitle: 'Community Templates for Your New Tab',
+    description:
+      'Browse dashboard layouts shared by WindoM users: search, filter by tag, sort by newest or most liked, and paste one into your new tab.',
+    twinOf: '/templates',
+  },
+  {
+    path: '/he/templates',
+    element: <TemplatesHe />,
+    locale: 'he',
+    title: 'תבניות הקהילה',
+    headTitle: 'תבניות קהילה ללשונית החדשה',
+    description:
+      'פריסות לוח שיתפו משתמשי WindoM: חיפוש, סינון לפי תגית, מיון לפי חדשות או אהובות, והדבקה של אחת מהן בלשונית החדשה שלך.',
+    twinOf: '/templates',
+  },
+  {
+    path: '/signin',
+    element: <Signin />,
+    locale: 'en',
+    title: 'Sign in',
+    description: 'Sign in to your WindoM account to like, report and publish community templates.',
+    twinOf: '/signin',
+    noindex: true,
+  },
+  {
+    path: '/he/signin',
+    element: <SigninHe />,
+    locale: 'he',
+    title: 'התחברות',
+    description: 'התחברו לחשבון WindoM כדי לתת לייק, לדווח ולפרסם תבניות קהילה.',
+    twinOf: '/signin',
+    noindex: true,
+  },
+  {
+    path: '/account',
+    element: <Account />,
+    locale: 'en',
+    title: 'Your account',
+    description: 'Your WindoM templates, likes, signed-in devices, activity and data export.',
+    twinOf: '/account',
+    noindex: true,
+  },
+  {
+    path: '/he/account',
+    element: <AccountHe />,
+    locale: 'he',
+    title: 'החשבון שלך',
+    description: 'התבניות, הלייקים, המכשירים המחוברים, הפעילות וייצוא הנתונים של WindoM.',
+    twinOf: '/account',
+    noindex: true,
   },
 ];
 

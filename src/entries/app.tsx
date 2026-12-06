@@ -1,9 +1,12 @@
 import { StrictMode } from 'react';
-import { hydrateRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import { ROUTES, legacyPathOf } from '../routes';
 import { RouteChrome } from '../components/RouteChrome';
 import { NotFound } from '../pages/NotFound';
+import { TemplateDetail } from '../pages/TemplateDetail';
+import { TemplateDetail as TemplateDetailHe } from '../pages/he/TemplateDetail';
+import { dynamicRoute } from '../area/paths';
 import '../styles/base.css';
 import '../styles/pages.css';
 import '../styles/hero.css';
@@ -11,6 +14,7 @@ import '../styles/docs.css';
 import '../styles/stage.css';
 import '../styles/motion.css';
 import '../styles/written.css';
+import '../styles/area.css';
 
 /**
  * One entry for the whole site, replacing thirteen.
@@ -40,6 +44,10 @@ const router = createBrowserRouter([
         entries.push({ path: legacyPathOf(route.path), element: route.element });
         return entries;
       }),
+      // Dynamic: no file exists for one template's page, so GitHub Pages answers with the 404
+      // shell and this route draws the page. See area/paths.ts.
+      { path: '/templates/:id', element: <TemplateDetail /> },
+      { path: '/he/templates/:id', element: <TemplateDetailHe /> },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -48,9 +56,17 @@ const router = createBrowserRouter([
 const root = document.getElementById('root');
 if (!root) throw new Error('#root is missing');
 
-hydrateRoot(
-  root,
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 );
+
+// A template's page arrives inside the prerendered 404 shell, which is not the tree this
+// route renders: hydrating over it would be a mismatch, so it is drawn from scratch.
+if (dynamicRoute(window.location.pathname)) {
+  root.replaceChildren();
+  createRoot(root).render(app);
+} else {
+  hydrateRoot(root, app);
+}
