@@ -10,7 +10,7 @@ import { CONTACT_EMAIL } from '../lib/site';
  */
 export function Terms() {
   return (
-    <DocsLayout path="/terms" eyebrow="Legal" title="Terms of Use" subtitle="Last updated: November 29, 2026">
+    <DocsLayout path="/terms" eyebrow="Legal" title="Terms of Use" subtitle="Last updated: December 7, 2026">
       <div className="callout">
         <strong>Plain-English summary:</strong> WindoM is a free, open-source new tab extension. Use it for lawful
         personal productivity purposes, don't abuse it or try to break things, and understand that it comes without
@@ -211,6 +211,7 @@ export function Terms() {
           Use WindoM to circumvent, exploit, or probe the security of connected third-party services (Google, Spotify,
           GitHub) beyond normal usage
         </li>
+        <li>Publish content in the community gallery that breaks the rules in section 6</li>
       </ul>
       <h2>6. User content</h2>
       <p>
@@ -224,6 +225,38 @@ export function Terms() {
       <p>
         Background images you upload are stored exclusively in your own browser's local storage (
         <code>chrome.storage.local</code>) and are never transmitted to our servers.
+      </p>
+      <h3>Community templates</h3>
+      <p>
+        If you have an account with a verified email address, you may publish a template, a saved layout of your
+        dashboard, to the public community gallery. A published template is visible to anyone, together with your
+        display name (or &ldquo;Anonymous&rdquo;), and other users can apply it in their own WindoM. The{' '}
+        <Link to="/privacy">Privacy Policy</Link> lists exactly what becomes public.
+      </p>
+      <p>
+        <strong>Ownership and licence.</strong> You keep ownership of your template. By publishing it, you give WindoM a
+        non-exclusive, worldwide, royalty-free licence to store and display it (its name, description, tags, layout and
+        your display name as author) and to let other users apply it in WindoM. The licence is for running the gallery
+        and for nothing else. It ends when you delete the template or your account, except for copies other users have
+        already applied to their own dashboards. By publishing you confirm that you made the template or have the right
+        to publish it.
+      </p>
+      <p>
+        <strong>Prohibited content.</strong> Do not publish a name, description, tag or display name that is unlawful,
+        hateful, harassing, threatening, sexually explicit or deceptive; that infringes someone&apos;s rights, including
+        copyright and trademarks; that impersonates a person or organization; that contains someone else&apos;s personal
+        data; that contains a link intended to harm or mislead; or that is spam or advertising. Do not use likes or
+        reports to manipulate the gallery, for example by liking your own templates from several accounts or by filing
+        false reports. Publishing is limited to 5 templates in any 24 hours and 20 templates at a time.
+      </p>
+      <p>
+        <strong>Reports, moderation and takedown.</strong> Any signed-in user with a verified email address can report a
+        template. When five different accounts have reported one, it is hidden from the public lists until it has been
+        reviewed. We may also hide or remove any template at our discretion, including because it breaks these Terms,
+        and we may do so without notice. We do not promise to review every template or every report. You still see your
+        hidden or removed templates in your own list, and a hidden template cannot be edited. You can delete your own
+        templates at any time. For a copyright complaint, see section 12; for anything else about a template, email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
       <h2>7. Open-source license</h2>
       <p>
@@ -300,12 +333,12 @@ export function Terms() {
       </p>
       <h2>12. Copyright and content complaints</h2>
       <p>
-        WindoM hosts no public user content. Background images and todos stay in your own browser, and the settings you
-        sync are private to your account. The photos shown come from Unsplash, which is responsible for them. If you
-        believe something shown by WindoM, or code in its repository, infringes your copyright, email{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the subject &ldquo;Copyright&rdquo;, identify the
-        work and where it appears, and we will look at it promptly. Open-source dependencies and their licences are
-        listed in the{' '}
+        The only public user content WindoM hosts is the community templates described in section 6. Background images
+        and todos stay in your own browser, and the settings you sync are private to your account. The photos shown come
+        from Unsplash, which is responsible for them. If you believe something shown by WindoM, or code in its
+        repository, infringes your copyright, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the
+        subject &ldquo;Copyright&rdquo;, identify the work and where it appears (for a community template, its address
+        in the gallery), and we will look at it promptly. Open-source dependencies and their licences are listed in the{' '}
         <a href="https://github.com/WindoM-app/windom/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">
           third-party notices
         </a>
