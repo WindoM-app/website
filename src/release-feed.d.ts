@@ -5,4 +5,6 @@
 declare module 'virtual:release-feed' {
   const releases: import('./lib/changelog').Release[];
   export default releases;
+  /** Every release the What's new page lists; the default export is the home page's few. */
+  export const allReleases: import('./lib/changelog').Release[];
 }

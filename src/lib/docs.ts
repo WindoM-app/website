@@ -88,8 +88,7 @@ export interface NavLink {
  * site: what the product does, where to get help, and where the source is. The
  * install call to action lives in the hero, where it has room to be a button.
  *
- * `/#updates` is the release feed on the home page - honest but thin until the
- * feed itself is fixed, which is issue #374.
+ * "Community" is the hub at `/community`; the gallery and What's new sit under it.
  *
  * "Docs" lands on the first documentation page, Install. It used to point at
  * Local Setup, so the item a newcomer reads as "documentation" opened on
@@ -98,12 +97,11 @@ export interface NavLink {
 export const NAV_LINKS: NavLink[] = [
   { path: '/install', label: 'Docs', labelHe: 'תיעוד', also: ['/local-setup', '/guide', '/guide/*'] },
   { path: '/support', label: 'Support', labelHe: 'תמיכה', also: ['/contact', '/about'] },
-  // Points at the gallery until the /community hub exists (website #29).
   {
-    path: '/templates',
+    path: '/community',
     label: 'Community',
     labelHe: 'קהילה',
-    also: ['/templates/*', '/community', '/u/*', '/whats-new'],
+    also: ['/templates', '/templates/*', '/u/*', '/whats-new'],
   },
 ];
 

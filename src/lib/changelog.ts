@@ -30,6 +30,9 @@ const RELEASE_HEADING = /^## \[(\d+\.\d+\.\d+[^\]]*)\] - (\d{4}-\d{2}-\d{2})\s*$
 /** How many releases the home page lists, and so how many the build ships. */
 export const FEED_SIZE = 4;
 
+/** How many the What's new page lists; older ones are a link away on GitHub. */
+export const ARCHIVE_SIZE = 20;
+
 /** Longest summary before it is cut back to a sentence or a word boundary. */
 export const SUMMARY_MAX = 220;
 

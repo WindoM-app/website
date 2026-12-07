@@ -37,12 +37,17 @@ function textOf(html) {
     .trim();
 }
 
-/** The `<main class="docs-main">` subtree, or null for a page without one. */
+/**
+ * The subtree to index: `<main class="docs-main">`, or a main that asks with
+ * `data-search` (the community hub pages). Null for a page with neither.
+ */
 function contentOf(html) {
-  const open = html.search(/<main\b[^>]*class="docs-main"/);
+  const open = html.search(/<main\b[^>]*(class="docs-main"|data-search=)/);
   if (open === -1) return null;
   const close = html.indexOf('</main>', open);
-  return close === -1 ? null : html.slice(open, close);
+  if (close === -1) return null;
+  // Screen-reader-only lines ("Loading") are state, not content.
+  return html.slice(open, close).replace(/<span class="sr-only">[^<]*<\/span>/g, ' ');
 }
 
 // Enough to recognise the section in a result row without shipping the whole

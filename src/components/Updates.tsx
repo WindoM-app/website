@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import releases from 'virtual:release-feed';
 import { fetchUpdates, formatDate, type Update } from '../lib/updates';
 import { BLOG_URL, GITHUB_URL } from '../lib/site';
@@ -36,12 +37,7 @@ export function Updates() {
   }, []);
 
   return (
-    /* `id="updates"` is what the nav's "Changelog" item points at, and nothing
-       on the page carried it: the section was only labelled by its heading,
-       which names it for a screen reader but is not somewhere a URL can land.
-       So `/#updates` resolved to nothing and the link was a dead anchor that
-       dropped you at the top of the home page. The id goes on the section
-       rather than on the heading, so the eyebrow above it is not scrolled past. */
+    /* The id keeps old `/#updates` bookmarks landing here; the full list is /whats-new. */
     <section className="section" id="updates" aria-labelledby="updates-heading">
       <div className="wrap">
         <span className="eyebrow">Latest</span>
@@ -83,9 +79,9 @@ export function Updates() {
                 </li>
               ))}
             </ul>
-            <a className="btn btn-secondary" href={CHANGELOG_URL}>
-              Full changelog
-            </a>
+            <Link className="btn btn-secondary" to="/whats-new">
+              All releases
+            </Link>
           </>
         )}
       </div>

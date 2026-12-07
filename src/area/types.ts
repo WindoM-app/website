@@ -38,6 +38,25 @@ export interface Page<T> {
 
 export type Sort = 'new' | 'top';
 
+/** Every order the API knows. The gallery offers `Sort`; the hub also asks for trending. */
+export type ListSort = Sort | 'trending';
+
+export interface TagCount {
+  tag: string;
+  count: number;
+}
+
+export interface CollectionSummary {
+  id: string;
+  name: string;
+  description: string;
+  visibility: 'public' | 'private';
+  itemsCount: number;
+  owner: { name: string; handle: string | null };
+  createdAt: string;
+  updatedAt: string;
+}
+
 /** The `SavedTemplate` the extension applies. */
 export interface TemplateData {
   v: number;

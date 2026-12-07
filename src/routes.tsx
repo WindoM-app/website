@@ -3,6 +3,10 @@ import { Home } from './pages/Home';
 import { ACCOUNT_SECTIONS, accountPath, type AccountSection } from './area/sections';
 import { Templates } from './pages/Templates';
 import { Templates as TemplatesHe } from './pages/he/Templates';
+import { Community } from './pages/Community';
+import { Community as CommunityHe } from './pages/he/Community';
+import { WhatsNew } from './pages/WhatsNew';
+import { WhatsNew as WhatsNewHe } from './pages/he/WhatsNew';
 import { Signin } from './pages/Signin';
 import { Signin as SigninHe } from './pages/he/Signin';
 import { Account } from './pages/Account';
@@ -792,6 +796,43 @@ export const ROUTES: SiteRoute[] = [
     description:
       'פריסות לוח שיתפו משתמשי WindoM: חיפוש, סינון לפי תגית, מיון לפי חדשות או אהובות, והדבקה של אחת מהן בלשונית החדשה שלך.',
     twinOf: '/templates',
+  },
+  {
+    path: '/community',
+    element: <Community />,
+    locale: 'en',
+    title: 'Community',
+    headTitle: 'WindoM Community: Shared New Tab Layouts',
+    description:
+      'Trending, new and most liked new tab layouts shared by WindoM users, popular tags, collections, and how to share yours.',
+    twinOf: '/community',
+  },
+  {
+    path: '/he/community',
+    element: <CommunityHe />,
+    locale: 'he',
+    title: 'קהילה',
+    headTitle: 'קהילת WindoM: פריסות משותפות ללשונית החדשה',
+    description: 'פריסות ללשונית החדשה ששיתפו משתמשי WindoM: פופולריות, חדשות ואהובות, תגיות, אוספים ואיך משתפים.',
+    twinOf: '/community',
+  },
+  {
+    path: '/whats-new',
+    element: <WhatsNew />,
+    locale: 'en',
+    title: "What's new",
+    headTitle: "What's New in WindoM",
+    description: 'Every recent WindoM release, with its date and what changed, plus news from the developer.',
+    twinOf: '/whats-new',
+  },
+  {
+    path: '/he/whats-new',
+    element: <WhatsNewHe />,
+    locale: 'he',
+    title: 'מה חדש',
+    headTitle: 'מה חדש ב-WindoM',
+    description: 'הגרסאות האחרונות של WindoM, עם תאריך ומה השתנה, וחדשות מהמפתח.',
+    twinOf: '/whats-new',
   },
   {
     path: '/signin',
