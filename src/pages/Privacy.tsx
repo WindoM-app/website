@@ -12,7 +12,7 @@ import { CONTACT_EMAIL } from '../lib/site';
  */
 export function Privacy() {
   return (
-    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: November 29, 2026">
+    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: December 7, 2026">
       <p>
         WindoM is a Chrome extension that replaces your new tab page with a personal productivity dashboard. This policy
         explains exactly what data we collect, what stays entirely on your device, and how we use it. We do not
@@ -92,7 +92,59 @@ export function Privacy() {
         <strong>Settings → Account → Delete account</strong>. Your data is deleted from our database immediately. Copies
         that can remain in server logs and database backups are not used for anything and expire on their own within 30
         days. You can also download a JSON copy of this data, with passwords, tokens and API keys left out, from the
-        authenticated <code>GET /me/export</code> endpoint.
+        authenticated <code>GET /me/export</code> endpoint. If you have published templates to the community gallery,
+        see &ldquo;Community templates&rdquo; below for what that adds.
+      </p>
+      <h2>Community templates (optional)</h2>
+      <p>
+        A template is a saved dashboard layout. Anyone can browse the community gallery without an account. Publishing a
+        template, liking one and reporting one need an account with a verified email address.
+      </p>
+      <h3>What becomes public</h3>
+      <p>
+        When you publish a template, the following is visible to anyone, signed in or not, on this website and in the
+        extension:
+      </p>
+      <ul>
+        <li>The template&apos;s name, description and tags, as plain text you typed</li>
+        <li>
+          The layout: which widgets it uses, where each is placed and how large it is, which widgets it turns on or off,
+          and a small set of appearance and visibility choices (for example the clock look). Other settings, such as
+          tokens or API keys, are dropped and never stored with a template
+        </li>
+        <li>
+          Your display name, shown as the author. If your display name is empty or contains an @ sign, the author is
+          shown as &ldquo;Anonymous&rdquo;
+        </li>
+        <li>How many people liked the template</li>
+        <li>When it was published and last changed</li>
+      </ul>
+      <p>
+        Your email address is never shown. Because a published template is public, do not put anything in its name,
+        description or tags, or in your display name, that you do not want strangers to read.
+      </p>
+      <h3>Likes and reports</h3>
+      <p>
+        When you like a template we store which template you liked, so that you can list your likes and withdraw one.
+        Only the number of likes is public; who liked a template is not shown. When you report a template we store which
+        template, the reason you chose (spam, offensive, broken or other) and that the report is yours, so that one
+        account counts once. Reports are not public and the author does not see who made them. When five different
+        accounts have reported a template, it is hidden from the public lists until it has been reviewed.
+      </p>
+      <h3>Removing, deleting and exporting</h3>
+      <p>
+        You can delete a template you published at any time. Deleting your account deletes your templates, your likes
+        and your reports, and takes your likes off the counts of other people&apos;s templates. The data export includes
+        your templates, likes and reports. Copies in backups expire as described under &ldquo;How long we keep
+        data&rdquo;. A copy of a template that someone has already applied to their own dashboard is stored in their own
+        browser and is not removed when you delete the original.
+      </p>
+      <h3>Moderation</h3>
+      <p>
+        The operator can hide or remove any template, for example after reports or because it breaks the{' '}
+        <Link to="/terms">Terms of Use</Link>. A hidden or removed template disappears from the public gallery. You
+        still see it in your own list, and a hidden template cannot be edited. To ask about a removal, write to{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
       <h2>Google Calendar integration (optional)</h2>
       <p>
@@ -488,7 +540,8 @@ export function Privacy() {
         windom.app is a static site served by GitHub Pages. It sets no cookies and runs no analytics. It stores two
         display preferences, the sidebar state and whether animation is paused, in your browser's local storage, and
         they never leave it. The pages load fonts from Google Fonts, so Google receives your IP address and browser
-        details when a page loads, and GitHub, as the host, keeps ordinary server logs. The site hosts no user content.
+        details when a page loads, and GitHub, as the host, keeps ordinary server logs. The site itself stores no user
+        content; the community pages show templates that people have published, loaded from the WindoM API.
       </p>
       <h2>How long we keep data</h2>
       <table>
@@ -506,6 +559,10 @@ export function Privacy() {
           <tr>
             <td>Security log</td>
             <td>180 days, or until the account is deleted</td>
+          </tr>
+          <tr>
+            <td>Community templates you published, your likes and your reports</td>
+            <td>Until you delete the template, or until you delete the account</td>
           </tr>
           <tr>
             <td>Calendar, Spotify and GitHub results</td>
@@ -551,7 +608,10 @@ export function Privacy() {
         <li>We do not use analytics, tracking pixels, or third-party advertising SDKs</li>
         <li>We do not read the content of pages you visit</li>
         <li>We do not collect keystrokes or form input from other websites</li>
-        <li>We do not share or sell any data to third parties</li>
+        <li>
+          We do not share or sell any data to third parties. The only thing others can see is a template you choose to
+          publish, as described above
+        </li>
         <li>
           We do not access your email - the mail scope is disabled on the hosted service, as described above, and no
           mail data reaches our servers
@@ -560,7 +620,8 @@ export function Privacy() {
       <h2>Data sharing</h2>
       <p>
         We do not sell, rent, or share your personal data with any third party for marketing, advertising, or any other
-        commercial purpose. Data is used solely to provide the features you have explicitly enabled in WindoM.
+        commercial purpose. Data is used solely to provide the features you have explicitly enabled in WindoM. The one
+        exception to privacy is what you publish yourself: a community template is public, as described above.
       </p>
       <h2>Security</h2>
       <p>

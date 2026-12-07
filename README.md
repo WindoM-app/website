@@ -17,10 +17,18 @@ npm run dev
 | Command | What it does |
 |---|---|
 | `npm run lint` / `format:check` / `typecheck` | Static checks |
-| `npm test` | Unit tests (`node --test`) |
+| `npm test` | Unit tests: `node --test` for `*.test.ts`, then Vitest (jsdom, Testing Library) for `*.spec.ts(x)` |
 | `npm run build` | Typecheck, build, prerender every route, sitemap |
 | `bash scripts/verify-dist.sh` | Every public URL still exists |
 | `npm run audit:overflow` | No horizontal overflow at any scroll position (needs Playwright Chromium) |
+
+## Community area (`src/area/`)
+
+`/templates` (open gallery), `/templates/:id`, `/signin` and `/account`, English and Hebrew. These are client-rendered against the WindoM API: the build prerenders only the shell, title and meta (sign-in and account are `noindex` and not in the sitemap), and `/templates/:id` is drawn by the router from the 404 shell, since no file exists per template.
+
+- **API host**: `https://api.windom.app` (same-site with windom.app, so the HttpOnly refresh cookie is first-party). Until its DNS and certificate exist, build with `VITE_API_URL=https://windom-api.fly.dev`; the cookie is then cross-site and may be blocked, so signed-in visitors sign in again each visit. Browsing needs no account. `src/lib/site.ts` holds both and builds the page's CSP `connect-src` from them.
+- **Tokens**: the access token lives in memory only; the single-flight silent refresh is `src/area/auth.ts`. The only thing stored is a boolean "has signed in here" hint, so anonymous visitors never call the API for a session.
+- **Tests**: `src/area/*.spec.ts(x)`.
 
 ## Deploy
 

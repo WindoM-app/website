@@ -1,4 +1,5 @@
 import { ROUTES, LOCALES, type Locale, type SiteRoute } from '../routes';
+import { dynamicRoute } from '../area/paths';
 
 /**
  * The documentation navigation, derived from the route table.
@@ -51,6 +52,12 @@ export function docsNeighbours(path: string): { prev?: SiteRoute; next?: SiteRou
  */
 export function translatedPath(path: string, to: Locale): string | undefined {
   const route = ROUTES.find((r) => r.path === path);
+  // `/templates/<id>` is not a file, so it is not in the table, but it has a twin all the same.
+  const dynamic = route ? undefined : dynamicRoute(path);
+  if (dynamic) {
+    if (dynamic.locale === to) return path;
+    return to === 'he' ? `/he${path}` : path.replace(/^\/he/, '');
+  }
   if (!route?.twinOf) return undefined;
   if (route.locale === to) return route.path;
   return ROUTES.find((r) => r.twinOf === route.twinOf && r.locale === to)?.path;
@@ -88,6 +95,7 @@ export interface NavLink {
  */
 export const NAV_LINKS: NavLink[] = [
   { path: '/guide', label: 'Guide', also: ['/guide/*'] },
+  { path: '/templates', label: 'Templates', also: ['/templates/*', '/account', '/signin'] },
   { path: '/support', label: 'Support', also: ['/contact', '/about'] },
   { path: '/install', label: 'Docs', also: ['/local-setup'] },
   { path: '/#updates', label: 'Changelog' },

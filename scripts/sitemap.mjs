@@ -27,7 +27,8 @@ const { ROUTES } = await import(resolve(here, '../dist-prerender/prerender.js'))
 const siteRoot = resolve(here, '..');
 const lastmods = lastmodDates();
 
-const urls = ROUTES.map((route) => {
+// Pages marked noindex (sign-in, account) have nothing for a crawler: not listed.
+const urls = ROUTES.filter((route) => !route.noindex).map((route) => {
   const loc = `${ORIGIN}${route.path}`;
   const lastmod = lastmods?.get(route.path);
 
@@ -134,4 +135,4 @@ function out() {
   return resolve(here, '../dist/sitemap.xml');
 }
 
-console.log(`sitemap: ${ROUTES.length} urls`);
+console.log(`sitemap: ${urls.length} urls`);
