@@ -18,6 +18,13 @@ export function formatDate(iso: string, locale: Locale, withTime = false): strin
   }).format(d);
 }
 
+/** `2026-10` as "October 2026". UTC, so no reader sees the month before. */
+export function formatMonth(month: string, locale: Locale): string {
+  const d = new Date(`${month}-01T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat(intlTag(locale), { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
+}
+
 /**
  * A sentence for a failed call, in the visitor's language. The server's own message is
  * English and meant for developers, so only the code and status decide the wording.

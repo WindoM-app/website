@@ -2,7 +2,16 @@ import type { Locale } from '../routes';
 import { areaPath } from './paths';
 
 /** The account hub's sections, in rail order. Each one is its own URL under `/account`. */
-export const ACCOUNT_SECTIONS = ['overview', 'templates', 'liked', 'sessions', 'activity', 'data'] as const;
+export const ACCOUNT_SECTIONS = [
+  'overview',
+  'profile',
+  'templates',
+  'liked',
+  'collections',
+  'sessions',
+  'activity',
+  'data',
+] as const;
 export type AccountSection = (typeof ACCOUNT_SECTIONS)[number];
 
 /** `/account` for the overview, `/account/<section>` for the rest, `/he/...` in Hebrew. */

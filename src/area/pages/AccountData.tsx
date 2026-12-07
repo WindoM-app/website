@@ -8,6 +8,7 @@ import { VerifyNotice } from '../components/VerifyNotice';
 import { formatDate, messageFor } from '../format';
 import { useLoad } from '../hooks';
 import { STRINGS } from '../strings';
+import { ChangeEmail } from './ChangeEmail';
 import type { MeProfile, SessionInfo } from '../types';
 
 interface DataProps {
@@ -73,6 +74,7 @@ export function Overview({
         <dd>{formatDate(me.createdAt, locale)}</dd>
       </dl>
       {!me.emailVerified && <VerifyNotice locale={locale} />}
+      <ChangeEmail locale={locale} me={me} />
       <form className="area-form area-inline-form" onSubmit={(e) => void save(e)}>
         <label className="area-field">
           <span>{a.rename}</span>

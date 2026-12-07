@@ -31,3 +31,13 @@ describe('legal pages cover creator profiles and collections in both languages',
     for (const re of wanted) expect(body).toMatch(re);
   });
 });
+
+describe('privacy covers the like network digest and the favicon permission', () => {
+  it.each([
+    ['en', Privacy, [/keyed digest of the network/, /after 30 days/, /favicon/, /Get icons from Google/]],
+    ['he', PrivacyHe, [/תקציר עם מפתח של הרשת/, /אחרי 30 יום/, /favicon/, /Get icons from Google/]],
+  ] as const)('%s', (_name, Page, wanted) => {
+    const body = text(Page);
+    for (const re of wanted) expect(body).toMatch(re);
+  });
+});

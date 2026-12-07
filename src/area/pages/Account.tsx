@@ -13,7 +13,9 @@ import { areaPath } from '../paths';
 import { accountPath, signinFor, type AccountSection } from '../sections';
 import { STRINGS } from '../strings';
 import type { MeProfile } from '../types';
+import { MyCollections } from './AccountCollections';
 import { Activity, DataPrivacy, Overview, Sessions } from './AccountData';
+import { ProfileSettings } from './AccountProfile';
 import { LikedTemplates, MyTemplates } from './AccountTemplates';
 
 /**
@@ -83,11 +85,14 @@ function Section({ locale, section, onDeleted }: { locale: Locale; section: Acco
       );
     case 'liked':
       return <LikedTemplates locale={locale} />;
+    case 'collections':
+      return <MyCollections locale={locale} />;
     case 'sessions':
       return <Sessions locale={locale} />;
     case 'activity':
       return <Activity locale={locale} />;
     case 'overview':
+    case 'profile':
     case 'data':
       return <WithMe locale={locale} section={section} onDeleted={onDeleted} />;
   }
@@ -100,14 +105,14 @@ function UnverifiedNotice({ locale }: { locale: Locale }) {
   return <VerifyNotice locale={locale} />;
 }
 
-/** The two sections that need the profile load it once, here. */
+/** The sections that need the profile load it once, here. */
 function WithMe({
   locale,
   section,
   onDeleted,
 }: {
   locale: Locale;
-  section: 'overview' | 'data';
+  section: 'overview' | 'profile' | 'data';
   onDeleted: () => void;
 }) {
   const t = STRINGS[locale];
@@ -124,6 +129,7 @@ function WithMe({
   }
   if (me.state.status !== 'ready') return <SkeletonGrid count={2} label={t.common.loading} />;
   const profile = me.state.data;
+  if (section === 'profile') return <ProfileSettings locale={locale} me={profile} onProfile={me.set} />;
   return section === 'overview' ? (
     <>
       <Overview locale={locale} me={profile} onProfile={me.set} />

@@ -6,6 +6,7 @@ import { STORE_URL } from '../../lib/site';
 import { api } from '../api';
 import { COMMUNITY_STRINGS } from '../communityStrings';
 import { AreaLayout } from '../components/AreaLayout';
+import { CollectionCard } from '../components/CollectionCard';
 import { ReleaseList } from '../components/ReleaseList';
 import { ErrorState, SkeletonGrid } from '../components/States';
 import { TemplateCard } from '../components/TemplateCard';
@@ -183,25 +184,16 @@ function Shelves({ locale, onRetry }: { locale: Locale; onRetry: () => void }) {
         </Section>
       )}
 
-      {/* Not links: collection pages are website #30. */}
       {collections.status === 'ready' && collections.data.length > 0 && (
         <Section id="collections" title={t.hub.collections} note={t.hub.collectionsNote}>
           <ul className="hub-collections">
             {collections.data.map((c) => (
-              <li key={c.id} className="hub-collection">
-                <h3>
-                  <bdi>{c.name}</bdi>
-                </h3>
-                {c.description && <p dir="auto">{c.description}</p>}
-                <p className="hub-collection-meta">
-                  <span>
-                    {a.common.by} <bdi>{c.owner.name || a.common.anonymous}</bdi>
-                  </span>
-                  <span>{t.hub.collectionCount(c.itemsCount)}</span>
-                </p>
-              </li>
+              <CollectionCard key={c.id} collection={c} locale={locale} />
             ))}
           </ul>
+          <p className="hub-more">
+            <Link to={areaPath(locale, '/collections')}>{t.hub.allCollections}</Link>
+          </p>
         </Section>
       )}
 

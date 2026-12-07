@@ -22,8 +22,8 @@ const en = {
     tagsNote: 'Pick a tag to see its templates.',
     tagCount: (n: number) => `${n} ${n === 1 ? 'template' : 'templates'}`,
     collections: 'Collections',
-    collectionsNote: 'Sets of layouts put together by users. Collection pages are on the way.',
-    collectionCount: (n: number) => `${n} ${n === 1 ? 'template' : 'templates'}`,
+    collectionsNote: 'Sets of layouts put together by users.',
+    allCollections: 'All collections',
   },
   share: {
     title: 'Share your layout',
@@ -79,8 +79,8 @@ const he: CommunityStrings = {
     tagsNote: 'בחרו תגית כדי לראות את התבניות שלה.',
     tagCount: (n) => (n === 1 ? 'תבנית אחת' : `${n} תבניות`),
     collections: 'אוספים',
-    collectionsNote: 'קבוצות של פריסות שמשתמשים ליקטו. עמודי אוספים יגיעו בהמשך.',
-    collectionCount: (n) => (n === 1 ? 'תבנית אחת' : `${n} תבניות`),
+    collectionsNote: 'קבוצות של פריסות שמשתמשים ליקטו.',
+    allCollections: 'לכל האוספים',
   },
   share: {
     title: 'שתפו את הפריסה שלכם',
