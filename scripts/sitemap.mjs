@@ -111,7 +111,8 @@ function lastmodDates() {
 
   const dates = new Map();
   const missing = [];
-  for (const route of ROUTES) {
+  // noindex pages are not in the sitemap, so they need no date (and /account/<section> has no file of its own).
+  for (const route of ROUTES.filter((r) => !r.noindex)) {
     const file = sourceOf(route.path);
     if (!existsSync(file)) {
       missing.push(`${route.path} -> ${relative(siteRoot, file)}`);

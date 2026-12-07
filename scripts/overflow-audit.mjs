@@ -101,8 +101,12 @@ function serve() {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
     if (path.includes('..')) return res.writeHead(400).end();
     const base = join(DIST, path);
-    if (!path.endsWith('/') && !(await isFile(base)) && !(await isFile(`${base}.html`)) &&
-        (await isFile(join(base, 'index.html')))) {
+    if (
+      !path.endsWith('/') &&
+      !(await isFile(base)) &&
+      !(await isFile(`${base}.html`)) &&
+      (await isFile(join(base, 'index.html')))
+    ) {
       res.writeHead(301, { location: `${path}/` });
       return res.end();
     }
@@ -119,11 +123,23 @@ function serve() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-/** Every route the sitemap publishes, so a new page is audited without asking. */
+/**
+ * The account hub is noindex, so the sitemap leaves it out, but it is a real page whose rail
+ * turns into a tab strip on a phone: audited by name. Signed out it hands over to the sign-in
+ * page, so this covers the shell and that redirect; the signed-in layout is checked with
+ * screenshots against a mocked API.
+ */
+const ACCOUNT_ROUTES = ['', '/templates', '/liked', '/sessions', '/activity', '/data'].flatMap((s) => [
+  `/account${s}`,
+  `/he/account${s}`,
+]);
+
+/** Every route the sitemap publishes, so a new page is audited without asking, plus the noindex account hub. */
 async function routes() {
   if (process.env.ROUTES) return process.env.ROUTES.split(',');
   const xml = await readFile(join(DIST, 'sitemap.xml'), 'utf8');
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  return [...new Set([...listed, ...ACCOUNT_ROUTES])];
 }
 
 /**
@@ -136,7 +152,10 @@ function measure({ fullBleed, tolerance }) {
   const label = (el) =>
     el.tagName.toLowerCase() +
     (el.id ? `#${el.id}` : '') +
-    [...el.classList].slice(0, 2).map((c) => `.${c}`).join('');
+    [...el.classList]
+      .slice(0, 2)
+      .map((c) => `.${c}`)
+      .join('');
 
   const found = [];
   for (const el of document.body.querySelectorAll('*')) {
@@ -204,10 +223,15 @@ async function auditPage(browser, origin, route, width) {
   await page.goto(origin + route, { waitUntil: 'load' });
   // Entrance animations (the stage assembling, copy fading in) finish first;
   // the audit is about where things come to rest at each scroll position.
-  await page.evaluate(() => Promise.all(document.getAnimations()
-    .filter((a) => !a.timeline || a.timeline instanceof DocumentTimeline)
-    .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
-    .map((a) => a.finished.catch(() => {}))));
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => !a.timeline || a.timeline instanceof DocumentTimeline)
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished.catch(() => {})),
+    ),
+  );
 
   const hits = new Map();
   let height = 0;

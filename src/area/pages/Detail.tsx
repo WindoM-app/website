@@ -60,12 +60,7 @@ export function Detail({ locale }: { locale: Locale }) {
     );
 
   return (
-    <AreaLayout
-      locale={locale}
-      path={areaPath(locale, `/templates/${encodeURIComponent(id)}`)}
-      section="templates"
-      title={heading}
-    >
+    <AreaLayout locale={locale} path={areaPath(locale, `/templates/${encodeURIComponent(id)}`)} title={heading}>
       <p className="area-back">
         <Link to={areaPath(locale, '/templates')}>
           <span aria-hidden="true">{locale === 'he' ? '→' : '←'}</span> {t.detail.back}

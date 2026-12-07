@@ -1,37 +1,37 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useNavigate } from 'react-router';
 import type { Locale } from '../../routes';
 import { api } from '../api';
 import { auth } from '../auth';
+import { AccountRail } from '../components/AccountRail';
 import { AreaLayout } from '../components/AreaLayout';
 import { ErrorState, SkeletonGrid } from '../components/States';
 import { messageFor } from '../format';
 import { useBootstrappedAuth, useLoad } from '../hooks';
 import { areaPath } from '../paths';
+import { accountPath, signinFor, type AccountSection } from '../sections';
 import { STRINGS } from '../strings';
 import type { MeProfile } from '../types';
-import { MyData } from './AccountData';
+import { Activity, DataPrivacy, Overview, Sessions } from './AccountData';
 import { LikedTemplates, MyTemplates } from './AccountTemplates';
 
-const TABS = ['templates', 'liked', 'data'] as const;
-type Tab = (typeof TABS)[number];
-
-/** `/account`: signed-in only. My templates, Liked, and My data (sessions, activity, export, delete). */
-export function Account({ locale }: { locale: Locale }) {
+/**
+ * The account hub: `/account` and one URL per section. Signed-in only; signed out (or a
+ * sign-out in another tab) goes to sign-in with `?next=` set to this very page. A deleted
+ * account stays long enough to say so.
+ */
+export function Account({ locale, section }: { locale: Locale; section: AccountSection }) {
   const t = STRINGS[locale];
   const status = useBootstrappedAuth();
   const navigate = useNavigate();
-  const here = areaPath(locale, '/account');
+  const here = accountPath(locale, section);
   const [deleted, setDeleted] = useState(false);
 
-  // Signed out (or a sign-out in another tab): leave for sign-in. A deleted account stays to say so.
   useEffect(() => {
-    if (status === 'anon' && !deleted) {
-      navigate(`${areaPath(locale, '/signin')}?next=${encodeURIComponent(here)}`, { replace: true });
-    }
+    if (status === 'anon' && !deleted) navigate(signinFor(locale, here), { replace: true });
   }, [status, deleted, navigate, locale, here]);
 
-  let body;
+  let body: ReactNode;
   if (deleted) {
     body = (
       <section className="area-panel area-auth" aria-labelledby="deleted-title">
@@ -45,81 +45,78 @@ export function Account({ locale }: { locale: Locale }) {
       </section>
     );
   } else if (status === 'authed') {
-    body = <Signed locale={locale} onDeleted={() => setDeleted(true)} />;
+    body = (
+      <div className="account-hub">
+        <AccountRail locale={locale} section={section} />
+        <div className="account-body">
+          <Section
+            locale={locale}
+            section={section}
+            onDeleted={() => {
+              setDeleted(true);
+              auth.clear();
+            }}
+          />
+        </div>
+      </div>
+    );
   } else {
     body = <SkeletonGrid count={3} label={t.common.loading} />;
   }
 
   return (
-    <AreaLayout locale={locale} path={here} section="account" eyebrow={t.account.eyebrow} title={t.account.title}>
+    <AreaLayout locale={locale} path={here} eyebrow={t.account.eyebrow} title={t.account.title}>
       {body}
     </AreaLayout>
   );
 }
 
-function Signed({ locale, onDeleted }: { locale: Locale; onDeleted: () => void }) {
+function Section({ locale, section, onDeleted }: { locale: Locale; section: AccountSection; onDeleted: () => void }) {
+  switch (section) {
+    case 'templates':
+      return <MyTemplates locale={locale} />;
+    case 'liked':
+      return <LikedTemplates locale={locale} />;
+    case 'sessions':
+      return <Sessions locale={locale} />;
+    case 'activity':
+      return <Activity locale={locale} />;
+    case 'overview':
+    case 'data':
+      return <WithMe locale={locale} section={section} onDeleted={onDeleted} />;
+  }
+}
+
+/** The two sections that need the profile load it once, here. */
+function WithMe({
+  locale,
+  section,
+  onDeleted,
+}: {
+  locale: Locale;
+  section: 'overview' | 'data';
+  onDeleted: () => void;
+}) {
   const t = STRINGS[locale];
-  const a = t.account;
-  const [params, setParams] = useSearchParams();
-  const requested = params.get('tab');
-  const tab: Tab = TABS.find((x) => x === requested) ?? 'templates';
   const me = useLoad<MeProfile>(() => api.me());
-
-  const labels: Record<Tab, string> = { templates: a.tabTemplates, liked: a.tabLiked, data: a.tabData };
-
-  return (
+  if (me.state.status === 'error') {
+    return (
+      <ErrorState
+        title={t.account.sectionError}
+        message={messageFor(me.state.error, locale)}
+        retryLabel={t.common.retry}
+        onRetry={me.reload}
+      />
+    );
+  }
+  if (me.state.status !== 'ready') return <SkeletonGrid count={2} label={t.common.loading} />;
+  const profile = me.state.data;
+  return section === 'overview' ? (
     <>
-      {me.state.status === 'ready' && (
-        <div className="area-who">
-          <p>
-            {a.signedInAs} <bdi className="area-who-name">{me.state.data.name}</bdi>{' '}
-            <bdi dir="ltr" className="area-who-email">
-              {me.state.data.email}
-            </bdi>
-            <span className={`area-badge ${me.state.data.emailVerified ? 'is-ok' : 'is-warn'}`}>
-              {me.state.data.emailVerified ? a.verified : a.unverified}
-            </span>
-          </p>
-          <button type="button" className="btn btn-secondary area-btn" onClick={() => void auth.logout()}>
-            {a.signOut}
-          </button>
-        </div>
-      )}
-      {me.state.status === 'error' && (
-        <ErrorState
-          title={a.sectionError}
-          message={messageFor(me.state.error, locale)}
-          retryLabel={t.common.retry}
-          onRetry={me.reload}
-        />
-      )}
-
-      <nav className="area-tabs" aria-label={a.sections}>
-        {TABS.map((x) => (
-          <button
-            key={x}
-            type="button"
-            aria-current={tab === x ? 'page' : undefined}
-            onClick={() => setParams(x === 'templates' ? {} : { tab: x }, { replace: true })}
-          >
-            {labels[x]}
-          </button>
-        ))}
-      </nav>
-
-      {tab === 'templates' && <MyTemplates locale={locale} />}
-      {tab === 'liked' && <LikedTemplates locale={locale} />}
-      {tab === 'data' && me.state.status === 'ready' && (
-        <MyData
-          locale={locale}
-          me={me.state.data}
-          onProfile={me.set}
-          onDeleted={() => {
-            onDeleted();
-            auth.clear();
-          }}
-        />
-      )}
+      <Overview locale={locale} me={profile} onProfile={me.set} />
+      <p className="area-note account-soon">{t.account.soonBody}</p>
     </>
+  ) : (
+    <DataPrivacy locale={locale} me={profile} onDeleted={onDeleted} />
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Locale } from '../../routes';
 import { api } from '../api';
+import { auth } from '../auth';
 import { ApiError } from '../errors';
 import { ErrorState } from '../components/States';
 import { formatDate, messageFor } from '../format';
@@ -8,27 +9,32 @@ import { useLoad } from '../hooks';
 import { STRINGS } from '../strings';
 import type { MeProfile, SessionInfo } from '../types';
 
-interface Props {
+interface DataProps {
   locale: Locale;
   me: MeProfile;
-  onProfile: (me: MeProfile) => void;
   onDeleted: () => void;
 }
 
-/** My data: the profile, every signed-in device, the security log, the export, and deletion. */
-export function MyData({ locale, me, onProfile, onDeleted }: Props) {
+/** Data & privacy: the export and account deletion. */
+export function DataPrivacy({ locale, me, onDeleted }: DataProps) {
   return (
     <div className="area-data">
-      <Profile locale={locale} me={me} onProfile={onProfile} />
-      <Sessions locale={locale} />
-      <Activity locale={locale} />
       <Export locale={locale} />
       <DeleteAccount locale={locale} me={me} onDeleted={onDeleted} />
     </div>
   );
 }
 
-function Profile({ locale, me, onProfile }: { locale: Locale; me: MeProfile; onProfile: (me: MeProfile) => void }) {
+/** Overview: name (editable), email (shown only here), verification with resend, member since. */
+export function Overview({
+  locale,
+  me,
+  onProfile,
+}: {
+  locale: Locale;
+  me: MeProfile;
+  onProfile: (me: MeProfile) => void;
+}) {
   const t = STRINGS[locale];
   const a = t.account;
   const [name, setName] = useState(me.name);
@@ -51,13 +57,18 @@ function Profile({ locale, me, onProfile }: { locale: Locale; me: MeProfile; onP
   };
 
   return (
-    <section className="area-section" aria-labelledby="profile-title">
-      <h2 id="profile-title" className="area-h2">
-        {a.profile}
+    <section className="area-section" aria-labelledby="overview-title">
+      <h2 id="overview-title" className="area-h2">
+        {a.overview}
       </h2>
       <dl className="area-dl">
         <dt>{a.emailLabel}</dt>
-        <dd dir="ltr">{me.email}</dd>
+        <dd>
+          <bdi dir="ltr">{me.email}</bdi>
+          <span className={`area-badge ${me.emailVerified ? 'is-ok' : 'is-warn'}`}>
+            {me.emailVerified ? a.verified : a.unverified}
+          </span>
+        </dd>
         <dt>{a.joined}</dt>
         <dd>{formatDate(me.createdAt, locale)}</dd>
       </dl>
@@ -100,11 +111,14 @@ function Profile({ locale, me, onProfile }: { locale: Locale; me: MeProfile; onP
           {msg.text}
         </p>
       )}
+      <button type="button" className="btn btn-secondary area-btn" onClick={() => void auth.logout()}>
+        {a.signOut}
+      </button>
     </section>
   );
 }
 
-function Sessions({ locale }: { locale: Locale }) {
+export function Sessions({ locale }: { locale: Locale }) {
   const t = STRINGS[locale];
   const a = t.account;
   const sessions = useLoad<SessionInfo[]>(() => api.sessions());
@@ -215,7 +229,7 @@ function Sessions({ locale }: { locale: Locale }) {
   );
 }
 
-function Activity({ locale }: { locale: Locale }) {
+export function Activity({ locale }: { locale: Locale }) {
   const t = STRINGS[locale];
   const a = t.account;
   const events = useLoad(() => api.activity(30));
@@ -260,7 +274,7 @@ function Activity({ locale }: { locale: Locale }) {
   );
 }
 
-function Export({ locale }: { locale: Locale }) {
+export function Export({ locale }: { locale: Locale }) {
   const t = STRINGS[locale];
   const a = t.account;
   const [busy, setBusy] = useState(false);

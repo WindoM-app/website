@@ -269,14 +269,7 @@ export function Signin({ locale }: { locale: Locale }) {
   }
 
   return (
-    <AreaLayout
-      locale={locale}
-      path={areaPath(locale, '/signin')}
-      section="account"
-      eyebrow={s.eyebrow}
-      title={s.title}
-      lede={s.lede}
-    >
+    <AreaLayout locale={locale} path={areaPath(locale, '/signin')} eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
       {body}
     </AreaLayout>
   );
