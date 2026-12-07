@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 
 /**
  * The Hebrew user guide, on its own URL so search engines can index it.
@@ -37,7 +37,7 @@ const MOVED = new Set([
   'spotify',
 ]);
 
-export function Guide() {
+function Body() {
   const navigate = useNavigate();
   const { hash } = useLocation();
 
@@ -47,7 +47,7 @@ export function Guide() {
   }, [hash, navigate]);
 
   return (
-    <DocsLayout path="/he/guide" eyebrow="מדריך למשתמש" title="שימוש ב-WindoM" dir="rtl">
+    <>
       <h2 id="overview">במבט אחד</h2>
       <div className="callout tip">
         <strong>רוב הפונקציות לא דורשות חשבון.</strong> השעון, מזג האוויר, הרקעים, הקישורים המהירים, המשימות, מצב
@@ -158,6 +158,12 @@ export function Guide() {
           <Link to="/he/guide/spotify">Spotify</Link> - מה מתנגן והשירים המובילים
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'שימוש ב-WindoM',
+  Body,
+};

@@ -10,38 +10,31 @@ import { GlassFilters } from '../components/GlassFilters';
 import { MotionToggle, useMotionPaused } from '../components/MotionToggle';
 import { useDayCycle, usePrefersReducedMotion } from '../hooks/useDayCycle';
 import { DAY } from '../lib/day';
-import { FEATURES } from '../data/features';
-import { SITE, STORE_URL, GITHUB_URL, PROJECT_PAGE } from '../lib/site';
+import { STORE_URL, GITHUB_URL, PROJECT_PAGE } from '../lib/site';
+import { areaPath } from '../area/paths';
+import type { Locale } from '../routes';
+import { HOME_STRINGS, type AccentTitle } from './home/strings';
 import { Link } from 'react-router';
 
-const FAQ = [
-  {
-    q: 'Do I need an account?',
-    a: 'No. The clock, backgrounds, weather, todos, quick links, quotes, search and focus mode all work with no account at all. An account is only needed for Google Calendar, Spotify and GitHub, because those have to authenticate with their own providers.',
-  },
-  {
-    q: 'Does it work offline?',
-    a: 'The dashboard itself does. Anything that fetches - weather, quotes, calendar, finance - needs a connection, and falls back to cached values where it can.',
-  },
-  {
-    q: 'Does it track me?',
-    a: 'No analytics, no telemetry, no ads. Your settings live in Chrome storage. If you create an account, settings sync through the backend so they follow you between devices - nothing else is collected.',
-  },
-  {
-    q: 'Which browsers work?',
-    a: 'Chrome, Arc, Brave, Edge and any other Chromium-based browser. Firefox is not supported: it uses a different extension model for new-tab replacement.',
-  },
-  {
-    q: 'Can I self-host the backend?',
-    a: 'Yes. It is a Fastify API with Postgres, and the whole thing runs under Docker Compose. The local setup guide walks through it.',
-  },
-  {
-    q: 'What happens if I uninstall it?',
-    a: 'Chrome removes everything stored locally. If you made an account, you can delete it from Settings to remove the synced copy too.',
-  },
-];
+/** `before <accent> after`, the headline shape every section here uses. */
+function Accented({ title }: { title: AccentTitle }) {
+  return (
+    <>
+      {title.before}
+      <span className="gradient-text">{title.accent}</span>
+      {title.after}
+    </>
+  );
+}
 
-export function Home() {
+/**
+ * The landing page, in either language: one component, so the Hebrew page cannot
+ * fall behind the English one. Words are in `home/strings.ts`; direction comes
+ * from `Layout`, and the miniature tab stays left to right (see `Stage`).
+ */
+export function Home({ locale }: { locale: Locale }) {
+  const t = HOME_STRINGS[locale];
+  const to = (path: string) => areaPath(locale, path);
   const reduced = usePrefersReducedMotion();
   const [paused, toggleMotion] = useMotionPaused();
   // The cycle only runs when it is both allowed and wanted. Otherwise the stage
@@ -84,77 +77,65 @@ export function Home() {
   const active = DAY[cycle.stage];
 
   return (
-    <Layout variant="home">
+    <Layout variant="home" locale={locale}>
       <GlassFilters />
       <Ambient />
-      <MotionToggle paused={paused} onToggle={toggleMotion} />
+      <MotionToggle paused={paused} onToggle={toggleMotion} label={t.pauseMotion} />
 
-      <Hero cycle={cycle} animated={animated} />
+      <Hero cycle={cycle} animated={animated} locale={locale} />
 
       {/* ── The stage: a working new tab, pinned while the day passes ── */}
       <section className="day-stage" id="day-stage">
-        <Stage cycle={cycle} animated={animated} />
+        <Stage cycle={cycle} animated={animated} locale={locale} />
       </section>
 
       {/* ── What the stage was ─────────────────────────────────────── */}
       <section className="section intro">
         <div className="wrap">
-          <p className="eyebrow reveal">That was not a screenshot</p>
+          <p className="eyebrow reveal">{t.intro.eyebrow}</p>
           <h2 className="reveal">
-            It was a <span className="gradient-text">live tab</span>, showing your time.
+            <Accented title={t.intro.title} />
           </h2>
-          <p className="lede reveal">
-            {SITE.name} replaces every new tab with this — your clock, your weather, your day, on a background that is
-            actually worth looking at. {active.scene} is one of four it ships with, and the lantern-lit house is the one
-            waiting the moment you install it.
-          </p>
+          <p className="lede reveal">{t.intro.lede(t.stage.story[active.stage].scene)}</p>
           <div className="btn-row reveal">
             <a className="btn btn-primary" href={STORE_URL}>
-              Add to Chrome
+              {t.intro.add}
             </a>
-            <Link className="btn btn-secondary" to="/guide">
-              User Guide
+            <Link className="btn btn-secondary" to={to('/guide')}>
+              {t.intro.guide}
             </Link>
-            <Link className="btn btn-secondary" to="/local-setup">
-              Run it locally
+            <Link className="btn btn-secondary" to={to('/local-setup')}>
+              {t.intro.local}
             </Link>
             <a className="btn btn-secondary" href={GITHUB_URL}>
               GitHub
             </a>
           </div>
-          <p className="muted hero-compat reveal">Works on Chrome, Arc, Brave, Edge and any Chromium-based browser.</p>
+          <p className="muted hero-compat reveal">{t.intro.compat}</p>
 
-          <Wallpapers />
+          <Wallpapers locale={locale} />
         </div>
       </section>
 
       {/* ── Two beats, each one a real screenshot ──────────────────── */}
       <Beat
         side="right"
-        eyebrow="One panel"
-        title={
-          <>
-            Today and <span className="gradient-text">tomorrow</span>, in the same place
-          </>
-        }
-        body="Tasks you add in a line, and the calendar you already keep, stacked in one sidebar. It opens from the tab you were going to open anyway."
+        eyebrow={t.sidebar.eyebrow}
+        title={<Accented title={t.sidebar.title} />}
+        body={t.sidebar.body}
         shot="sidebar"
-        alt="The WindoM sidebar showing today's tasks above a list of upcoming calendar events"
-        caption="Tasks and Google Calendar, in the sidebar."
+        alt={t.sidebar.alt}
+        caption={t.sidebar.caption}
       />
 
       <Beat
         side="left"
-        eyebrow="Yours"
-        title={
-          <>
-            Every part of it is <span className="gradient-text">optional</span>
-          </>
-        }
-        body="Clock style, font weight, date format, which widgets appear at all. Turn off everything you do not want and the tab is just a photograph and the time."
+        eyebrow={t.settings.eyebrow}
+        title={<Accented title={t.settings.title} />}
+        body={t.settings.body}
         shot="settings"
-        alt="The WindoM settings panel open on the Clock section, showing format, style, colour, size and date options"
-        caption="Settings, open on the clock."
+        alt={t.settings.alt}
+        caption={t.settings.caption}
       />
 
       {/* ── Everything else ──────────────────────────────────────── */}
@@ -162,12 +143,12 @@ export function Home() {
           and compactly rather than dressed up as fifteen identical cards. */}
       <section className="section" aria-labelledby="rest-heading">
         <div className="wrap">
-          <span className="eyebrow reveal">Also in there</span>
+          <span className="eyebrow reveal">{t.rest.eyebrow}</span>
           <h2 id="rest-heading" className="reveal">
-            And the <span className="gradient-text">quiet parts</span>
+            <Accented title={t.rest.title} />
           </h2>
           <ul className="index-list reveal">
-            {FEATURES.map((f) => (
+            {t.rest.features.map((f) => (
               <li key={f.title}>
                 <span className="index-name">{f.title}</span>
                 <span className="index-detail">{f.detail}</span>
@@ -180,44 +161,37 @@ export function Home() {
       {/* ── Install ──────────────────────────────────────────────── */}
       <section className="section" aria-labelledby="install-heading">
         <div className="wrap">
-          <span className="eyebrow reveal">Install</span>
+          <span className="eyebrow reveal">{t.install.eyebrow}</span>
           <h2 id="install-heading" className="reveal">
-            Your new tab in <span className="gradient-text">seconds</span>
+            <Accented title={t.install.title} />
           </h2>
           <ol className="steps">
-            <li className="panel">
-              <h3>1 · Add to Chrome</h3>
-              <p className="muted">Install from the Chrome Web Store. No account, no sign-up.</p>
-              <a className="btn btn-primary step-cta" href={STORE_URL}>
-                Add to Chrome
-              </a>
-            </li>
-            <li className="panel">
-              <h3>2 · Open a new tab</h3>
-              <p className="muted">That is it. The dashboard is already there.</p>
-            </li>
-            <li className="panel">
-              <h3>3 · Make it yours</h3>
-              <p className="muted">Open settings and turn on only what you want. Everything is optional.</p>
-            </li>
+            {t.install.steps.map((step, i) => (
+              <li className="panel" key={step.title}>
+                <h3>{step.title}</h3>
+                <p className="muted">{step.body}</p>
+                {i === 0 && (
+                  <a className="btn btn-primary step-cta" href={STORE_URL}>
+                    {t.install.add}
+                  </a>
+                )}
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
-      <Updates />
+      <Updates locale={locale} />
 
       {/* ── Trust ────────────────────────────────────────────────── */}
       <section className="section" aria-labelledby="trust-heading">
         <div className="wrap">
           <h2 id="trust-heading" className="reveal">
-            No tracking. <span className="gradient-text">Ever.</span>
+            <Accented title={t.trust.title} />
           </h2>
-          <p className="lede">
-            WindoM does not track you. There is no analytics, no telemetry and no advertising. Your data stays in your
-            browser unless you explicitly connect an account.
-          </p>
+          <p className="lede">{t.trust.lede}</p>
           <ul className="pill-row">
-            {['Open Source', 'MIT License', 'No Telemetry', 'No Ads', 'Self-hostable', 'Account Optional'].map((p) => (
+            {t.trust.pills.map((p) => (
               <li className="badge" key={p}>
                 {p}
               </li>
@@ -229,11 +203,11 @@ export function Home() {
       {/* ── FAQ ──────────────────────────────────────────────────── */}
       <section className="section" aria-labelledby="faq-heading">
         <div className="wrap wrap-prose">
-          <span className="eyebrow reveal">FAQ</span>
+          <span className="eyebrow reveal">{t.faq.eyebrow}</span>
           <h2 id="faq-heading" className="reveal">
-            Questions
+            {t.faq.title}
           </h2>
-          {FAQ.map((item) => (
+          {t.faq.items.map((item) => (
             <details className="panel faq" key={item.q}>
               <summary>{item.q}</summary>
               <p className="muted">{item.a}</p>
@@ -243,10 +217,10 @@ export function Home() {
               where a reader who has read everything decides. */}
           <div className="btn-row closing-cta">
             <a className="btn btn-primary" href={STORE_URL}>
-              Add to Chrome
+              {t.faq.add}
             </a>
-            <Link className="btn btn-secondary" to="/guide">
-              See what it does
+            <Link className="btn btn-secondary" to={to('/guide')}>
+              {t.faq.see}
             </Link>
           </div>
         </div>
@@ -256,17 +230,15 @@ export function Home() {
       <section className="section" aria-labelledby="oss-heading">
         <div className="wrap">
           <h2 id="oss-heading" className="reveal">
-            Built in the <span className="gradient-text">open</span>
+            <Accented title={t.oss.title} />
           </h2>
-          <p className="lede">
-            Every line is public, MIT licensed, and built solo. Issues and pull requests are welcome.
-          </p>
+          <p className="lede">{t.oss.lede}</p>
           <div className="btn-row">
             <a className="btn btn-secondary" href={GITHUB_URL}>
-              View source
+              {t.oss.source}
             </a>
             <a className="btn btn-secondary" href={PROJECT_PAGE}>
-              About this project
+              {t.oss.about}
             </a>
           </div>
         </div>

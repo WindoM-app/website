@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: טמפרטורה ותנאים בזמן אמת בלשונית החדשה של WindoM מ-Open-Meteo. בלי מפתח API ובלי חשבון..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Weather() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/weather" eyebrow="מדריך למשתמש" title="ווידג'ט מזג אוויר" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -187,6 +187,12 @@ export function Weather() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: "ווידג'ט מזג אוויר",
+  Body,
+};

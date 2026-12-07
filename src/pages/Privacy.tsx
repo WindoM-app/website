@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Privacy';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../lib/site';
 
@@ -10,9 +11,9 @@ import { CONTACT_EMAIL } from '../lib/site';
  * needs a lawyer's review. Every factual claim here should be re-checked against
  * the code when it changes.
  */
-export function Privacy() {
+function Body() {
   return (
-    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: December 7, 2026">
+    <>
       <p>
         WindoM is a Chrome extension that replaces your new tab page with a personal productivity dashboard. This policy
         explains exactly what data we collect, what stays entirely on your device, and how we use it. We do not
@@ -732,6 +733,15 @@ export function Privacy() {
         reach out at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. More ways to reach us are on the{' '}
         <Link to="/contact">contact page</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Legal',
+  title: 'Privacy Policy',
+  subtitle: 'Last updated: December 7, 2026',
+  Body,
+};
+
+export const Privacy = docsPage('/privacy', { en, he });

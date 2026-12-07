@@ -86,6 +86,7 @@ const UI = {
     toggle: 'Toggle navigation',
     copy: 'Copy',
     copied: 'Copied',
+    linkTo: 'Link to',
     guide: 'User Guide',
     support: 'Support',
     localSetup: 'Local Setup',
@@ -103,6 +104,7 @@ const UI = {
     toggle: 'הצגה או הסתרה של הניווט',
     copy: 'העתקה',
     copied: 'הועתק',
+    linkTo: 'קישור אל',
     guide: 'מדריך למשתמש',
     support: 'תמיכה',
     localSetup: 'הרצה מקומית',
@@ -142,7 +144,11 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
    */
   const inThisLanguage = (to: string): string => translatedPath(to, locale) ?? to;
 
-  const { headings, content: anchored } = anchorHeadings(children, { copy: t.copy, copied: t.copied });
+  const { headings, content: anchored } = anchorHeadings(children, {
+    copy: t.copy,
+    copied: t.copied,
+    linkTo: t.linkTo,
+  });
   const content = writeProse(anchored);
 
   /* The trail uses the sidebar title, not the page's h1: the guide's heading is
@@ -366,7 +372,7 @@ export function DocsLayout({ children, path, eyebrow, title, subtitle, dir = 'lt
         <nav className="docs-crumbs" aria-label="Breadcrumb">
           <ol>
             <li>
-              <Link to="/">{t.home}</Link>
+              <Link to={inThisLanguage('/')}>{t.home}</Link>
             </li>
             {current?.group && (
               <li>
@@ -613,7 +619,7 @@ interface Heading {
  */
 function anchorHeadings(
   children: ReactNode,
-  copyText: { copy: string; copied: string },
+  copyText: { copy: string; copied: string; linkTo: string },
 ): { headings: Heading[]; content: ReactNode } {
   const headings: Heading[] = [];
   const seen = new Set<string>();
@@ -670,7 +676,7 @@ function anchorHeadings(
       { id, className: 'has-anchor' },
       <>
         {inner}
-        <a className="heading-anchor" href={`#${id}`} aria-label={`Link to ${text}`}>
+        <a className="heading-anchor" href={`#${id}`} aria-label={`${copyText.linkTo} ${text}`}>
           #
         </a>
       </>,

@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Support';
 import { GITHUB_URL, STORE_URL } from '../lib/site';
 import { Link } from 'react-router';
 
@@ -15,9 +16,9 @@ import { Link } from 'react-router';
  * pages link to carry explicit ids, shared with the Hebrew page, so a link
  * survives a reworded heading and works in both languages.
  */
-export function Support() {
+function Body() {
   return (
-    <DocsLayout path="/support" eyebrow="Help" title="Support" subtitle="Fixes for the problems that actually come up">
+    <>
       <p>
         Most problems with WindoM fall into one of a handful of shapes. Try the matching fix below first. If none of
         them helps, <a href={`${GITHUB_URL}/issues/new`}>open an issue on GitHub</a> - or see{' '}
@@ -194,6 +195,15 @@ export function Support() {
         <a href={STORE_URL}>Chrome Web Store</a> listing are read too, though GitHub is the faster route - the store
         gives no way to reply with a follow-up question.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Help',
+  title: 'Support',
+  subtitle: 'Fixes for the problems that actually come up',
+  Body,
+};
+
+export const Support = docsPage('/support', { en, he });

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Install';
 import { STORE_URL } from '../lib/site';
 
 /**
@@ -14,9 +15,9 @@ import { STORE_URL } from '../lib/site';
  * trigger a 15px strip on the edge chosen in Settings → General, and the
  * search shortcut the Ctrl + Meta + H handler in `SearchOverlay`.
  */
-export function Install() {
+function Body() {
   return (
-    <DocsLayout path="/install" eyebrow="Get started" title="Install WindoM" subtitle="About a minute, and no account">
+    <>
       <p>
         WindoM is a Chrome extension that replaces the new tab page. Installing it is the only step most people ever
         need: the clock, weather, backgrounds, todos, quick links, quotes, search and focus mode all work the moment it
@@ -123,6 +124,15 @@ export function Install() {
           Chrome's own new tab comes back straight away.
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Get started',
+  title: 'Install WindoM',
+  subtitle: 'About a minute, and no account',
+  Body,
+};
+
+export const Install = docsPage('/install', { en, he });

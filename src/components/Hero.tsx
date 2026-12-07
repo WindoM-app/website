@@ -4,31 +4,24 @@ import { useTilt } from '../hooks/useTilt';
 import { STORE_URL } from '../lib/site';
 import { DAY } from '../lib/day';
 import type { DayCycle } from '../hooks/useDayCycle';
+import { areaPath } from '../area/paths';
+import type { Locale } from '../routes';
+import { HOME_STRINGS } from '../pages/home/strings';
 
 interface HeroProps {
   cycle: DayCycle;
   animated: boolean;
+  locale: Locale;
 }
 
 /** The specification strip. Short enough to read as a row, not a list. */
 const CAPABILITIES = [
-  { glyph: '◴', label: 'Clock' },
-  { glyph: '◌', label: 'Weather' },
-  { glyph: '◷', label: 'Calendar' },
-  { glyph: '♪', label: 'Spotify' },
-  { glyph: '▦', label: 'Markets' },
-];
-
-/**
- * What someone hesitates over before letting an extension own their new tab.
- * Each is checkable rather than a claim: the licence is MIT, the privacy policy
- * lists what is stored, and most of the product works signed out.
- */
-const FACTS = [
-  { stat: 'MIT', title: 'Open source', body: 'Every line on GitHub' },
-  { stat: 'Zero', title: 'Tracking', body: 'No analytics, no ads' },
-  { stat: 'Free', title: 'Always', body: 'No account required' },
-];
+  { glyph: '◴', key: 'clock' },
+  { glyph: '◌', key: 'weather' },
+  { glyph: '◷', key: 'calendar' },
+  { glyph: '♪', key: 'spotify' },
+  { glyph: '▦', key: 'markets' },
+] as const;
 
 /**
  * The front door.
@@ -41,7 +34,8 @@ const FACTS = [
  * The preview is the real `Stage`, scaled. It cannot go stale, which matters
  * while every screenshot the site owns predates the glass rebuild.
  */
-export function Hero({ cycle, animated }: HeroProps) {
+export function Hero({ cycle, animated, locale }: HeroProps) {
+  const t = HOME_STRINGS[locale].hero;
   const tint = DAY[cycle.stage].tint;
   const tiltRef = useTilt<HTMLDivElement>();
 
@@ -53,36 +47,33 @@ export function Hero({ cycle, animated }: HeroProps) {
 
       <div className="hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">Chrome extension</span>
+          <span className="eyebrow">{t.eyebrow}</span>
 
           <h1 id="hero-heading">
-            <span className="hero-line-1">A new tab</span>
-            <span className="hero-line-2 gradient-text">worth opening.</span>
+            <span className="hero-line-1">{t.line1}</span>
+            <span className="hero-line-2 gradient-text">{t.line2}</span>
           </h1>
 
-          <p className="lede">
-            Your calendar, the weather and what you meant to do today - waiting on the tab you already open fifty times
-            a day, on a wallpaper that moves with the hour.
-          </p>
+          <p className="lede">{t.lede}</p>
 
           <div className="btn-row">
             <a className="btn btn-primary" href={STORE_URL}>
-              Add to Chrome
+              {t.add}
             </a>
-            <Link className="btn btn-secondary" to="/guide">
-              See what it does
+            <Link className="btn btn-secondary" to={areaPath(locale, '/guide')}>
+              {t.see}
             </Link>
           </div>
 
           {/* A specification strip rather than loose tags: bracketed, on one
               line, read as a row of capabilities. */}
-          <ul className="hero-spec" aria-label="What it shows">
+          <ul className="hero-spec" aria-label={t.specLabel}>
             {CAPABILITIES.map((c) => (
-              <li key={c.label}>
+              <li key={c.key}>
                 <span className="hero-spec-glyph" aria-hidden="true">
                   {c.glyph}
                 </span>
-                {c.label}
+                {t.capabilities[c.key]}
               </li>
             ))}
           </ul>
@@ -109,7 +100,7 @@ export function Hero({ cycle, animated }: HeroProps) {
                 is exactly what should be. */}
             <div className="hero-preview">
               <div className="hero-preview-frame">
-                <Stage cycle={cycle} animated={animated} interactive />
+                <Stage cycle={cycle} animated={animated} locale={locale} interactive />
               </div>
               <span className="hero-preview-sheen" aria-hidden="true" />
             </div>
@@ -117,8 +108,8 @@ export function Hero({ cycle, animated }: HeroProps) {
             {/* A row of three, sitting below the product and lapping over its
                 bottom edge, so the cards read as floating in front of the
                 image rather than captioning it. */}
-            <ul className="hero-facts" aria-label="Key facts">
-              {FACTS.map((f) => (
+            <ul className="hero-facts" aria-label={t.factsLabel}>
+              {t.facts.map((f) => (
                 <li key={f.title}>
                   <span className="hero-fact-stat">{f.stat}</span>
                   <strong>{f.title}</strong>
@@ -130,7 +121,7 @@ export function Hero({ cycle, animated }: HeroProps) {
         </div>
       </div>
 
-      <a className="hero-cue" href="#day-stage" aria-label="Skip to the demonstration">
+      <a className="hero-cue" href="#day-stage" aria-label={t.skip}>
         <span className="hero-cue-rail" aria-hidden="true" />
       </a>
     </section>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Quotes';
 
 /**
  * The guide page for one feature: Daily Quotes.
@@ -8,9 +9,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. The Hebrew page mirrors it.
  */
-export function Quotes() {
+function Body() {
   return (
-    <DocsLayout path="/guide/quotes" eyebrow="User Guide" title="Daily Quotes">
+    <>
       <h2>Overview</h2>
 
       <p>
@@ -119,6 +120,14 @@ export function Quotes() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Daily Quotes',
+  Body,
+};
+
+export const Quotes = docsPage('/guide/quotes', { en, he });

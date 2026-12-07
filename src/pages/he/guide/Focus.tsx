@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: הגדירו מיקוד ראשי וטיימר ספירה לאחור, מ-25 דקות עד 4 שעות, ו-WindoM מעמעם את כל השאר עד הסיום..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Focus() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/focus" eyebrow="מדריך למשתמש" title="מצב פוקוס" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -185,6 +185,12 @@ export function Focus() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'מצב פוקוס',
+  Body,
+};

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Templates';
 
 /**
  * The guide page for one feature: Layout Templates.
@@ -9,9 +10,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * widgets by hand is on the Arranging Widgets page. The Hebrew page mirrors
  * this one.
  */
-export function Templates() {
+function Body() {
   return (
-    <DocsLayout path="/guide/templates" eyebrow="User Guide" title="Layout Templates">
+    <>
       <h2>Overview</h2>
 
       <p>
@@ -185,6 +186,14 @@ export function Templates() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Layout Templates',
+  Body,
+};
+
+export const Templates = docsPage('/guide/templates', { en, he });

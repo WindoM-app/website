@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Background';
 import { Wallpapers } from '../../components/Wallpapers';
 
 /**
@@ -9,9 +10,9 @@ import { Wallpapers } from '../../components/Wallpapers';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. The Hebrew page mirrors it.
  */
-export function Background() {
+function Body() {
   return (
-    <DocsLayout path="/guide/background" eyebrow="User Guide" title="Change Your Background">
+    <>
       <p>
         WindoM starts with a set of built-in photos and needs nothing from you. You can switch to your own images, or to
         photos from Unsplash. The choice is under Settings → <strong>Background</strong> →{' '}
@@ -227,6 +228,14 @@ export function Background() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Change Your Background',
+  Body,
+};
+
+export const Background = docsPage('/guide/background', { en, he });

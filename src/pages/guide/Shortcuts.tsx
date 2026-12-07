@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Shortcuts';
 
 /**
  * The guide page for the keyboard: every key the extension responds to.
@@ -9,9 +10,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * page itself, and the rest are keys that work inside a particular panel.
  * The Hebrew page mirrors it.
  */
-export function Shortcuts() {
+function Body() {
   return (
-    <DocsLayout path="/guide/shortcuts" eyebrow="User Guide" title="Keyboard Shortcuts">
+    <>
       <h2>Overview</h2>
 
       <p>
@@ -186,6 +187,14 @@ export function Shortcuts() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Keyboard Shortcuts',
+  Body,
+};
+
+export const Shortcuts = docsPage('/guide/shortcuts', { en, he });

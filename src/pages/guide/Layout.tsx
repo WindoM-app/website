@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Layout';
 
 /**
  * The guide page for one feature: arranging widgets on the new tab's grid.
@@ -9,9 +10,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * afterwards. Templates, which place widgets on the same grid, have their own
  * page. The Hebrew page mirrors this one section for section.
  */
-export function Layout() {
+function Body() {
   return (
-    <DocsLayout path="/guide/layout" eyebrow="User Guide" title="Arranging Widgets">
+    <>
       <h2>Overview</h2>
       <p>
         The new tab is a grid that fills the window: 32 columns and 18 rows, or 16 rows when the window is short. Every
@@ -201,6 +202,14 @@ export function Layout() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Arranging Widgets',
+  Body,
+};
+
+export const Layout = docsPage('/guide/layout', { en, he });

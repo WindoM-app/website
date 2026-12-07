@@ -1,4 +1,4 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../../lib/site';
 
@@ -10,9 +10,9 @@ import { CONTACT_EMAIL } from '../../lib/site';
  * paragraph - two versions of an agreement can only ever be as aligned as the
  * translation between them, so one of them has to govern.
  */
-export function Terms() {
+function Body() {
   return (
-    <DocsLayout path="/he/terms" eyebrow="משפטי" title="תנאי שימוש" subtitle="עודכן לאחרונה: 7 בדצמבר 2026" dir="rtl">
+    <>
       <div className="callout">
         <strong>הנוסח המחייב הוא האנגלי.</strong> תרגום זה ניתן לנוחות הקריאה בלבד. במקרה של סתירה או אי-בהירות,{' '}
         <Link to="/terms">הנוסח האנגלי</Link> הוא הקובע.
@@ -372,6 +372,13 @@ export function Terms() {
       <p>
         לשאלות בנוגע לתנאים אלה, ניתן לפנות אלינו בכתובת <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'משפטי',
+  title: 'תנאי שימוש',
+  subtitle: 'עודכן לאחרונה: 7 בדצמבר 2026',
+  Body,
+};

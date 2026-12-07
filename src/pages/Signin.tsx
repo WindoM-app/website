@@ -1,6 +1,7 @@
-import { Signin as SigninPage } from '../area/pages/Signin';
+import { Signin as Page } from '../area/pages/Signin';
+import type { Locale } from '../routes';
 
-/** The page itself lives in src/area; this file is where the route table and the sitemap look for it. */
-export function Signin() {
-  return <SigninPage locale="en" />;
+/** The page lives in src/area; this is the route component, and where the sitemap looks for it. */
+export function Signin({ locale }: { locale: Locale }) {
+  return <Page key={locale} locale={locale} />;
 }
