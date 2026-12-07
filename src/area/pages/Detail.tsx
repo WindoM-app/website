@@ -8,6 +8,7 @@ import { AreaLayout } from '../components/AreaLayout';
 import { ErrorState } from '../components/States';
 import { HeartIcon } from '../components/TemplateCard';
 import { TemplatePreview } from '../components/TemplatePreview';
+import { VerifyNotice } from '../components/VerifyNotice';
 import { formatCount, formatDate, messageFor } from '../format';
 import { useBootstrappedAuth, useCopy } from '../hooks';
 import { areaPath } from '../paths';
@@ -220,11 +221,21 @@ function LikeButton({ template, locale }: { template: TemplateDetail; locale: Lo
     };
   }, [status, template.id]);
 
+  // Not yet known: neither "sign in" nor a working button, so a signed-in visitor sees no flash.
+  if (status === 'unknown') {
+    return (
+      <button type="button" className="btn btn-secondary area-btn area-like" disabled>
+        <HeartIcon /> {t.detail.like}
+        <span className="num"> · {formatCount(likes, locale)}</span>
+      </button>
+    );
+  }
+
   if (status !== 'authed') {
     const next = encodeURIComponent(location.pathname);
     return (
       <Link className="btn btn-secondary area-btn area-like" to={`${areaPath(locale, '/signin')}?next=${next}`}>
-        <HeartIcon /> {status === 'unknown' ? t.detail.like : t.detail.likeSignIn}
+        <HeartIcon /> {t.detail.likeSignIn}
         <span className="num"> · {formatCount(likes, locale)}</span>
       </Link>
     );
@@ -256,12 +267,18 @@ function LikeButton({ template, locale }: { template: TemplateDetail; locale: Lo
         <HeartIcon filled={liked} /> {liked ? t.detail.liked : t.detail.like}
         <span className="num"> · {formatCount(likes, locale)}</span>
       </button>
-      {error !== null && (
-        <p className="area-inline-error" role="alert">
-          {messageFor(error, locale)}
-        </p>
-      )}
+      {error !== null && <ActionError error={error} locale={locale} />}
     </>
+  );
+}
+
+/** A like or report that failed. An unverified address gets the explanation and the resend. */
+function ActionError({ error, locale }: { error: unknown; locale: Locale }) {
+  if (error instanceof ApiError && error.code === 'EMAIL_NOT_VERIFIED') return <VerifyNotice locale={locale} alert />;
+  return (
+    <p className="area-inline-error" role="alert">
+      {messageFor(error, locale)}
+    </p>
   );
 }
 
@@ -356,6 +373,14 @@ function ReportForm({ id, locale }: { id: string; locale: Locale }) {
   const [result, setResult] = useState<'sent' | 'already' | null>(null);
   const [error, setError] = useState<unknown>(null);
 
+  if (status === 'unknown') {
+    return (
+      <button type="button" className="btn btn-secondary area-btn" disabled>
+        {t.detail.report}
+      </button>
+    );
+  }
+
   if (status !== 'authed') {
     return (
       <Link
@@ -409,11 +434,7 @@ function ReportForm({ id, locale }: { id: string; locale: Locale }) {
                   ))}
                 </select>
               </label>
-              {error !== null && (
-                <p className="area-inline-error" role="alert">
-                  {messageFor(error, locale)}
-                </p>
-              )}
+              {error !== null && <ActionError error={error} locale={locale} />}
               <button type="submit" className="btn btn-primary area-btn" disabled={busy}>
                 {t.detail.reportSend}
               </button>

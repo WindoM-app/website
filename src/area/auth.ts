@@ -18,6 +18,10 @@ import { ApiError, errorFrom, send } from './errors.ts';
  * Anonymous visitors cost the API nothing: the one boolean in localStorage
  * (`HINT_KEY`, not a credential) records that this browser signed in, and with
  * no hint `bootstrap()` makes no request at all.
+ *
+ * The same hint carries a sign-out to the other tabs: removing it fires `storage` there.
+ * `epoch` counts the deliberate changes (sign-in, sign-out), so a refresh that was
+ * already on the wire cannot overrule one that happened while it waited.
  */
 
 export type AuthStatus = 'unknown' | 'anon' | 'authed';
@@ -31,6 +35,8 @@ export interface AuthOptions {
   fetch?: typeof fetch;
   /** Where the sign-in hint lives. Defaults to `localStorage`; null in tests that want none. */
   storage?: KeyValueStore | null;
+  /** Where `storage` events from other tabs arrive. Defaults to `window` with the default storage. */
+  events?: Pick<EventTarget, 'addEventListener'> | null;
 }
 
 interface TokenReply {
@@ -47,6 +53,13 @@ export function createAuth(options: AuthOptions) {
   let status: AuthStatus = 'unknown';
   let inflight: Promise<string | null> | null = null;
   const listeners = new Set<() => void>();
+  let epoch = 0;
+  const events =
+    options.events !== undefined
+      ? options.events
+      : options.storage === undefined && typeof window !== 'undefined'
+        ? window
+        : null;
 
   const set = (nextToken: string | null, nextStatus: AuthStatus) => {
     token = nextToken;
@@ -57,7 +70,19 @@ export function createAuth(options: AuthOptions) {
     if (changed) for (const l of listeners) l();
   };
 
+  /** A sign-in or sign-out the visitor (here or in another tab) chose. */
+  const decide = (nextToken: string | null, nextStatus: AuthStatus) => {
+    epoch += 1;
+    set(nextToken, nextStatus);
+  };
+
   const hasHint = (): boolean => storage?.getItem(HINT_KEY) === '1';
+
+  events?.addEventListener('storage', (event) => {
+    const { key, newValue } = event as StorageEvent;
+    // `key` is null when the other tab cleared the whole storage.
+    if (key === null || (key === HINT_KEY && newValue === null)) decide(null, 'anon');
+  });
 
   async function post<T>(path: string, body: unknown, credentials: RequestCredentials = 'include'): Promise<T> {
     const res = await send(doFetch, `${base}${path}`, {
@@ -78,12 +103,15 @@ export function createAuth(options: AuthOptions) {
    */
   function refresh(): Promise<string | null> {
     if (inflight) return inflight;
+    const started = epoch;
     inflight = (async () => {
       try {
         const reply = await post<TokenReply>('/auth/refresh', {});
+        if (epoch !== started) return token;
         set(reply.accessToken, 'authed');
         return reply.accessToken;
       } catch (err) {
+        if (epoch !== started) return token;
         if (err instanceof ApiError && err.status > 0 && err.status < 500) {
           set(null, 'anon');
           return null;
@@ -125,6 +153,7 @@ export function createAuth(options: AuthOptions) {
         await refresh();
       } catch {
         // Offline with a hint: stay unknown-as-anon for this view, keep the hint.
+        if (status !== 'unknown') return status;
         token = null;
         status = 'anon';
         for (const l of listeners) l();
@@ -133,12 +162,12 @@ export function createAuth(options: AuthOptions) {
     },
     async login(email: string, password: string): Promise<void> {
       const reply = await post<TokenReply>('/auth/login', { email, password });
-      set(reply.accessToken, 'authed');
+      decide(reply.accessToken, 'authed');
     },
     /** Creates the account and signs in. `emailSent` is whether the verification mail went out. */
     async register(email: string, password: string, name: string): Promise<{ emailSent: boolean }> {
       const reply = await post<TokenReply>('/auth/register', { email, password, name });
-      set(reply.accessToken, 'authed');
+      decide(reply.accessToken, 'authed');
       return { emailSent: reply.emailSent === true };
     },
     /** Always succeeds from the visitor's side: the API never says whether the address exists. */
@@ -152,7 +181,7 @@ export function createAuth(options: AuthOptions) {
       codeVerifier: string;
     }): Promise<void> {
       const reply = await post<TokenReply>('/auth/google/exchange', args);
-      set(reply.accessToken, 'authed');
+      decide(reply.accessToken, 'authed');
     },
     /** Asks the API for Google's consent URL. The caller navigates to it. */
     async googleStart(redirectUri: string, codeChallenge: string): Promise<string> {
@@ -176,11 +205,11 @@ export function createAuth(options: AuthOptions) {
       } catch {
         /* the cookie may already be gone, or the network down: signing out locally still stands */
       }
-      set(null, 'anon');
+      decide(null, 'anon');
     },
     /** For a 401 the refresh could not repair. */
     clear(): void {
-      set(null, 'anon');
+      decide(null, 'anon');
     },
   };
 }

@@ -76,12 +76,54 @@ describe('ProfileMenu', () => {
     expect(screen.queryByRole('link', { name: 'Sign in' })).toBeNull();
   });
 
+  it('keeps focus on its button when the session ends under an open menu', async () => {
+    const user = userEvent.setup();
+    status = 'authed';
+    const view = mount();
+    const button = screen.getByRole('button', { name: 'Profile and settings' });
+    await user.click(button);
+    screen.getByRole('link', { name: 'My templates' }).focus();
+    status = 'anon';
+    view.rerender(
+      <MemoryRouter>
+        <ProfileMenu locale="en" current="/support" />
+      </MemoryRouter>,
+    );
+    expect(document.activeElement).toBe(button);
+  });
+
   it('stores the language choice', async () => {
     const user = userEvent.setup();
     mount('/support');
     await user.click(screen.getByRole('button', { name: 'Profile and settings' }));
     await user.click(screen.getByRole('radio', { name: 'עברית' }));
     expect(localStorage.getItem('windom-locale')).toBe('he');
+  });
+});
+
+describe('ProfileMenu link targets', () => {
+  const targets = async (locale: 'en' | 'he') => {
+    const user = userEvent.setup();
+    const { container } = mount('/support', locale);
+    await user.click(container.querySelector<HTMLButtonElement>('.profile-trigger')!);
+    const hrefs = [...container.querySelectorAll('.profile-panel a')].map((a) => a.getAttribute('href'));
+    cleanup();
+    return hrefs;
+  };
+
+  it.each([
+    ['en', ''],
+    ['he', '/he'],
+  ] as const)('%s: every link stays in the language and points at its page', async (locale, p) => {
+    status = 'authed';
+    expect(await targets(locale)).toEqual([
+      `${p}/account`,
+      `${p}/account/templates`,
+      `${p}/account/liked`,
+      `${p}/account/data`,
+    ]);
+    status = 'anon';
+    expect(await targets(locale)).toEqual([`${p}/signin`, `${p}/signin?mode=register`]);
   });
 });
 

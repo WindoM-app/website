@@ -258,6 +258,17 @@ export function Terms() {
         templates at any time. For a copyright complaint, see section 12; for anything else about a template, email{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
+      <h3>Creator profiles and collections</h3>
+      <p>
+        You may choose a handle, write a bio, turn on a public creator profile and group templates into collections. The
+        same rules apply to a handle, bio, collection name and description as to a template: nothing on the prohibited
+        list above. In particular, do not take a handle that impersonates someone or squat names; we may refuse reserved
+        names, and may remove or reassign a handle that breaks these Terms. You keep ownership of what you write and
+        give WindoM the same licence as for a template, only to show it, until you delete it or your account. A creator
+        profile is public only if you turn it on; a collection is public unless you make it private. An account may keep
+        20 collections of up to 50 templates each. A public collection reported by five different accounts is hidden
+        until reviewed, and we may hide or remove any collection or profile content as we may a template.
+      </p>
       <h2>7. Open-source license</h2>
       <p>
         WindoM is open-source software released under the <strong>MIT License</strong>. The source code is available at{' '}
@@ -333,12 +344,13 @@ export function Terms() {
       </p>
       <h2>12. Copyright and content complaints</h2>
       <p>
-        The only public user content WindoM hosts is the community templates described in section 6. Background images
-        and todos stay in your own browser, and the settings you sync are private to your account. The photos shown come
-        from Unsplash, which is responsible for them. If you believe something shown by WindoM, or code in its
-        repository, infringes your copyright, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the
-        subject &ldquo;Copyright&rdquo;, identify the work and where it appears (for a community template, its address
-        in the gallery), and we will look at it promptly. Open-source dependencies and their licences are listed in the{' '}
+        The only public user content WindoM hosts is what section 6 describes: community templates, creator profiles and
+        collections. Background images and todos stay in your own browser, and the settings you sync are private to your
+        account. The photos shown come from Unsplash, which is responsible for them. If you believe something shown by
+        WindoM, or code in its repository, infringes your copyright, email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the subject &ldquo;Copyright&rdquo;, identify the
+        work and where it appears (for a community template, its address in the gallery), and we will look at it
+        promptly. Open-source dependencies and their licences are listed in the{' '}
         <a href="https://github.com/WindoM-app/windom/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">
           third-party notices
         </a>

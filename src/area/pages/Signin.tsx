@@ -5,6 +5,7 @@ import { SITE } from '../../lib/site';
 import { auth, newPkce } from '../auth';
 import { ApiError } from '../errors';
 import { AreaLayout } from '../components/AreaLayout';
+import { VerifyNotice } from '../components/VerifyNotice';
 import { messageFor, safeNext } from '../format';
 import { useBootstrappedAuth } from '../hooks';
 import { areaPath } from '../paths';
@@ -28,7 +29,8 @@ interface GoogleFlow {
  * leaves for Google and comes back to `/signin?code=&state=`, and the code is
  * traded (with the verifier kept in sessionStorage for exactly that round trip)
  * for the same session an email sign-in gives. Nothing here stores the access
- * token; see auth.ts.
+ * token; see auth.ts. A cancelled or refused round trip comes back with an
+ * explanation and the same `next`.
  */
 export function Signin({ locale }: { locale: Locale }) {
   const t = STRINGS[locale];
@@ -38,9 +40,12 @@ export function Signin({ locale }: { locale: Locale }) {
   const status = useBootstrappedAuth();
 
   const home = areaPath(locale, '/account');
-  const next = safeNext(params.get('next'), home);
+  // Set after a Google round trip that failed: the address bar no longer carries `next`.
+  const [returnTo, setReturnTo] = useState<string | null>(null);
+  const next = returnTo ?? safeNext(params.get('next'), home);
   const code = params.get('code');
   const state = params.get('state');
+  const refused = params.get('error');
 
   const [mode, setMode] = useState<Mode>(params.get('mode') === 'register' ? 'register' : 'login');
   const [name, setName] = useState('');
@@ -54,7 +59,7 @@ export function Signin({ locale }: { locale: Locale }) {
 
   // Coming back from Google.
   useEffect(() => {
-    if (!code || !state || exchanged.current) return;
+    if (!(refused || (code && state)) || exchanged.current) return;
     exchanged.current = true;
     let flow: GoogleFlow | null;
     try {
@@ -65,18 +70,24 @@ export function Signin({ locale }: { locale: Locale }) {
     }
     // The code and state are single-use; take them out of the address bar either way.
     window.history.replaceState(null, '', window.location.pathname);
-    if (!flow?.verifier) {
-      setError(s.invalid);
+    const target = safeNext(flow?.next, home);
+    if (refused || !code || !state || !flow?.verifier) {
+      setReturnTo(target);
+      setError(s.googleFailed);
       return;
     }
-    const target = safeNext(flow.next, home);
     setBusy(true);
     auth
       .completeGoogle({ code, state, redirectUri: GOOGLE_RETURN, codeVerifier: flow.verifier })
       .then(() => navigate(target, { replace: true }))
-      .catch((err: unknown) => setError(messageFor(err, locale)))
+      .catch((err: unknown) => {
+        setReturnTo(target);
+        // 400/401 is a state or code the API will not take: our server did not break.
+        const rejected = err instanceof ApiError && (err.status === 400 || err.status === 401);
+        setError(rejected ? s.googleFailed : messageFor(err, locale));
+      })
       .finally(() => setBusy(false));
-  }, [code, state, home, locale, navigate, s.invalid]);
+  }, [code, state, refused, home, locale, navigate, s.googleFailed]);
 
   const startGoogle = async () => {
     setError(null);
@@ -133,9 +144,17 @@ export function Signin({ locale }: { locale: Locale }) {
           {s.createdTitle}
         </h2>
         <p role="status">{created.emailSent ? s.createdSent : s.createdNotSent}</p>
+        {!created.emailSent && <VerifyNotice locale={locale} />}
         <button type="button" className="btn btn-primary area-btn" onClick={() => navigate(next, { replace: true })}>
           {s.continue}
         </button>
+      </section>
+    );
+  } else if (status === 'unknown' && !code) {
+    // Also what is prerendered: a signed-in visitor must not see the form flash by.
+    body = (
+      <section className="area-panel area-auth" aria-label={s.title}>
+        <p role="status">{s.checking}</p>
       </section>
     );
   } else if (status === 'authed' && !busy) {

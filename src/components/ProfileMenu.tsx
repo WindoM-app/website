@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { Locale } from '../routes';
 import { translatedPath } from '../lib/docs';
@@ -91,6 +91,14 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
     };
   }, [open]);
 
+  // The session can end under an open menu (expired, or signed out in another tab). The
+  // entry that had focus is then gone; keep the keyboard in the menu's button.
+  useEffect(() => {
+    if (open && document.activeElement === document.body) button.current?.focus();
+    // Only a change of status: opening the menu with a mouse must not move focus.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
   const close = () => {
     setOpen(false);
     onNavigate?.();
@@ -131,7 +139,7 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
       <div className="profile-panel" id={panelId} hidden={!open}>
         <div className="profile-group">
           {status === 'unknown' ? null : authed ? (
-            <>
+            <Fragment key="in">
               <Link className="profile-item" to={to('/account')} onClick={close}>
                 {t.account}
               </Link>
@@ -154,9 +162,9 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
               >
                 {t.signOut}
               </button>
-            </>
+            </Fragment>
           ) : (
-            <>
+            <Fragment key="out">
               <p className="profile-note">{t.why}</p>
               <Link className="profile-item profile-primary" to={to('/signin')} onClick={close}>
                 {t.signIn}
@@ -164,7 +172,7 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
               <Link className="profile-item" to={`${to('/signin')}?mode=register`} onClick={close}>
                 {t.create}
               </Link>
-            </>
+            </Fragment>
           )}
         </div>
         <fieldset className="profile-group">

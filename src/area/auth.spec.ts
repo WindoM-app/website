@@ -153,3 +153,61 @@ describe('auth sign-in and out', () => {
     expect(called).toContain('codeChallengeMethod=S256');
   });
 });
+
+describe('sign-out in another tab', () => {
+  const setup = () => {
+    const storage = memory();
+    const events = new EventTarget();
+    const fetchMock = vi.fn(async () => ok({ accessToken: 'T' }));
+    const auth = createAuth({ baseUrl: 'https://api.test', fetch: fetchMock as never, storage, events });
+    const fire = (key: string | null, newValue: string | null) =>
+      events.dispatchEvent(Object.assign(new Event('storage'), { key, newValue }));
+    return { auth, fire, fetchMock, storage };
+  };
+
+  it('signs this tab out and tells the listeners when the hint is removed', async () => {
+    const { auth, fire, fetchMock } = setup();
+    await auth.login('a@b.co', 'password1');
+    const listener = vi.fn();
+    auth.subscribe(listener);
+    fire(HINT_KEY, null);
+    expect(auth.status).toBe('anon');
+    expect(auth.token).toBeNull();
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('also on localStorage.clear(), and ignores other keys and a sign-in', async () => {
+    const { auth, fire } = setup();
+    await auth.login('a@b.co', 'password1');
+    fire('windom-locale', null);
+    fire(HINT_KEY, '1');
+    expect(auth.status).toBe('authed');
+    fire(null, null);
+    expect(auth.status).toBe('anon');
+  });
+
+  it('a refresh answered after the sign-out does not bring the session back', async () => {
+    let release!: (r: Response) => void;
+    const { auth, fire, fetchMock, storage } = setup();
+    fetchMock.mockImplementationOnce(() => new Promise<Response>((resolve) => (release = resolve)));
+    const pending = auth.refresh();
+    fire(HINT_KEY, null);
+    release(ok({ accessToken: 'LATE' }));
+    expect(await pending).toBeNull();
+    expect(auth.status).toBe('anon');
+    expect(auth.token).toBeNull();
+    expect(storage.getItem(HINT_KEY)).toBeNull();
+  });
+
+  it('a failing refresh that started before a sign-in does not undo it', async () => {
+    let release!: (r: Response) => void;
+    const { auth, fetchMock } = setup();
+    fetchMock.mockImplementationOnce(() => new Promise<Response>((resolve) => (release = resolve)));
+    const pending = auth.refresh();
+    await auth.login('a@b.co', 'password1');
+    release(ok({ message: 'No refresh token' }, 401));
+    expect(await pending).toBe('T');
+    expect(auth.status).toBe('authed');
+  });
+});
