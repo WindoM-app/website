@@ -138,7 +138,7 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
               <Link className="profile-item" to={to('/account/templates')} onClick={close}>
                 {t.templates}
               </Link>
-              <Link className="profile-item" to={to('/templates')} onClick={close}>
+              <Link className="profile-item" to={to('/account/liked')} onClick={close}>
                 {t.liked}
               </Link>
               <Link className="profile-item" to={to('/account/data')} onClick={close}>

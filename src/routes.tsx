@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { Home } from './pages/Home';
+import { ACCOUNT_SECTIONS, accountPath, type AccountSection } from './area/sections';
 import { Templates } from './pages/Templates';
 import { Templates as TemplatesHe } from './pages/he/Templates';
 import { Signin } from './pages/Signin';
@@ -110,6 +111,50 @@ export interface SiteRoute {
    */
   noindex?: boolean;
 }
+
+/** Titles and descriptions of the account hub, one entry per section and language. */
+const ACCOUNT_COPY: Record<AccountSection, { en: [string, string]; he: [string, string] }> = {
+  overview: {
+    en: ['Your account', 'Your WindoM account: name, email, verification and member since.'],
+    he: ['החשבון שלך', 'חשבון WindoM שלך: שם, אימייל, אימות וחבר מאז.'],
+  },
+  templates: {
+    en: ['My templates', 'The community templates you published: edit, hide or delete them.'],
+    he: ['התבניות שלי', 'תבניות הקהילה שפרסמתם: עריכה, הסתרה ומחיקה.'],
+  },
+  liked: {
+    en: ['Liked templates', 'The community templates you liked.'],
+    he: ['תבניות שאהבתי', 'תבניות הקהילה שנתתם להן לייק.'],
+  },
+  sessions: {
+    en: ['Signed-in devices', 'Every browser or device signed in to your WindoM account.'],
+    he: ['מכשירים מחוברים', 'כל דפדפן או מכשיר שמחובר לחשבון WindoM שלכם.'],
+  },
+  activity: {
+    en: ['Account activity', 'Recent security events on your WindoM account.'],
+    he: ['פעילות בחשבון', 'אירועי אבטחה אחרונים בחשבון WindoM שלכם.'],
+  },
+  data: {
+    en: ['Data and privacy', 'Download everything WindoM holds about you, or delete your account.'],
+    he: ['נתונים ופרטיות', 'הורדת כל המידע ש-WindoM מחזיק עליכם, או מחיקת החשבון.'],
+  },
+};
+
+/** The account hub, `/account` and `/account/<section>` with Hebrew twins. All noindex: nothing there for a crawler. */
+const ACCOUNT_ROUTES: SiteRoute[] = ACCOUNT_SECTIONS.flatMap((section) =>
+  (['en', 'he'] as const).map((locale): SiteRoute => {
+    const [title, description] = ACCOUNT_COPY[section][locale];
+    return {
+      path: accountPath(locale, section),
+      element: locale === 'he' ? <AccountHe section={section} /> : <Account section={section} />,
+      locale,
+      title,
+      description,
+      twinOf: accountPath('en', section),
+      noindex: true,
+    };
+  }),
+);
 
 export const ROUTES: SiteRoute[] = [
   {
@@ -766,24 +811,7 @@ export const ROUTES: SiteRoute[] = [
     twinOf: '/signin',
     noindex: true,
   },
-  {
-    path: '/account',
-    element: <Account />,
-    locale: 'en',
-    title: 'Your account',
-    description: 'Your WindoM templates, likes, signed-in devices, activity and data export.',
-    twinOf: '/account',
-    noindex: true,
-  },
-  {
-    path: '/he/account',
-    element: <AccountHe />,
-    locale: 'he',
-    title: 'החשבון שלך',
-    description: 'התבניות, הלייקים, המכשירים המחוברים, הפעילות וייצוא הנתונים של WindoM.',
-    twinOf: '/account',
-    noindex: true,
-  },
+  ...ACCOUNT_ROUTES,
 ];
 
 /** Whether two paths are the same page in different languages. */
