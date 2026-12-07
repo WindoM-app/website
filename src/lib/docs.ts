@@ -71,6 +71,8 @@ export function localeOf(path: string): Locale {
 export interface NavLink {
   path: string;
   label: string;
+  /** The label on Hebrew pages. */
+  labelHe: string;
   /**
    * English paths that belong to this item without being it, so the bar still
    * says where you are on a page the item does not itself point at. A
@@ -94,11 +96,15 @@ export interface NavLink {
  * Docker and Postgres; developers reach that page from the sidebar and footer.
  */
 export const NAV_LINKS: NavLink[] = [
-  { path: '/guide', label: 'Guide', also: ['/guide/*'] },
-  { path: '/templates', label: 'Templates', also: ['/templates/*', '/account', '/signin'] },
-  { path: '/support', label: 'Support', also: ['/contact', '/about'] },
-  { path: '/install', label: 'Docs', also: ['/local-setup'] },
-  { path: '/#updates', label: 'Changelog' },
+  { path: '/install', label: 'Docs', labelHe: 'תיעוד', also: ['/local-setup', '/guide', '/guide/*'] },
+  { path: '/support', label: 'Support', labelHe: 'תמיכה', also: ['/contact', '/about'] },
+  // Points at the gallery until the /community hub exists (website #29).
+  {
+    path: '/templates',
+    label: 'Community',
+    labelHe: 'קהילה',
+    also: ['/templates/*', '/community', '/u/*', '/whats-new'],
+  },
 ];
 
 /**

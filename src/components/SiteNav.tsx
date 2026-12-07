@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { SITE, GITHUB_URL } from '../lib/site';
-import { NAV_LINKS, LOCALES, translatedPath, type Locale } from '../lib/docs';
+import { NAV_LINKS, translatedPath, type Locale } from '../lib/docs';
+import { ProfileMenu } from './ProfileMenu';
 
 interface SiteNavProps {
   /** Marks the matching link as current. Pass the page's own path. */
@@ -59,9 +60,7 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
           <nav className={`site-nav-links${open ? ' is-open' : ''}`} aria-label={t.main} id="site-nav-links">
             {NAV_LINKS.map((link) => {
               // A hash link stays on the home page; the rest follow the language.
-              const to = link.path.startsWith('/#')
-                ? link.path
-                : ((locale === 'he' ? translatedPath(link.path, 'he') : undefined) ?? link.path);
+              const to = (locale === 'he' ? translatedPath(link.path, 'he') : undefined) ?? link.path;
               /* Against `to`, not `link.path`. `current` is the page's real path,
                so on /he/guide the untranslated /guide could never match it and
                no item was marked at all: a screen-reader user on the Hebrew
@@ -79,18 +78,18 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
                   onClick={() => setOpen(false)}
                   viewTransition
                 >
-                  {link.label}
+                  {locale === 'he' ? link.labelHe : link.label}
                 </Link>
               );
             })}
           </nav>
 
           <div className="site-nav-end">
-            {current && <LocaleSwitch path={current} locale={locale} />}
-
             <a className="site-nav-icon" href={GITHUB_URL} aria-label={t.github} rel="noreferrer">
               <GitHubMark />
             </a>
+
+            <ProfileMenu locale={locale} current={current} />
 
             <button
               type="button"
@@ -124,30 +123,6 @@ function inSection(also: string[] | undefined, current: string | undefined): boo
 }
 
 /**
- * The language control.
- *
- * Points at this page's twin rather than at the other language's home, and as a
- * route change rather than a page load - so switching keeps your scroll
- * position and the open sidebar group, which is the only version of this
- * control that is useful in the middle of a long document.
- *
- * Absent where there is no translation to offer: a control that advertises a
- * language the page does not have is worse than no control.
- */
-function LocaleSwitch({ path, locale }: { path: string; locale: Locale }) {
-  const other = LOCALES.find((l) => l.code !== locale);
-  const to = other ? translatedPath(path, other.code) : undefined;
-  if (!other || !to) return null;
-
-  return (
-    <Link className="locale-switch" to={to} lang={other.code} hrefLang={other.code} viewTransition>
-      <GlobeGlyph />
-      <span>{other.label}</span>
-    </Link>
-  );
-}
-
-/**
  * The product mark.
  *
  * Drawn rather than placed: the shipped icon is a PNG whose monogram turns to
@@ -177,16 +152,6 @@ function WindoMMark() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-    </svg>
-  );
-}
-
-function GlobeGlyph() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.3" stroke="currentColor" strokeWidth="1.2" />
-      <ellipse cx="8" cy="8" rx="2.7" ry="6.3" stroke="currentColor" strokeWidth="1.2" />
-      <line x1="1.8" y1="8" x2="14.2" y2="8" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
