@@ -59,7 +59,6 @@ export function Gallery({ locale }: { locale: Locale }) {
     <AreaLayout
       locale={locale}
       path={areaPath(locale, '/templates')}
-      section="templates"
       eyebrow={t.gallery.eyebrow}
       title={t.gallery.title}
       lede={t.gallery.lede}

@@ -10,8 +10,6 @@ interface Props {
   locale: Locale;
   /** The page's own path, for the language switch and the nav's current marker. */
   path: string;
-  /** Which area section to mark in the sub-navigation. */
-  section?: 'templates' | 'account';
   eyebrow?: string;
   title: ReactNode;
   lede?: ReactNode;
@@ -19,11 +17,11 @@ interface Props {
 }
 
 /**
- * The shell of the community pages: the site bar, a two-link area navigation, the
+ * The shell of the community pages: the site bar, the
  * page header, and the footer in the page's language. Hebrew sets `dir="rtl"` on
  * the wrapper, so every logical property below it mirrors.
  */
-export function AreaLayout({ locale, path, section, eyebrow, title, lede, children }: Props) {
+export function AreaLayout({ locale, path, eyebrow, title, lede, children }: Props) {
   const t = STRINGS[locale];
   const dir = locale === 'he' ? 'rtl' : 'ltr';
   const to = (p: string) => areaPath(locale, p);
@@ -37,14 +35,6 @@ export function AreaLayout({ locale, path, section, eyebrow, title, lede, childr
 
       <header className="page-header area-header">
         <div className="wrap area-wrap">
-          <nav className="area-subnav" aria-label={t.area.nav}>
-            <Link to={to('/templates')} aria-current={section === 'templates' ? 'page' : undefined}>
-              {t.area.templates}
-            </Link>
-            <Link to={to('/account')} aria-current={section === 'account' ? 'page' : undefined}>
-              {t.area.account}
-            </Link>
-          </nav>
           {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           <h1 className="area-title">{title}</h1>
           {lede && <p className="lede">{lede}</p>}
