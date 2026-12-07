@@ -6,6 +6,7 @@ import { auth } from '../auth';
 import { AccountRail } from '../components/AccountRail';
 import { AreaLayout } from '../components/AreaLayout';
 import { ErrorState, SkeletonGrid } from '../components/States';
+import { VerifyNotice } from '../components/VerifyNotice';
 import { messageFor } from '../format';
 import { useBootstrappedAuth, useLoad } from '../hooks';
 import { areaPath } from '../paths';
@@ -74,7 +75,12 @@ export function Account({ locale, section }: { locale: Locale; section: AccountS
 function Section({ locale, section, onDeleted }: { locale: Locale; section: AccountSection; onDeleted: () => void }) {
   switch (section) {
     case 'templates':
-      return <MyTemplates locale={locale} />;
+      return (
+        <>
+          <UnverifiedNotice locale={locale} />
+          <MyTemplates locale={locale} />
+        </>
+      );
     case 'liked':
       return <LikedTemplates locale={locale} />;
     case 'sessions':
@@ -85,6 +91,13 @@ function Section({ locale, section, onDeleted }: { locale: Locale; section: Acco
     case 'data':
       return <WithMe locale={locale} section={section} onDeleted={onDeleted} />;
   }
+}
+
+/** Publishing happens in the extension, so say up front on this page why it would be refused. */
+function UnverifiedNotice({ locale }: { locale: Locale }) {
+  const me = useLoad<MeProfile>(() => api.me());
+  if (me.state.status !== 'ready' || me.state.data.emailVerified !== false) return null;
+  return <VerifyNotice locale={locale} />;
 }
 
 /** The two sections that need the profile load it once, here. */

@@ -4,6 +4,7 @@ import { api } from '../api';
 import { auth } from '../auth';
 import { ApiError } from '../errors';
 import { ErrorState } from '../components/States';
+import { VerifyNotice } from '../components/VerifyNotice';
 import { formatDate, messageFor } from '../format';
 import { useLoad } from '../hooks';
 import { STRINGS } from '../strings';
@@ -40,7 +41,6 @@ export function Overview({
   const [name, setName] = useState(me.name);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [resent, setResent] = useState(false);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,27 +72,7 @@ export function Overview({
         <dt>{a.joined}</dt>
         <dd>{formatDate(me.createdAt, locale)}</dd>
       </dl>
-      {!me.emailVerified && (
-        <p className="area-note">
-          {t.common.notVerified}{' '}
-          {resent ? (
-            <span role="status">{t.common.resent}</span>
-          ) : (
-            <button
-              type="button"
-              className="area-linkbtn"
-              onClick={() =>
-                void api.resendVerification().then(
-                  () => setResent(true),
-                  (err: unknown) => setMsg({ ok: false, text: messageFor(err, locale) }),
-                )
-              }
-            >
-              {t.common.resend}
-            </button>
-          )}
-        </p>
-      )}
+      {!me.emailVerified && <VerifyNotice locale={locale} />}
       <form className="area-form area-inline-form" onSubmit={(e) => void save(e)}>
         <label className="area-field">
           <span>{a.rename}</span>

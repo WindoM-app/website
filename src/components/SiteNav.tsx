@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { SITE, GITHUB_URL } from '../lib/site';
 import { NAV_LINKS, translatedPath, type Locale } from '../lib/docs';
@@ -32,18 +32,42 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
   const [open, setOpen] = useState(false);
   const t = UI[locale];
 
+  const links = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  /** Closed without going anywhere: focus goes back to the button that opened it. */
+  const dismiss = () => {
+    setOpen(false);
+    toggle.current?.focus();
+  };
+
   /**
-   * A menu left open across a navigation is a menu covering the page you asked
-   * for. Escape closes it, because a disclosure that traps a keyboard user is
-   * worse than no disclosure.
+   * The open panel sits over a scrim, so focus must not wander behind it. It moves
+   * to the first link, Tab cycles the links and the toggle (which comes after the
+   * links on screen but is the way out), and Escape closes and returns.
    */
   useEffect(() => {
     if (!open) return;
+    const items = () => [...(links.current?.querySelectorAll('a') ?? []), toggle.current!];
+    items()[0]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') dismiss();
+      if (event.key !== 'Tab') return;
+      const all = items();
+      const at = all.indexOf(document.activeElement as HTMLAnchorElement);
+      if (at < 0) return;
+      event.preventDefault();
+      all[(at + (event.shiftKey ? -1 : 1) + all.length) % all.length]?.focus();
     };
+    // Widened past the breakpoint (a rotated phone): the toggle is gone, so is the menu.
+    const wide = window.matchMedia?.('(min-width: 761px)');
+    const onWide = () => wide?.matches && setOpen(false);
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    wide?.addEventListener('change', onWide);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      wide?.removeEventListener('change', onWide);
+    };
   }, [open]);
 
   return (
@@ -57,7 +81,12 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
 
           {/* Hidden from the accessibility tree when collapsed rather than merely
             off screen, so a screen reader is not offered links it cannot reach. */}
-          <nav className={`site-nav-links${open ? ' is-open' : ''}`} aria-label={t.main} id="site-nav-links">
+          <nav
+            className={`site-nav-links${open ? ' is-open' : ''}`}
+            aria-label={t.main}
+            id="site-nav-links"
+            ref={links}
+          >
             {NAV_LINKS.map((link) => {
               // A hash link stays on the home page; the rest follow the language.
               const to = (locale === 'he' ? translatedPath(link.path, 'he') : undefined) ?? link.path;
@@ -92,6 +121,7 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
             <ProfileMenu locale={locale} current={current} />
 
             <button
+              ref={toggle}
               type="button"
               className="nav-toggle"
               aria-expanded={open}
@@ -107,7 +137,7 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
       {/* Outside the header: its backdrop filter would make a fixed child
         position against the bar instead of the viewport. A tap anywhere on it
         closes the menu, which until now stayed open over the page. */}
-      {open && <div className="nav-scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
+      {open && <div className="nav-scrim" aria-hidden="true" onClick={dismiss} />}
     </>
   );
 }

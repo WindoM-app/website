@@ -44,6 +44,9 @@ const en = {
     notVerified: 'Verify your email address first - we sent you a link when you signed up.',
     resend: 'Send the link again',
     resent: 'Verification email sent.',
+    verifyWhy:
+      'Your email address is not verified yet. Liking, reporting and publishing need a verified address, which keeps throwaway accounts out of the gallery. Open the link we emailed you (check spam too), then try again.',
+    alreadyVerified: 'This address is already verified. Try again.',
   },
   gallery: {
     eyebrow: 'Community',
@@ -138,6 +141,7 @@ const en = {
     tabRegister: 'Create account',
     google: 'Continue with Google',
     googleBusy: 'Opening Google…',
+    googleFailed: 'Google sign-in did not finish. Try again, or use your email and password.',
     googleUnavailable: 'Google sign-in is not available on the website yet. Use your email and password.',
     or: 'or',
     name: 'Name',
@@ -310,6 +314,9 @@ const he: Strings = {
     notVerified: 'קודם צריך לאמת את כתובת האימייל - שלחנו קישור בעת ההרשמה.',
     resend: 'שליחת הקישור שוב',
     resent: 'אימייל האימות נשלח.',
+    verifyWhy:
+      'כתובת האימייל שלכם עדיין לא אומתה. לייק, דיווח ופרסום דורשים כתובת מאומתת, כדי שחשבונות חד-פעמיים לא ימלאו את הגלריה. פתחו את הקישור ששלחנו באימייל (בדקו גם בספאם), ואז נסו שוב.',
+    alreadyVerified: 'הכתובת כבר מאומתת. נסו שוב.',
   },
   gallery: {
     eyebrow: 'קהילה',
@@ -405,6 +412,7 @@ const he: Strings = {
     tabRegister: 'יצירת חשבון',
     google: 'המשך עם Google',
     googleBusy: 'פותח את Google…',
+    googleFailed: 'ההתחברות עם Google לא הושלמה. נסו שוב, או התחברו עם אימייל וסיסמה.',
     googleUnavailable: 'התחברות עם Google עדיין לא זמינה באתר. השתמשו באימייל ובסיסמה.',
     or: 'או',
     name: 'שם',

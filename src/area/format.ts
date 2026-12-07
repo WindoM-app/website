@@ -42,8 +42,25 @@ export function parseTags(input: string): string[] {
   return [...new Set(slugs)].slice(0, 5);
 }
 
-/** The `next` a sign-in should return to: a path on this site, never an address elsewhere. */
+/**
+ * The `next` a sign-in should return to: a path on this site, never an address elsewhere.
+ *
+ * Checked as the browser will read it, not as typed: the URL parser drops tabs and newlines
+ * and collapses dot segments, so `/<tab>/evil.com` and `/..//evil.com` both become
+ * `//evil.com`. The router hands a path `pushState` refuses to `location.assign`, which
+ * would follow it off the site. The sign-in page itself is refused too: it would loop.
+ */
 export function safeNext(next: string | null | undefined, fallback: string): string {
-  if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return fallback;
+  // eslint-disable-next-line no-control-regex
+  if (!next || !next.startsWith('/') || /[\u0000- \u007f\\\s]/.test(next)) return fallback;
+  const base = 'https://site.invalid';
+  let url: URL;
+  try {
+    url = new URL(next, base);
+  } catch {
+    return fallback;
+  }
+  if (next.startsWith('//') || url.origin !== base || url.pathname.startsWith('//')) return fallback;
+  if (/^\/(he\/)?signin(\.html|\/.*)?$/.test(url.pathname)) return fallback;
   return next;
 }

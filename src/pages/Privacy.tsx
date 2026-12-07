@@ -56,6 +56,10 @@ export function Privacy() {
         <li>Your email address and a bcrypt-hashed password</li>
         <li>Your display name</li>
         <li>
+          If you set them: a handle, a short bio, whether your creator profile is public, and your template collections
+          (see &ldquo;Public creator profiles&rdquo; and &ldquo;Collections&rdquo; below)
+        </li>
+        <li>
           Your dashboard settings - synced so preferences are consistent across your devices. This includes your display
           name, your quick links (names and URLs) and the city name you typed for weather. They are stored as ordinary
           JSON in the database, not encrypted field by field. If you enter your own Unsplash access key, it is kept only
@@ -76,10 +80,10 @@ export function Privacy() {
         </li>
         <li>
           A security log of sensitive account actions (sign-ins and failed sign-in attempts, sign-outs, password changes
-          and resets, email verification, session revocations, connecting or disconnecting integrations, and data
-          exports): each entry holds only the action, its time, the session it concerns and the same browser and
-          operating system name, never an IP address, email or token; entries are deleted after 180 days, or immediately
-          with your account
+          and resets, email verification, session revocations, connecting or disconnecting integrations, publishing a
+          template, changing your handle, and data exports): each entry holds only the action, its time, the session it
+          concerns and the same browser and operating system name, never an IP address, email or token; entries are
+          deleted after 180 days, or immediately with your account
         </li>
       </ul>
       <p>
@@ -89,11 +93,12 @@ export function Privacy() {
       </p>
       <p>
         You can delete your account and all associated server-side data at any time from
-        <strong>Settings → Account → Delete account</strong>. Your data is deleted from our database immediately. Copies
-        that can remain in server logs and database backups are not used for anything and expire on their own within 30
-        days. You can also download a JSON copy of this data, with passwords, tokens and API keys left out, from the
-        authenticated <code>GET /me/export</code> endpoint. If you have published templates to the community gallery,
-        see &ldquo;Community templates&rdquo; below for what that adds.
+        <strong>Settings → Account → Delete account</strong> in the extension, or under Account on this website. Your
+        data is deleted from our database immediately. Copies that can remain in server logs and database backups are
+        not used for anything and expire on their own within 30 days. You can also download a JSON copy of this data,
+        with passwords, tokens and API keys left out, from the authenticated <code>GET /me/export</code> endpoint. If
+        you have published templates to the community gallery, see &ldquo;Community templates&rdquo; below for what that
+        adds.
       </p>
       <h2>Community templates (optional)</h2>
       <p>
@@ -146,6 +151,48 @@ export function Privacy() {
         still see it in your own list, and a hidden template cannot be edited. To ask about a removal, write to{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
+      <h3>Public creator profiles</h3>
+      <p>
+        A creator profile is off until you turn it on. A new account has no handle, an empty bio and a private profile.
+        Choosing a handle or making the profile public needs a verified email address. While your profile is public,
+        anyone can see, without an account:
+      </p>
+      <ul>
+        <li>Your handle</li>
+        <li>Your display name (or &ldquo;Anonymous&rdquo;, as above)</li>
+        <li>Your bio</li>
+        <li>Your join month (year and month, not the day)</li>
+        <li>
+          Your published templates, how many there are and how many likes they have in total, and the number of your
+          public collections that hold at least one template
+        </li>
+      </ul>
+      <p>
+        Your email address is never part of a profile. You can turn the profile off again: the profile page then stops
+        being served, while your published templates stay in the gallery under your display name. Public pages may be
+        cached for a few minutes, so a change can take that long to be seen everywhere. A handle belongs to one account,
+        can be changed once every 30 days, and is freed when the account is deleted.
+      </p>
+      <h3>Collections</h3>
+      <p>
+        A collection is a named list of templates, yours or other people&apos;s, with an optional description. A new
+        collection is public unless you choose private. Anyone can open a public collection and see its name,
+        description, templates, dates and your display name (or &ldquo;Anonymous&rdquo;), whether or not you have a
+        public profile; your handle is added only while your profile is public. A private collection is shown only to
+        you.
+      </p>
+      <p>
+        Signed-in users with a verified email address can report a public collection. As with templates, we store the
+        reason and that the report is yours, reports are not public, and the fifth report from a different account hides
+        the collection until it has been reviewed. There is no report button for a creator profile; write to{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+      <p>
+        Deleting your account deletes your handle, bio, collections and your reports of collections, and your templates
+        leave other people&apos;s collections. The data export includes your handle, bio, profile setting, collections,
+        the templates in them and your collection reports.
+      </p>
+
       <h2>Google Calendar integration (optional)</h2>
       <p>
         If you connect your Google account, WindoM requests the following read-only scopes in a single OAuth consent:
@@ -537,11 +584,14 @@ export function Privacy() {
       </p>
       <h2>This website</h2>
       <p>
-        windom.app is a static site served by GitHub Pages. It sets no cookies and runs no analytics. It stores two
-        display preferences, the sidebar state and whether animation is paused, in your browser's local storage, and
-        they never leave it. The pages load fonts from Google Fonts, so Google receives your IP address and browser
-        details when a page loads, and GitHub, as the host, keeps ordinary server logs. The site itself stores no user
-        content; the community pages show templates that people have published, loaded from the WindoM API.
+        windom.app is a static site served by GitHub Pages. It runs no analytics. It keeps display preferences (the
+        sidebar state, which documentation groups are open, whether animation is paused and your language choice) in
+        your browser&apos;s local storage, and they never leave it. If you sign in here, local storage also notes that
+        this browser has a session, session storage holds a one-time value while a Google sign-in is under way, and the
+        WindoM API sets one <code>HttpOnly</code> cookie that keeps you signed in for up to 7 days without use. Signing
+        out removes it. The pages load fonts from Google Fonts, so Google receives your IP address and browser details
+        when a page loads, and GitHub, as the host, keeps ordinary server logs. The site itself stores no user content;
+        the community pages show what people have published, loaded from the WindoM API.
       </p>
       <h2>How long we keep data</h2>
       <table>
@@ -563,6 +613,10 @@ export function Privacy() {
           <tr>
             <td>Community templates you published, your likes and your reports</td>
             <td>Until you delete the template, or until you delete the account</td>
+          </tr>
+          <tr>
+            <td>Handle, bio and collections</td>
+            <td>Until you change or delete them, or until you delete the account</td>
           </tr>
           <tr>
             <td>Calendar, Spotify and GitHub results</td>
@@ -609,8 +663,8 @@ export function Privacy() {
         <li>We do not read the content of pages you visit</li>
         <li>We do not collect keystrokes or form input from other websites</li>
         <li>
-          We do not share or sell any data to third parties. The only thing others can see is a template you choose to
-          publish, as described above
+          We do not share or sell any data to third parties. The only things others can see are what you choose to
+          publish: templates, a public creator profile and public collections, as described above
         </li>
         <li>
           We do not access your email - the mail scope is disabled on the hosted service, as described above, and no
@@ -621,7 +675,8 @@ export function Privacy() {
       <p>
         We do not sell, rent, or share your personal data with any third party for marketing, advertising, or any other
         commercial purpose. Data is used solely to provide the features you have explicitly enabled in WindoM. The one
-        exception to privacy is what you publish yourself: a community template is public, as described above.
+        exception to privacy is what you publish yourself: community templates, a public creator profile and public
+        collections are public, as described above.
       </p>
       <h2>Security</h2>
       <p>
