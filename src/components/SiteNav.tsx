@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { SITE, GITHUB_URL } from '../lib/site';
 import { NAV_LINKS, translatedPath, type Locale } from '../lib/docs';
 import { ProfileMenu } from './ProfileMenu';
+import { LocaleHint } from './LocaleHint';
 
 interface SiteNavProps {
   /** Marks the matching link as current. Pass the page's own path. */
@@ -138,6 +139,7 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
         position against the bar instead of the viewport. A tap anywhere on it
         closes the menu, which until now stayed open over the page. */}
       {open && <div className="nav-scrim" aria-hidden="true" onClick={dismiss} />}
+      <LocaleHint locale={locale} current={current} />
     </>
   );
 }

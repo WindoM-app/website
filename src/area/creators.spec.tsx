@@ -27,6 +27,7 @@ vi.mock('./api', () => ({
     changeEmail: vi.fn(),
     listTemplates: vi.fn(),
     listTags: vi.fn(),
+    getTemplate: vi.fn(),
   },
 }));
 vi.mock('../components/SiteNav', () => ({ SiteNav: () => null }));
@@ -35,6 +36,7 @@ import { api } from './api';
 import { ApiError } from './errors';
 import { Creator } from './pages/Creator';
 import { Collections } from './pages/Collections';
+import { Detail } from './pages/Detail';
 import { CollectionPage } from './pages/CollectionPage';
 import { Gallery } from './pages/Gallery';
 import { ProfileSettings } from './pages/AccountProfile';
@@ -360,6 +362,17 @@ describe('add to collection', () => {
   it('links a creator name only when the summary carries a handle', () => {
     bare(<TemplateCard template={tpl('t1', { author: { name: 'Noa', handle: 'noa' } })} locale="he" />);
     expect(href('Noa')).toBe('/he/u/noa');
+  });
+
+  it('shows a private creator (null handle) as plain text', () => {
+    bare(<TemplateCard template={tpl('t1', { author: { name: 'Dana', handle: null } })} locale="en" />);
+    expect(screen.getByText('Dana').closest('a')).toBeNull();
+  });
+
+  it('links the creator on the template page too', async () => {
+    vi.mocked(api.getTemplate).mockResolvedValue(tpl('t1', { author: { name: 'Noa', handle: 'noa' } }) as never);
+    at('/templates/t1', '/templates/:id', <Detail locale="en" />);
+    expect((await screen.findByRole('link', { name: 'Noa' })).getAttribute('href')).toBe('/u/noa');
   });
 });
 
