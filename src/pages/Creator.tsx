@@ -1,6 +1,7 @@
 import { Creator as Page } from '../area/pages/Creator';
+import type { Locale } from '../routes';
 
-/** Rendered by the client router for the dynamic path; not in the route table, which lists files. */
-export function Creator() {
-  return <Page locale="en" />;
+/** The page lives in src/area; this is the route component, and where the sitemap looks for it. */
+export function Creator({ locale }: { locale: Locale }) {
+  return <Page key={locale} locale={locale} />;
 }

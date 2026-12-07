@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: תבניות פריסה.
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * widgets show and how the clock looks, and you can save your own. Mirrors the
  * English page of the same name.
  */
-export function Templates() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/templates" eyebrow="מדריך למשתמש" title="תבניות פריסה" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -171,6 +171,12 @@ export function Templates() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'תבניות פריסה',
+  Body,
+};

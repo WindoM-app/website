@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: קיצור אחד בכל עמוד לחיפוש בלשוניות הפתוחות, בהיסטוריה וברשת עם Google, ‏Bing, ‏DuckDuckGo או Brave..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Search() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/search" eyebrow="מדריך למשתמש" title="חיפוש" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -257,6 +257,12 @@ export function Search() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'חיפוש',
+  Body,
+};

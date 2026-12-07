@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { STORE_URL } from '../../lib/site';
 
 /**
@@ -10,9 +10,9 @@ import { STORE_URL } from '../../lib/site';
  * Hebrew support page. Keyboard keys are wrapped in `bdi` so a shortcut keeps
  * its left-to-right order inside a right-to-left sentence.
  */
-export function Install() {
+function Body() {
   return (
-    <DocsLayout path="/he/install" eyebrow="תחילת עבודה" title="התקנת WindoM" subtitle="בערך דקה, ובלי חשבון" dir="rtl">
+    <>
       <p>
         WindoM הוא תוסף ל-Chrome שמחליף את דף הלשונית החדשה. ההתקנה היא הצעד היחיד שרוב האנשים צריכים: השעון, מזג
         האוויר, הרקעים, המשימות, הקישורים המהירים, הציטוטים, החיפוש ומצב הפוקוס עובדים מהרגע שהתוסף מותקן, בלי להירשם
@@ -124,6 +124,13 @@ export function Install() {
           הלשונית החדשה הרגילה של Chrome חוזרת מיד.
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'תחילת עבודה',
+  title: 'התקנת WindoM',
+  subtitle: 'בערך דקה, ובלי חשבון',
+  Body,
+};

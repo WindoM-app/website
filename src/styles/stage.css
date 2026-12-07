@@ -1072,6 +1072,8 @@ body.motion-paused .scroll-cue-rail::after {
 }
 
 .stage-focus-presets {
+  /* Durations read short to long, as the product shows them, on either page. */
+  direction: ltr;
   display: inline-flex;
   gap: var(--s-2);
 }

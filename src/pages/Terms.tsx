@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Terms';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../lib/site';
 
@@ -8,9 +9,9 @@ import { CONTACT_EMAIL } from '../lib/site';
  * The wording is legally meaningful. The 2026-11-09 revision was drafted from the
  * code and still needs a lawyer's review; keep the Hebrew twin in step with it.
  */
-export function Terms() {
+function Body() {
   return (
-    <DocsLayout path="/terms" eyebrow="Legal" title="Terms of Use" subtitle="Last updated: December 7, 2026">
+    <>
       <div className="callout">
         <strong>Plain-English summary:</strong> WindoM is a free, open-source new tab extension. Use it for lawful
         personal productivity purposes, don't abuse it or try to break things, and understand that it comes without
@@ -395,6 +396,15 @@ export function Terms() {
         If you have questions about these Terms, please contact us at
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Legal',
+  title: 'Terms of Use',
+  subtitle: 'Last updated: December 7, 2026',
+  Body,
+};
+
+export const Terms = docsPage('/terms', { en, he });

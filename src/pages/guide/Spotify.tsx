@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Spotify';
 
 /**
  * The guide page for one feature: Spotify.
@@ -8,9 +9,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. The Hebrew page mirrors it.
  */
-export function Spotify() {
+function Body() {
   return (
-    <DocsLayout path="/guide/spotify" eyebrow="User Guide" title="Spotify">
+    <>
       <p>WindoM works with Spotify in three ways. Pick the one that fits you; you can add the others later.</p>
       <h2>Play music without an account</h2>
       <p>
@@ -216,6 +217,14 @@ export function Spotify() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Spotify',
+  Body,
+};
+
+export const Spotify = docsPage('/guide/spotify', { en, he });

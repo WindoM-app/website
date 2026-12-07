@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 import { Wallpapers } from '../../../components/Wallpapers';
 
 /**
@@ -9,9 +9,9 @@ import { Wallpapers } from '../../../components/Wallpapers';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Background() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/background" eyebrow="מדריך למשתמש" title="שינוי הרקע" dir="rtl">
+    <>
       <p>
         WindoM מגיע עם סט תמונות מובנות ולא צריך ממך כלום. אפשר לעבור לתמונות משלך, או לתמונות מ-Unsplash. הבחירה נמצאת
         ב-Settings → <strong>Background</strong> → <strong>Background Source</strong>.
@@ -216,6 +216,12 @@ export function Background() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'שינוי הרקע',
+  Body,
+};

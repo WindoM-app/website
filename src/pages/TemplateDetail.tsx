@@ -1,6 +1,7 @@
 import { Detail } from '../area/pages/Detail';
+import type { Locale } from '../routes';
 
-/** Rendered by the client router for /templates/:id; not in the route table, which lists files. */
-export function TemplateDetail() {
-  return <Detail locale="en" />;
+/** The page lives in src/area; this is the route component, and where the sitemap looks for it. */
+export function TemplateDetail({ locale }: { locale: Locale }) {
+  return <Detail key={locale} locale={locale} />;
 }

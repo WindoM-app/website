@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Guide';
 
 /**
  * The English user guide.
@@ -38,7 +39,7 @@ const MOVED = new Set([
   'spotify',
 ]);
 
-export function Guide() {
+function Body() {
   const navigate = useNavigate();
   const { hash } = useLocation();
 
@@ -48,7 +49,7 @@ export function Guide() {
   }, [hash, navigate]);
 
   return (
-    <DocsLayout path="/guide" eyebrow="User Guide" title="Using WindoM">
+    <>
       <h2 id="overview">At a glance</h2>
       <div className="callout tip">
         <strong>No account required for most things.</strong> The clock, weather, backgrounds, quick links, todos, focus
@@ -161,6 +162,14 @@ export function Guide() {
           <Link to="/guide/spotify">Spotify</Link> - Now playing and top tracks
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Using WindoM',
+  Body,
+};
+
+export const Guide = docsPage('/guide', { en, he });

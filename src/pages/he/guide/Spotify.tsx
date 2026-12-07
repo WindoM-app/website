@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: חברו את Spotify ל-WindoM עם אפליקציית מפתחים חינמית משלכם: מה מתנגן, בקרי השמעה והשירים המובילים..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Spotify() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/spotify" eyebrow="מדריך למשתמש" title="Spotify" dir="rtl">
+    <>
       <p>WindoM עובד עם Spotify בשלוש דרכים. בוחרים את המתאימה, ואפשר להוסיף את האחרות בהמשך.</p>
       <h2>השמעה בלי חשבון</h2>
       <p>
@@ -211,6 +211,12 @@ export function Spotify() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'Spotify',
+  Body,
+};

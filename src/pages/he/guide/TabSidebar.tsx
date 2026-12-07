@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 import { GuideShot } from '../../../components/GuideShot';
 
 /**
@@ -9,9 +9,9 @@ import { GuideShot } from '../../../components/GuideShot';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function TabSidebar() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/tab-sidebar" eyebrow="מדריך למשתמש" title="סרגל הלשוניות" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -147,6 +147,12 @@ export function TabSidebar() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'סרגל הלשוניות',
+  Body,
+};

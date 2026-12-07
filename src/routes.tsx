@@ -2,72 +2,38 @@ import type { ReactElement } from 'react';
 import { Home } from './pages/Home';
 import { ACCOUNT_SECTIONS, accountPath, type AccountSection } from './area/sections';
 import { Templates } from './pages/Templates';
-import { Templates as TemplatesHe } from './pages/he/Templates';
 import { Community } from './pages/Community';
-import { Community as CommunityHe } from './pages/he/Community';
 import { WhatsNew } from './pages/WhatsNew';
-import { WhatsNew as WhatsNewHe } from './pages/he/WhatsNew';
 import { Collections } from './pages/Collections';
-import { Collections as CollectionsHe } from './pages/he/Collections';
 import { Signin } from './pages/Signin';
-import { Signin as SigninHe } from './pages/he/Signin';
 import { Account } from './pages/Account';
-import { Account as AccountHe } from './pages/he/Account';
 import { Install } from './pages/Install';
 import { Guide } from './pages/Guide';
 import { About } from './pages/About';
-import { Home as HomeHe } from './pages/he/Home';
-import { About as AboutHe } from './pages/he/About';
 import { Clock as ClockGuide } from './pages/guide/Clock';
-import { Clock as ClockGuideHe } from './pages/he/guide/Clock';
 import { Background as BackgroundGuide } from './pages/guide/Background';
-import { Background as BackgroundGuideHe } from './pages/he/guide/Background';
 import { Links as LinksGuide } from './pages/guide/Links';
-import { Links as LinksGuideHe } from './pages/he/guide/Links';
 import { Todos as TodosGuide } from './pages/guide/Todos';
-import { Todos as TodosGuideHe } from './pages/he/guide/Todos';
 import { Focus as FocusGuide } from './pages/guide/Focus';
-import { Focus as FocusGuideHe } from './pages/he/guide/Focus';
 import { Quotes as QuotesGuide } from './pages/guide/Quotes';
 import { Shortcuts as ShortcutsGuide } from './pages/guide/Shortcuts';
-import { Shortcuts as ShortcutsGuideHe } from './pages/he/guide/Shortcuts';
-import { Quotes as QuotesGuideHe } from './pages/he/guide/Quotes';
 import { Search as SearchGuide } from './pages/guide/Search';
-import { Search as SearchGuideHe } from './pages/he/guide/Search';
 import { TabSidebar as TabSidebarGuide } from './pages/guide/TabSidebar';
-import { TabSidebar as TabSidebarGuideHe } from './pages/he/guide/TabSidebar';
 import { History as HistoryGuide } from './pages/guide/History';
-import { History as HistoryGuideHe } from './pages/he/guide/History';
 import { Weather as WeatherGuide } from './pages/guide/Weather';
-import { Weather as WeatherGuideHe } from './pages/he/guide/Weather';
 import { Finance as FinanceGuide } from './pages/guide/Finance';
-import { Finance as FinanceGuideHe } from './pages/he/guide/Finance';
 import { Templates as TemplatesGuide } from './pages/guide/Templates';
-import { Templates as TemplatesGuideHe } from './pages/he/guide/Templates';
 import { Layout as LayoutGuide } from './pages/guide/Layout';
-import { Layout as LayoutGuideHe } from './pages/he/guide/Layout';
 import { Account as AccountGuide } from './pages/guide/Account';
-import { Account as AccountGuideHe } from './pages/he/guide/Account';
 import { Calendar as CalendarGuide } from './pages/guide/Calendar';
-import { Calendar as CalendarGuideHe } from './pages/he/guide/Calendar';
 import { Github as GithubGuide } from './pages/guide/Github';
-import { Github as GithubGuideHe } from './pages/he/guide/Github';
 import { Spotify as SpotifyGuide } from './pages/guide/Spotify';
-import { Spotify as SpotifyGuideHe } from './pages/he/guide/Spotify';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
 import { Accessibility } from './pages/Accessibility';
 import { Support } from './pages/Support';
 import { Contact } from './pages/Contact';
 import { LocalSetup } from './pages/LocalSetup';
-import { Install as InstallHe } from './pages/he/Install';
-import { Guide as GuideHe } from './pages/he/Guide';
-import { Privacy as PrivacyHe } from './pages/he/Privacy';
-import { Terms as TermsHe } from './pages/he/Terms';
-import { Accessibility as AccessibilityHe } from './pages/he/Accessibility';
-import { Support as SupportHe } from './pages/he/Support';
-import { Contact as ContactHe } from './pages/he/Contact';
-import { LocalSetup as LocalSetupHe } from './pages/he/LocalSetup';
 
 /**
  * The site, described once.
@@ -160,7 +126,7 @@ const ACCOUNT_ROUTES: SiteRoute[] = ACCOUNT_SECTIONS.flatMap((section) =>
     const [title, description] = ACCOUNT_COPY[section][locale];
     return {
       path: accountPath(locale, section),
-      element: locale === 'he' ? <AccountHe section={section} /> : <Account section={section} />,
+      element: <Account locale={locale} section={section} />,
       locale,
       title,
       description,
@@ -173,7 +139,7 @@ const ACCOUNT_ROUTES: SiteRoute[] = ACCOUNT_SECTIONS.flatMap((section) =>
 export const ROUTES: SiteRoute[] = [
   {
     path: '/',
-    element: <Home />,
+    element: <Home locale="en" />,
     locale: 'en',
     title: 'WindoM - a new tab worth opening',
     description:
@@ -182,7 +148,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he',
-    element: <HomeHe />,
+    element: <Home locale="he" />,
     locale: 'he',
     title: 'WindoM - לשונית חדשה ששווה לפתוח',
     description:
@@ -193,7 +159,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/install',
     group: 'Get started',
     blurb: 'Add it to Chrome, find your way round',
-    element: <Install />,
+    element: <Install locale="en" />,
     locale: 'en',
     title: 'Install',
     description:
@@ -204,7 +170,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide',
     group: 'Get started',
     blurb: 'Every panel, and what it does',
-    element: <Guide />,
+    element: <Guide locale="en" />,
     locale: 'en',
     title: 'User Guide',
     description: 'Every panel in WindoM and what it does, with setup for Calendar and Spotify.',
@@ -214,7 +180,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/clock',
     group: 'Everyday panels',
     blurb: '12h or 24h, style, date, greeting',
-    element: <ClockGuide />,
+    element: <ClockGuide locale="en" />,
     locale: 'en',
     title: 'Clock, Date & Greeting',
     headTitle: 'Clock, Date and Greeting on Your New Tab',
@@ -226,7 +192,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/background',
     group: 'Everyday panels',
     blurb: 'Built-in, your own, or Unsplash',
-    element: <BackgroundGuide />,
+    element: <BackgroundGuide locale="en" />,
     locale: 'en',
     title: 'Backgrounds',
     headTitle: 'Change Your New Tab Background',
@@ -238,7 +204,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/links',
     group: 'Everyday panels',
     blurb: 'Pin your most-used sites',
-    element: <LinksGuide />,
+    element: <LinksGuide locale="en" />,
     locale: 'en',
     title: 'Quick Links & Dock',
     headTitle: 'Quick Links and Dock Bar',
@@ -249,7 +215,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/todos',
     group: 'Everyday panels',
     blurb: 'A task list in the sidebar',
-    element: <TodosGuide />,
+    element: <TodosGuide locale="en" />,
     locale: 'en',
     title: 'Todos',
     headTitle: 'Todo List in Your New Tab Sidebar',
@@ -260,7 +226,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/focus',
     group: 'Everyday panels',
     blurb: 'Set an intention, then a timer',
-    element: <FocusGuide />,
+    element: <FocusGuide locale="en" />,
     locale: 'en',
     title: 'Focus Mode',
     headTitle: 'Focus Mode and Focus Timer',
@@ -272,7 +238,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/quotes',
     group: 'Everyday panels',
     blurb: 'One a day, from a bundled collection',
-    element: <QuotesGuide />,
+    element: <QuotesGuide locale="en" />,
     locale: 'en',
     title: 'Daily Quotes',
     headTitle: 'Daily Quote on Your New Tab',
@@ -284,7 +250,7 @@ export const ROUTES: SiteRoute[] = [
     group: 'Everyday panels',
     blurb:
       'Every keyboard shortcut in WindoM, from the global search key to the Escape and Enter keys inside each panel.',
-    element: <ShortcutsGuide />,
+    element: <ShortcutsGuide locale="en" />,
     locale: 'en',
     title: 'Keyboard Shortcuts',
     headTitle: 'Keyboard Shortcuts for the WindoM New Tab - WindoM',
@@ -296,7 +262,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/search',
     group: 'Everyday panels',
     blurb: 'Tabs, history and the web',
-    element: <SearchGuide />,
+    element: <SearchGuide locale="en" />,
     locale: 'en',
     title: 'Search',
     headTitle: 'Search Tabs, History and the Web',
@@ -308,7 +274,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/tab-sidebar',
     group: 'Everyday panels',
     blurb: 'Your open tabs, from any page',
-    element: <TabSidebarGuide />,
+    element: <TabSidebarGuide locale="en" />,
     locale: 'en',
     title: 'Tab Sidebar',
     headTitle: 'Tab Sidebar: Your Open Tabs',
@@ -319,7 +285,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/history',
     group: 'Everyday panels',
     blurb: 'Where you have just been',
-    element: <HistoryGuide />,
+    element: <HistoryGuide locale="en" />,
     locale: 'en',
     title: 'Tab History',
     headTitle: 'Tab History and Recent Pages',
@@ -330,7 +296,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/weather',
     group: 'Everyday panels',
     blurb: 'Live conditions, no key',
-    element: <WeatherGuide />,
+    element: <WeatherGuide locale="en" />,
     locale: 'en',
     title: 'Weather',
     headTitle: 'Weather Widget',
@@ -341,7 +307,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/finance',
     group: 'Everyday panels',
     blurb: 'Live stocks and crypto',
-    element: <FinanceGuide />,
+    element: <FinanceGuide locale="en" />,
     locale: 'en',
     title: 'Finance',
     headTitle: 'Stocks and Crypto Prices on Your New Tab',
@@ -352,7 +318,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/layout',
     group: 'Everyday panels',
     blurb: 'Move, resize and pin widgets',
-    element: <LayoutGuide />,
+    element: <LayoutGuide locale="en" />,
     locale: 'en',
     title: 'Arranging Widgets',
     headTitle: 'Arrange the Widgets on Your New Tab',
@@ -364,7 +330,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/templates',
     group: 'Everyday panels',
     blurb: 'Ready-made layouts, and your own',
-    element: <TemplatesGuide />,
+    element: <TemplatesGuide locale="en" />,
     locale: 'en',
     title: 'Layout Templates',
     headTitle: 'Layout Templates: Minimal, Deep Focus, Dashboard',
@@ -376,7 +342,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/account',
     group: 'Account and integrations',
     blurb: 'Optional. Sync and integrations',
-    element: <AccountGuide />,
+    element: <AccountGuide locale="en" />,
     locale: 'en',
     title: 'WindoM Account',
     headTitle: 'Create a WindoM Account (Optional)',
@@ -388,7 +354,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/calendar',
     group: 'Account and integrations',
     blurb: 'Today and what is coming',
-    element: <CalendarGuide />,
+    element: <CalendarGuide locale="en" />,
     locale: 'en',
     title: 'Google Calendar',
     headTitle: 'Connect Google Calendar to Your New Tab',
@@ -399,7 +365,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/github',
     group: 'Account and integrations',
     blurb: 'Notifications, reviews, issues',
-    element: <GithubGuide />,
+    element: <GithubGuide locale="en" />,
     locale: 'en',
     title: 'GitHub',
     headTitle: 'Connect GitHub: Notifications and Review Requests',
@@ -410,7 +376,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/guide/spotify',
     group: 'Account and integrations',
     blurb: 'Now playing and top tracks',
-    element: <SpotifyGuide />,
+    element: <SpotifyGuide locale="en" />,
     locale: 'en',
     title: 'Spotify',
     headTitle: 'Connect Spotify: Now Playing and Top Tracks',
@@ -422,7 +388,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/support',
     group: 'Help',
     blurb: 'Fixes for the common problems',
-    element: <Support />,
+    element: <Support locale="en" />,
     locale: 'en',
     title: 'Support',
     description:
@@ -433,7 +399,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/contact',
     group: 'Help',
     blurb: 'Reach the developer, and when to expect a reply',
-    element: <Contact />,
+    element: <Contact locale="en" />,
     locale: 'en',
     title: 'Contact',
     description: 'How to reach the developer of WindoM, and what to expect.',
@@ -443,7 +409,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/about',
     group: 'Help',
     blurb: 'Who makes WindoM, and why you can read the source',
-    element: <About />,
+    element: <About locale="en" />,
     locale: 'en',
     title: 'About',
     headTitle: 'About WindoM and Its Author, Yehuda Briskman',
@@ -455,7 +421,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/local-setup',
     group: 'Developers',
     blurb: 'Run the whole stack yourself',
-    element: <LocalSetup />,
+    element: <LocalSetup locale="en" />,
     locale: 'en',
     title: 'Local Setup',
     description: "Run WindoM's extension, backend and database on your own machine.",
@@ -465,7 +431,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/privacy',
     group: 'Legal',
     blurb: 'What is stored, and where',
-    element: <Privacy />,
+    element: <Privacy locale="en" />,
     locale: 'en',
     title: 'Privacy Policy',
     description:
@@ -476,7 +442,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/terms',
     group: 'Legal',
     blurb: 'The rules for using the service',
-    element: <Terms />,
+    element: <Terms locale="en" />,
     locale: 'en',
     title: 'Terms of Use',
     description: 'The terms governing use of the WindoM hosted service and the published Chrome extension.',
@@ -486,7 +452,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/accessibility',
     group: 'Legal',
     blurb: 'Where accessibility work stands',
-    element: <Accessibility />,
+    element: <Accessibility locale="en" />,
     locale: 'en',
     title: 'Accessibility Statement',
     description: 'The state of accessibility work on WindoM and this site, and how to report a problem.',
@@ -498,7 +464,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/install',
     group: 'תחילת עבודה',
     blurb: 'הוספה ל-Chrome, והתמצאות ראשונה',
-    element: <InstallHe />,
+    element: <Install locale="he" />,
     locale: 'he',
     title: 'התקנה',
     description: 'התקנת WindoM מחנות האינטרנט של Chrome, מה עובד מיד בלי חשבון, ואיפה נמצא כל דבר.',
@@ -508,7 +474,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide',
     group: 'תחילת עבודה',
     blurb: 'כל פאנל, ומה הוא עושה',
-    element: <GuideHe />,
+    element: <Guide locale="he" />,
     locale: 'he',
     title: 'מדריך למשתמש',
     description: 'כל פאנל ב-WindoM ומה הוא עושה, כולל הגדרת יומן ו-Spotify.',
@@ -518,7 +484,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/clock',
     group: 'פאנלים יומיומיים',
     blurb: '12/24 שעות, סגנון, תאריך, ברכה',
-    element: <ClockGuideHe />,
+    element: <ClockGuide locale="he" />,
     locale: 'he',
     title: 'שעון, תאריך וברכה',
     headTitle: 'שעון, תאריך וברכה בלשונית החדשה',
@@ -529,7 +495,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/background',
     group: 'פאנלים יומיומיים',
     blurb: 'מובנים, שלכם, או Unsplash',
-    element: <BackgroundGuideHe />,
+    element: <BackgroundGuide locale="he" />,
     locale: 'he',
     title: 'רקעים',
     headTitle: 'שינוי הרקע של הלשונית החדשה',
@@ -540,7 +506,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/links',
     group: 'פאנלים יומיומיים',
     blurb: 'נעצו את האתרים שלכם',
-    element: <LinksGuideHe />,
+    element: <LinksGuide locale="he" />,
     locale: 'he',
     title: 'קישורים מהירים',
     headTitle: 'קישורים מהירים וסרגל הדוק',
@@ -551,7 +517,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/todos',
     group: 'פאנלים יומיומיים',
     blurb: 'רשימת משימות בסרגל הצד',
-    element: <TodosGuideHe />,
+    element: <TodosGuide locale="he" />,
     locale: 'he',
     title: 'משימות',
     headTitle: 'רשימת משימות בסרגל הצד של הלשונית החדשה',
@@ -562,7 +528,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/focus',
     group: 'פאנלים יומיומיים',
     blurb: 'מיקוד ראשי, ואז טיימר',
-    element: <FocusGuideHe />,
+    element: <FocusGuide locale="he" />,
     locale: 'he',
     title: 'מצב פוקוס',
     headTitle: 'מצב פוקוס וטיימר ריכוז',
@@ -573,7 +539,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/quotes',
     group: 'פאנלים יומיומיים',
     blurb: 'אחד ביום, מאוסף מובנה',
-    element: <QuotesGuideHe />,
+    element: <QuotesGuide locale="he" />,
     locale: 'he',
     title: 'ציטוט יומי',
     headTitle: 'ציטוט יומי בלשונית החדשה',
@@ -584,7 +550,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/shortcuts',
     group: 'פאנלים יומיומיים',
     blurb: 'כל קיצורי המקלדת ב-WindoM, ממקש החיפוש הכללי ועד Escape ו-Enter בתוך כל פאנל.',
-    element: <ShortcutsGuideHe />,
+    element: <ShortcutsGuide locale="he" />,
     locale: 'he',
     title: 'קיצורי מקלדת',
     headTitle: 'קיצורי מקלדת בלשונית החדשה של WindoM - WindoM',
@@ -595,7 +561,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/search',
     group: 'פאנלים יומיומיים',
     blurb: 'לשוניות, היסטוריה ורשת',
-    element: <SearchGuideHe />,
+    element: <SearchGuide locale="he" />,
     locale: 'he',
     title: 'חיפוש',
     headTitle: 'חיפוש בלשוניות, בהיסטוריה וברשת',
@@ -606,7 +572,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/tab-sidebar',
     group: 'פאנלים יומיומיים',
     blurb: 'הלשוניות הפתוחות, מכל עמוד',
-    element: <TabSidebarGuideHe />,
+    element: <TabSidebarGuide locale="he" />,
     locale: 'he',
     title: 'סרגל לשוניות',
     headTitle: 'סרגל הלשוניות: הלשוניות הפתוחות שלכם',
@@ -617,7 +583,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/history',
     group: 'פאנלים יומיומיים',
     blurb: 'מקומות שביקרתם בהם',
-    element: <HistoryGuideHe />,
+    element: <HistoryGuide locale="he" />,
     locale: 'he',
     title: 'היסטוריית גלישה',
     headTitle: 'היסטוריית לשוניות ועמודים אחרונים',
@@ -628,7 +594,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/weather',
     group: 'פאנלים יומיומיים',
     blurb: 'תנאים בזמן אמת, בלי מפתח',
-    element: <WeatherGuideHe />,
+    element: <WeatherGuide locale="he" />,
     locale: 'he',
     title: 'מזג אוויר',
     headTitle: "ווידג'ט מזג אוויר",
@@ -639,7 +605,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/finance',
     group: 'פאנלים יומיומיים',
     blurb: 'מניות וקריפטו בזמן אמת',
-    element: <FinanceGuideHe />,
+    element: <FinanceGuide locale="he" />,
     locale: 'he',
     title: 'פיננסים',
     headTitle: 'מחירי מניות וקריפטו בלשונית החדשה',
@@ -650,7 +616,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/layout',
     group: 'פאנלים יומיומיים',
     blurb: "הזזה, שינוי גודל והצמדה של ווידג'טים",
-    element: <LayoutGuideHe />,
+    element: <LayoutGuide locale="he" />,
     locale: 'he',
     title: "סידור ווידג'טים",
     headTitle: "סידור הווידג'טים בלשונית החדשה",
@@ -662,7 +628,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/templates',
     group: 'פאנלים יומיומיים',
     blurb: 'פריסות מוכנות, וגם משלכם',
-    element: <TemplatesGuideHe />,
+    element: <TemplatesGuide locale="he" />,
     locale: 'he',
     title: 'תבניות פריסה',
     headTitle: 'תבניות פריסה: מינימלי, פוקוס עמוק, לוח מחוונים',
@@ -674,7 +640,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/account',
     group: 'חשבון ואינטגרציות',
     blurb: 'אופציונלי. סנכרון ואינטגרציות',
-    element: <AccountGuideHe />,
+    element: <AccountGuide locale="he" />,
     locale: 'he',
     title: 'חשבון WindoM',
     headTitle: 'יצירת חשבון WindoM (אופציונלי)',
@@ -686,7 +652,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/calendar',
     group: 'חשבון ואינטגרציות',
     blurb: 'היום ומה שמגיע',
-    element: <CalendarGuideHe />,
+    element: <CalendarGuide locale="he" />,
     locale: 'he',
     title: 'Google Calendar',
     headTitle: 'חיבור Google Calendar ללשונית החדשה',
@@ -697,7 +663,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/github',
     group: 'חשבון ואינטגרציות',
     blurb: 'התראות, סקירות, issues',
-    element: <GithubGuideHe />,
+    element: <GithubGuide locale="he" />,
     locale: 'he',
     title: 'GitHub',
     headTitle: 'חיבור GitHub: התראות ובקשות סקירה',
@@ -708,7 +674,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/guide/spotify',
     group: 'חשבון ואינטגרציות',
     blurb: 'מה מתנגן והשירים המובילים',
-    element: <SpotifyGuideHe />,
+    element: <SpotifyGuide locale="he" />,
     locale: 'he',
     title: 'Spotify',
     headTitle: 'חיבור Spotify: מה מתנגן ומובילי ההשמעה',
@@ -719,7 +685,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/support',
     group: 'עזרה',
     blurb: 'פתרונות לתקלות הנפוצות',
-    element: <SupportHe />,
+    element: <Support locale="he" />,
     locale: 'he',
     title: 'תמיכה',
     description: 'איך לדווח על תקלה ב-WindoM, פתרונות לתקלות הנפוצות, ומה לכלול בדיווח.',
@@ -729,7 +695,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/contact',
     group: 'עזרה',
     blurb: 'פנייה למפתח, ומתי לצפות לתשובה',
-    element: <ContactHe />,
+    element: <Contact locale="he" />,
     locale: 'he',
     title: 'יצירת קשר',
     description: 'איך ליצור קשר עם המפתח של WindoM, ולמה לצפות.',
@@ -739,7 +705,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/about',
     group: 'עזרה',
     blurb: 'מי מפתח את WindoM, ולמה אפשר לקרוא את הקוד',
-    element: <AboutHe />,
+    element: <About locale="he" />,
     locale: 'he',
     title: 'אודות',
     headTitle: 'אודות WindoM ומפתחו, יהודה בריסקמן',
@@ -751,7 +717,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/local-setup',
     group: 'למפתחים',
     blurb: 'הרצת כל המערכת אצלך',
-    element: <LocalSetupHe />,
+    element: <LocalSetup locale="he" />,
     locale: 'he',
     title: 'הרצה מקומית',
     description: 'הרצת התוסף, השרת ובסיס הנתונים של WindoM על המחשב שלך.',
@@ -761,7 +727,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/privacy',
     group: 'משפטי',
     blurb: 'מה נשמר, ואיפה',
-    element: <PrivacyHe />,
+    element: <Privacy locale="he" />,
     locale: 'he',
     title: 'מדיניות פרטיות',
     description: 'מה WindoM שומר, מה נשאר על המכשיר שלך, ומה החשבון האופציונלי מסנכרן.',
@@ -771,7 +737,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/terms',
     group: 'משפטי',
     blurb: 'הכללים לשימוש בשירות',
-    element: <TermsHe />,
+    element: <Terms locale="he" />,
     locale: 'he',
     title: 'תנאי שימוש',
     description: 'התנאים החלים על השימוש בשירות WindoM ובתוסף המפורסם ל-Chrome.',
@@ -781,7 +747,7 @@ export const ROUTES: SiteRoute[] = [
     path: '/he/accessibility',
     group: 'משפטי',
     blurb: 'מצב עבודת הנגישות',
-    element: <AccessibilityHe />,
+    element: <Accessibility locale="he" />,
     locale: 'he',
     title: 'הצהרת נגישות',
     description: 'מצב עבודת הנגישות ב-WindoM ובאתר, ואיך לדווח על בעיה.',
@@ -789,7 +755,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/templates',
-    element: <Templates />,
+    element: <Templates locale="en" />,
     locale: 'en',
     title: 'Community templates',
     headTitle: 'Community Templates for Your New Tab',
@@ -799,7 +765,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he/templates',
-    element: <TemplatesHe />,
+    element: <Templates locale="he" />,
     locale: 'he',
     title: 'תבניות הקהילה',
     headTitle: 'תבניות קהילה ללשונית החדשה',
@@ -809,7 +775,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/community',
-    element: <Community />,
+    element: <Community locale="en" />,
     locale: 'en',
     title: 'Community',
     headTitle: 'WindoM Community: Shared New Tab Layouts',
@@ -819,7 +785,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he/community',
-    element: <CommunityHe />,
+    element: <Community locale="he" />,
     locale: 'he',
     title: 'קהילה',
     headTitle: 'קהילת WindoM: פריסות משותפות ללשונית החדשה',
@@ -828,7 +794,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/collections',
-    element: <Collections />,
+    element: <Collections locale="en" />,
     locale: 'en',
     title: 'Collections',
     headTitle: 'Collections of New Tab Layouts',
@@ -837,7 +803,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he/collections',
-    element: <CollectionsHe />,
+    element: <Collections locale="he" />,
     locale: 'he',
     title: 'אוספים',
     headTitle: 'אוספים של פריסות ללשונית החדשה',
@@ -846,7 +812,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/whats-new',
-    element: <WhatsNew />,
+    element: <WhatsNew locale="en" />,
     locale: 'en',
     title: "What's new",
     headTitle: "What's New in WindoM",
@@ -855,7 +821,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he/whats-new',
-    element: <WhatsNewHe />,
+    element: <WhatsNew locale="he" />,
     locale: 'he',
     title: 'מה חדש',
     headTitle: 'מה חדש ב-WindoM',
@@ -864,7 +830,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/signin',
-    element: <Signin />,
+    element: <Signin locale="en" />,
     locale: 'en',
     title: 'Sign in',
     description: 'Sign in to your WindoM account to like, report and publish community templates.',
@@ -873,7 +839,7 @@ export const ROUTES: SiteRoute[] = [
   },
   {
     path: '/he/signin',
-    element: <SigninHe />,
+    element: <Signin locale="he" />,
     locale: 'he',
     title: 'התחברות',
     description: 'התחברו לחשבון WindoM כדי לתת לייק, לדווח ולפרסם תבניות קהילה.',

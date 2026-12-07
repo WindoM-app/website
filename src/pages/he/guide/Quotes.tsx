@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: ציטוט אחד ביום בלשונית החדשה של WindoM, ואיך מקבלים אחר..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Quotes() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/quotes" eyebrow="מדריך למשתמש" title="ציטוט יומי" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>בתחתית הלשונית החדשה מופיע ציטוט. הוא נבחר לפי התאריך, ולכן מתחלף פעם ביום, ולחיצה עליו מציגה ציטוט אחר.</p>
@@ -109,6 +109,12 @@ export function Quotes() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'ציטוט יומי',
+  Body,
+};

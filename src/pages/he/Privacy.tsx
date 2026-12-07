@@ -1,4 +1,4 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../../lib/site';
 
@@ -15,15 +15,9 @@ import { CONTACT_EMAIL } from '../../lib/site';
  * those are the exact strings Google's consent screen and Chrome's permission
  * prompts show.
  */
-export function Privacy() {
+function Body() {
   return (
-    <DocsLayout
-      path="/he/privacy"
-      eyebrow="משפטי"
-      title="מדיניות פרטיות"
-      subtitle="עודכן לאחרונה: 7 בדצמבר 2026"
-      dir="rtl"
-    >
+    <>
       <div className="callout">
         <strong>הנוסח המחייב הוא האנגלי.</strong> תרגום זה ניתן לנוחות הקריאה בלבד. במקרה של סתירה או אי-בהירות,{' '}
         <Link to="/privacy">הנוסח האנגלי</Link> הוא הקובע.
@@ -708,6 +702,13 @@ export function Privacy() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. דרכי יצירת קשר נוספות מופיעות ב
         <Link to="/he/contact">עמוד יצירת הקשר</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'משפטי',
+  title: 'מדיניות פרטיות',
+  subtitle: 'עודכן לאחרונה: 7 בדצמבר 2026',
+  Body,
+};

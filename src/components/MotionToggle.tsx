@@ -72,13 +72,13 @@ export function useMotionPaused(): [boolean, () => void] {
   return [paused, toggle];
 }
 
-export function MotionToggle({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+export function MotionToggle({ paused, onToggle, label }: { paused: boolean; onToggle: () => void; label: string }) {
   return (
     // A stable name with aria-pressed carries the state; swapping the label as
     // well would read as "Play motion, pressed" - the state said twice, backwards.
     <button type="button" className="motion-toggle" onClick={onToggle} aria-pressed={paused}>
       <span aria-hidden="true">{paused ? '▶' : '❙❙'}</span>
-      <span className="motion-toggle-label">Pause motion</span>
+      <span className="motion-toggle-label">{label}</span>
     </button>
   );
 }

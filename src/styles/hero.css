@@ -28,7 +28,7 @@
 .hero-glow {
   position: absolute;
   top: 50%;
-  right: -10%;
+  inset-inline-end: -10%;
   width: min(70vw, 56rem);
   height: min(70vw, 56rem);
   transform: translateY(-50%);
@@ -60,7 +60,7 @@
 .hero-copy {
   /* Stated rather than inherited: a long measure centred is harder to read
      than the same measure ranged left. */
-  text-align: left;
+  text-align: start;
 }
 
 .hero-copy h1 {
@@ -83,7 +83,7 @@
 }
 
 .hero-line-2 {
-  margin-left: 0.28em;
+  margin-inline-start: 0.28em;
   letter-spacing: -0.04em;
 }
 
@@ -187,6 +187,23 @@
   /* Short, so it tracks the pointer rather than trailing it, but not zero -
      an instant rotation reads as jitter on a high-polling mouse. */
   transition: transform 260ms var(--ease);
+}
+
+/* Mirrored page, mirrored pose: the screen still turns toward the copy. */
+[dir='rtl'] .hero-cluster {
+  --rest-y: 8deg;
+}
+
+/* Hebrew sets wider than Latin at the same size; this keeps the headline to two lines. */
+@media (min-width: 901px) {
+  [dir='rtl'] .hero-copy h1 {
+    font-size: clamp(2.8rem, 4.9vw, 6rem);
+  }
+}
+
+/* Tracking tightens Latin display type; it collides Hebrew letters. */
+[dir='rtl'] .hero-copy h1 span {
+  letter-spacing: 0;
 }
 
 .hero-preview {
@@ -500,7 +517,7 @@ body.motion-paused .hero-cue-rail {
   }
 
   .hero-glow {
-    right: -30%;
+    inset-inline-end: -30%;
     opacity: 0.35;
   }
 
@@ -508,6 +525,10 @@ body.motion-paused .hero-cue-rail {
      there is no pointer here - at this width it only costs legibility. */
   .hero-cluster {
     --rest-x: 0deg;
+    --rest-y: 0deg;
+  }
+
+  [dir='rtl'] .hero-cluster {
     --rest-y: 0deg;
   }
 

@@ -1,11 +1,11 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { GITHUB_URL, CONTACT_EMAIL, SITE } from '../../lib/site';
 import { Link } from 'react-router';
 
 /** Hebrew contact page. Translated from `pages/Contact.tsx`. */
-export function Contact() {
+function Body() {
   return (
-    <DocsLayout path="/he/contact" eyebrow="עזרה" title="יצירת קשר" subtitle="אדם אחד, בדרך כלל תוך כמה ימים" dir="rtl">
+    <>
       <p>
         {SITE.name} נבנה ומתוחזק על ידי יהודה בריסקמן. אין מאחוריו צוות תמיכה, וכדאי לדעת את זה לפני שכותבים: תשובות
         מגיעות בדרך כלל תוך כמה ימים, ולפעמים יותר.
@@ -47,6 +47,13 @@ export function Contact() {
         מתקבלים בברכה, ו<Link to="/he/local-setup">הרצה מקומית</Link> מסבירה איך להריץ את כל המערכת - תוסף, שרת ובסיס
         נתונים - על המחשב שלך.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'עזרה',
+  title: 'יצירת קשר',
+  subtitle: 'אדם אחד, בדרך כלל תוך כמה ימים',
+  Body,
+};

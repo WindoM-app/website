@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: מה חשבון WindoM חינמי מוסיף, איך יוצרים אותו ואיך מנהלים אותו. נדרש רק לסנכרון, ל-Calendar, ל-GitHub ול-Spotify..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Account() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/account" eyebrow="מדריך למשתמש" title="יצירת חשבון WindoM" dir="rtl">
+    <>
       <p>
         חשבון WindoM מסנכרן את ההגדרות שלך בין מכשירים ונדרש לחיבור Google Calendar, Spotify או GitHub. ההרשמה חינמית
         ולוקחת פחות מדקה.
@@ -182,6 +182,12 @@ export function Account() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'יצירת חשבון WindoM',
+  Body,
+};

@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Contact';
 import { GITHUB_URL, CONTACT_EMAIL, SITE } from '../lib/site';
 import { Link } from 'react-router';
 
@@ -9,9 +10,9 @@ import { Link } from 'react-router';
  * somewhere for the messages to land, and all three already exist as email -
  * which also gives the sender a copy of what they sent, which a form does not.
  */
-export function Contact() {
+function Body() {
   return (
-    <DocsLayout path="/contact" eyebrow="Help" title="Contact" subtitle="One person, usually within a few days">
+    <>
       <p>
         {SITE.name} is built and maintained by Yehuda Briskman. There is no support team behind it, which is worth
         knowing before you write: replies usually take a few days, and occasionally longer.
@@ -55,6 +56,15 @@ export function Contact() {
         requests are welcome, and <Link to="/local-setup">Local Setup</Link> covers running the whole stack - extension,
         backend and database - on your own machine.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Help',
+  title: 'Contact',
+  subtitle: 'One person, usually within a few days',
+  Body,
+};
+
+export const Contact = docsPage('/contact', { en, he });

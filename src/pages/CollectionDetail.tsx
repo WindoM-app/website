@@ -1,6 +1,7 @@
-import { CollectionPage as Page } from '../area/pages/CollectionPage';
+import { CollectionPage } from '../area/pages/CollectionPage';
+import type { Locale } from '../routes';
 
-/** Rendered by the client router for the dynamic path; not in the route table, which lists files. */
-export function CollectionDetail() {
-  return <Page locale="en" />;
+/** The page lives in src/area; this is the route component, and where the sitemap looks for it. */
+export function CollectionDetail({ locale }: { locale: Locale }) {
+  return <CollectionPage key={locale} locale={locale} />;
 }

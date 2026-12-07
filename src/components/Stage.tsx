@@ -2,10 +2,14 @@ import { STAGES, DAY, wallpaperSrcSet, type Pane } from '../lib/day';
 import { DOCK, QUOTE, panesInLayer, type PaneBody, type PaneSpec } from '../lib/panes';
 import type { DayCycle } from '../hooks/useDayCycle';
 import { useFocusDemo } from '../hooks/useFocusDemo';
+import type { Locale } from '../routes';
+import { HOME_STRINGS, type HomeStrings } from '../pages/home/strings';
 
 interface StageProps {
   cycle: DayCycle;
   animated: boolean;
+  /** The language of the site's own words beside the tab. The tab itself is the product, in English. */
+  locale: Locale;
   /**
    * Whether the focus timer in this instance can actually be operated.
    *
@@ -31,7 +35,11 @@ interface StageProps {
  * also made in text. The narrative copy is not hidden: it is real content, and
  * neither is the focus control where this instance owns it.
  */
-export function Stage({ cycle, animated, interactive = false }: StageProps) {
+export function Stage({ cycle, animated, locale, interactive = false }: StageProps) {
+  const t = HOME_STRINGS[locale].stage;
+  // On a Hebrew page the product stays left to right and English; the site copy says otherwise.
+  const product = locale === 'he' ? ({ dir: 'ltr', lang: 'en' } as const) : {};
+  const copy = locale === 'he' ? ({ dir: 'rtl', lang: 'he' } as const) : {};
   const active = DAY[cycle.stage];
   const index = STAGES.indexOf(cycle.stage);
   const focus = useFocusDemo();
@@ -49,7 +57,7 @@ export function Stage({ cycle, animated, interactive = false }: StageProps) {
   const lit = (p: Pane) => (active.spotlight.includes(p) ? ' is-lit' : ' is-dim');
 
   return (
-    <div className={`stage-pin${animated && !cycle.live ? ' is-scrubbing' : ''}`} data-focus={focus.phase}>
+    <div className={`stage-pin${animated && !cycle.live ? ' is-scrubbing' : ''}`} data-focus={focus.phase} {...product}>
       {/* All four wallpapers stay mounted and crossfade. Swapping `src`
           mid-scroll leaves a blank frame; at 524 KB total, holding them is
           cheaper than the flicker.
@@ -142,7 +150,7 @@ export function Stage({ cycle, animated, interactive = false }: StageProps) {
               </div>
             </div>
 
-            {interactive && <FocusControl focus={focus} />}
+            {interactive && <FocusControl focus={focus} t={t} dirProps={copy} />}
 
             {/* The only place this copy exists, so it stays readable.
 
@@ -153,15 +161,15 @@ export function Stage({ cycle, animated, interactive = false }: StageProps) {
                 in a single frame. Stacking also sizes the cell by the longest
                 beat, so the clock above no longer shifts when a shorter one
                 arrives. Only the current beat is exposed to assistive tech. */}
-            <div className="stage-story">
+            <div className="stage-story" {...copy}>
               {STAGES.map((s, i) => (
                 <div
                   key={s}
                   className={`story-beat${beatClass(i, index)}`}
                   aria-hidden={i === index ? undefined : true}
                 >
-                  <h2 className="story-headline">{DAY[s].headline}</h2>
-                  <p className="story-body">{DAY[s].body}</p>
+                  <h2 className="story-headline">{t.story[s].headline}</h2>
+                  <p className="story-body">{t.story[s].body}</p>
                 </div>
               ))}
             </div>
@@ -184,9 +192,9 @@ export function Stage({ cycle, animated, interactive = false }: StageProps) {
       </div>
 
       {/* Nothing else signals that the pinned stage has a page beneath it. */}
-      <div className="scroll-cue" aria-hidden="true">
+      <div className="scroll-cue" aria-hidden="true" {...copy}>
         <span className="scroll-cue-rail" />
-        Scroll through the day
+        {t.scroll}
       </div>
     </div>
   );
@@ -217,21 +225,29 @@ function beatClass(i: number, current: number): string {
  * miniature that is genuinely operable, so it has to be reachable by keyboard
  * and announced. The durations are the extension's own presets.
  */
-function FocusControl({ focus }: { focus: ReturnType<typeof useFocusDemo> }) {
+function FocusControl({
+  focus,
+  t,
+  dirProps,
+}: {
+  focus: ReturnType<typeof useFocusDemo>;
+  t: HomeStrings['stage'];
+  dirProps: { dir?: 'rtl'; lang?: 'he' };
+}) {
   if (focus.engaged) {
     return (
-      <div className="stage-focus-controls">
+      <div className="stage-focus-controls" {...dirProps}>
         <button type="button" className="stage-focus-stop" onClick={focus.stop}>
-          Stop Focus
+          {t.stopFocus}
         </button>
       </div>
     );
   }
 
   return (
-    <div className="stage-focus-controls">
+    <div className="stage-focus-controls" {...dirProps}>
       <span className="stage-focus-hint" id="stage-focus-hint">
-        Try focus mode
+        {t.tryFocus}
       </span>
       <span className="stage-focus-presets">
         {[25, 60].map((minutes) => (
