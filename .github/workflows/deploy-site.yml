@@ -7,9 +7,14 @@ name: Deploy site to GitHub Pages
 #
 # Requires the repository Pages source to be set to "GitHub Actions".
 
+# Deploys a TAG, not main: merging a pull request ships nothing. Look at the
+# merged main (preview or local), then publish it with
+#   git tag v1.2.3 && git push origin v1.2.3
+# The nightly and product-release runs have no tag of their own, so they
+# deploy the newest v* tag - never unreviewed main.
 on:
   push:
-    branches: [main]
+    tags: ['v*']
   # The release feed and softwareVersion come from the product repo, so a product
   # release must reach windom.app. Its release workflow starts this one through
   # workflow_dispatch (below); the nightly run is the backstop if that is not set up.
@@ -42,6 +47,19 @@ jobs:
           # Full history: the sitemap dates each page by the last commit that
           # touched it, and a shallow clone would date them all to today.
           fetch-depth: 0
+
+      # Scheduled and manual runs start on main; move to the newest release tag
+      # so they republish what was approved, not what was merely merged.
+      - name: Use the newest release tag (non-tag runs)
+        if: github.ref_type != 'tag'
+        run: |
+          tag=$(git tag --list 'v*' --sort=-v:refname | head -n1)
+          if [ -z "$tag" ]; then
+            echo "::error::No v* tag exists yet - nothing has been approved for release."
+            exit 1
+          fi
+          echo "Deploying $tag"
+          git checkout --quiet "$tag"
 
       - uses: actions/setup-node@v7
         with:

@@ -32,7 +32,7 @@ npm run dev
 
 ## Deploy
 
-Merging to `main` deploys via GitHub Actions. It also redeploys nightly and whenever the product repo cuts a release (it starts the deploy with `workflow_dispatch`), so a new release reaches the feed.
+Merging to `main` does **not** deploy. Publishing is a tag: after looking at the merged `main`, run `git tag vX.Y.Z && git push origin vX.Y.Z` and the Deploy workflow ships that tag. It also redeploys the newest tag nightly and whenever the product repo cuts a release (it starts the deploy with `workflow_dispatch`), so a new release reaches the feed.
 
 ## Things that must be edited by hand
 
