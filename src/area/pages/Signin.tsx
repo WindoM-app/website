@@ -42,7 +42,7 @@ export function Signin({ locale }: { locale: Locale }) {
   const code = params.get('code');
   const state = params.get('state');
 
-  const [mode, setMode] = useState<Mode>('login');
+  const [mode, setMode] = useState<Mode>(params.get('mode') === 'register' ? 'register' : 'login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
