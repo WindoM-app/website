@@ -74,7 +74,7 @@ export function SiteNav({ current, locale = 'en' }: SiteNavProps) {
     <>
       <header className="site-nav">
         <div className="site-nav-inner">
-          <Link className="site-nav-brand" to="/">
+          <Link className="site-nav-brand" to={locale === 'he' ? '/he' : '/'}>
             <WindoMMark />
             {SITE.name}
           </Link>

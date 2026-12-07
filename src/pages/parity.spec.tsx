@@ -31,4 +31,13 @@ describe('every route, in both languages', () => {
     // Loose on purpose: it catches a stub standing in for a page, not a shorter translation.
     expect(b.text).toBeGreaterThan(a.text * 0.5);
   });
+
+  it('a Hebrew documentation page names its heading anchors and goes home in Hebrew', () => {
+    const he = ROUTES.find((r) => r.path === '/he/about')!;
+    const el = document.createElement('div');
+    el.innerHTML = renderToStaticMarkup(<MemoryRouter initialEntries={[he.path]}>{he.element}</MemoryRouter>);
+    expect(el.querySelector('.heading-anchor')!.getAttribute('aria-label')).toMatch(/^קישור אל /);
+    expect(el.querySelector('a[href="/"]')).toBeNull();
+    expect(el.querySelector('.site-nav-brand')!.getAttribute('href')).toBe('/he');
+  });
 });
