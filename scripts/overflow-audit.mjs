@@ -129,17 +129,26 @@ function serve() {
  * page, so this covers the shell and that redirect; the signed-in layout is checked with
  * screenshots against a mocked API.
  */
-const ACCOUNT_ROUTES = ['', '/templates', '/liked', '/sessions', '/activity', '/data'].flatMap((s) => [
-  `/account${s}`,
-  `/he/account${s}`,
-]);
+const ACCOUNT_ROUTES = [
+  '',
+  '/profile',
+  '/templates',
+  '/liked',
+  '/collections',
+  '/sessions',
+  '/activity',
+  '/data',
+].flatMap((s) => [`/account${s}`, `/he/account${s}`]);
+
+/** One of each client-drawn page, served from the 404 shell. With no API they show their missing or error state. */
+const DYNAMIC_ROUTES = ['/templates/x', '/collections/x', '/u/someone'].flatMap((p) => [p, `/he${p}`]);
 
 /** Every route the sitemap publishes, so a new page is audited without asking, plus the noindex account hub. */
 async function routes() {
   if (process.env.ROUTES) return process.env.ROUTES.split(',');
   const xml = await readFile(join(DIST, 'sitemap.xml'), 'utf8');
   const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  return [...new Set([...listed, ...ACCOUNT_ROUTES])];
+  return [...new Set([...listed, ...ACCOUNT_ROUTES, ...DYNAMIC_ROUTES])];
 }
 
 /**

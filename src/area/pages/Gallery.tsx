@@ -7,12 +7,13 @@ import { EmptyState, ErrorState, SkeletonGrid } from '../components/States';
 import { TemplateCard } from '../components/TemplateCard';
 import { messageFor } from '../format';
 import { useHydrated } from '../../hooks/useHydrated';
-import { usePaged } from '../hooks';
+import { useLoad, usePaged } from '../hooks';
 import { areaPath } from '../paths';
 import { STRINGS } from '../strings';
 import type { Sort } from '../types';
 
 const PAGE = 24;
+const CHIPS = 12;
 
 /** The open gallery: search, tag filter, Newest/Top, "Load more". No account involved. */
 export function Gallery({ locale }: { locale: Locale }) {
@@ -53,7 +54,15 @@ export function Gallery({ locale }: { locale: Locale }) {
   );
 
   const filtered = q !== '' || tag !== '';
-  const tags = [...new Set([...t.gallery.suggestedTags, ...(tag ? [tag] : [])])];
+  // The tags people actually use; the built-in ones when the API has none to offer.
+  const counted = useLoad(async (signal) => (await api.listTags(signal)).tags.map((x) => x.tag)).state;
+  const offered =
+    counted.status === 'loading'
+      ? []
+      : counted.status === 'ready' && counted.data.length > 0
+        ? counted.data.slice(0, CHIPS)
+        : t.gallery.suggestedTags;
+  const tags = [...new Set([...offered, ...(tag ? [tag] : [])])];
 
   return (
     <AreaLayout

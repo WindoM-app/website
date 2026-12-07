@@ -75,11 +75,18 @@ describe('section routing', () => {
       expect(he?.locale).toBe('he');
       expect(areTwins(accountPath('en', s), accountPath('he', s))).toBe(true);
     }
-    expect(ROUTES.filter((r) => r.path.includes('/account') && !r.path.includes('/guide'))).toHaveLength(12);
+    expect(ROUTES.filter((r) => r.path.includes('/account') && !r.path.includes('/guide'))).toHaveLength(16);
   });
 
   it('the profile menu targets resolve to routes', () => {
-    for (const p of ['/account', '/account/templates', '/account/liked', '/account/data']) {
+    for (const p of [
+      '/account',
+      '/account/profile',
+      '/account/templates',
+      '/account/liked',
+      '/account/collections',
+      '/account/data',
+    ]) {
       expect(routeFor(p)).toBeTruthy();
       expect(routeFor(`/he${p}`)).toBeTruthy();
     }

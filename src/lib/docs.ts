@@ -101,7 +101,7 @@ export const NAV_LINKS: NavLink[] = [
     path: '/community',
     label: 'Community',
     labelHe: 'קהילה',
-    also: ['/templates', '/templates/*', '/u/*', '/whats-new'],
+    also: ['/templates', '/templates/*', '/collections', '/collections/*', '/u/*', '/whats-new'],
   },
 ];
 

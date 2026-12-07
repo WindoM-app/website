@@ -13,7 +13,9 @@ export function AccountRail({ locale, section }: { locale: Locale; section: Acco
   const a = STRINGS[locale].account;
   const labels: Record<AccountSection, string> = {
     overview: a.tabOverview,
+    profile: a.tabProfile,
     templates: a.tabTemplates,
+    collections: a.tabCollections,
     liked: a.tabLiked,
     sessions: a.tabSessions,
     activity: a.tabActivity,

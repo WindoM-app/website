@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { areTwins, LOCALES, routeFor, titleFor } from '../routes';
 import { dynamicRoute } from '../area/paths';
 import { STRINGS } from '../area/strings';
+import { CREATOR_STRINGS } from '../area/creatorStrings';
 
 /**
  * Keeps the document itself in step with the active route.
@@ -25,14 +26,19 @@ export function RouteChrome() {
   useEffect(() => {
     const route = routeFor(pathname);
     if (!route) {
-      // `/templates/<id>` is a real page the router draws, though no file exists for it.
-      // The page names itself once its template has loaded; until then it is "Templates".
+      // `/templates/<id>` and friends are real pages the router draws, though no file exists.
+      // The page names itself once it has loaded; until then it carries its kind's name.
       const dynamic = dynamicRoute(pathname);
       if (dynamic) {
         const html = document.documentElement;
         html.lang = dynamic.locale;
         html.dir = dynamic.locale === 'he' ? 'rtl' : 'ltr';
-        document.title = `${STRINGS[dynamic.locale].area.templates} - WindoM`;
+        const kind = {
+          templates: STRINGS[dynamic.locale].area.templates,
+          collections: CREATOR_STRINGS[dynamic.locale].collections.title,
+          u: CREATOR_STRINGS[dynamic.locale].creator.eyebrow,
+        }[dynamic.kind];
+        document.title = `${kind} - WindoM`;
         return;
       }
       document.title = 'Page not found - WindoM';

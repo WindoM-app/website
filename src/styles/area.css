@@ -947,3 +947,120 @@ a.area-row-name:hover {
 .account-rail-soon small {
   white-space: nowrap;
 }
+
+/* ── Creators, collections, profile ─────────────────────────────────── */
+
+/* Above the card's stretched link, so each stays its own target. */
+.area-author-link,
+.area-card-collect {
+  position: relative;
+  z-index: 1;
+}
+
+.area-author-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.area-card-collect {
+  align-self: flex-start;
+}
+
+.area-handle {
+  color: var(--muted-strong);
+}
+
+.area-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin: var(--s-4) 0 0;
+}
+
+.area-totals dt {
+  color: var(--muted-strong);
+  font-size: 0.82rem;
+}
+
+.area-totals dd {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.area-profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.area-profile > * {
+  min-inline-size: 0;
+}
+
+.area-profile-preview {
+  overflow-wrap: anywhere;
+}
+
+.area-profile-preview h3 {
+  font-size: 0.82rem;
+  color: var(--muted-strong);
+}
+
+.area-profile-name {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.area-check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+}
+
+.area-check input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex: none;
+}
+
+/* A collection row: text and actions, then its templates across the full width. */
+.area-row-collection {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.area-row-collection .area-row-name {
+  font-size: 1.05rem;
+}
+
+.area-pick .area-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* User text keeps its own direction but stays on the page's side of a Hebrew layout. */
+.area[dir='rtl'] p[dir='auto'] {
+  text-align: right;
+}
+
+/* `.area-disclosure` is `display: contents`, so the spacing goes on its children. */
+.area-section > .area-disclosure > .area-panel {
+  margin-block: var(--s-2) var(--s-5);
+}
+
+.area-section > .area-disclosure > .area-btn {
+  margin-block-end: var(--s-3);
+}
+
+#collections-title ~ .area-btn {
+  margin-block-end: var(--s-4);
+}
+
+.area-grid + .area-more-actions {
+  margin-block-start: var(--s-5);
+}
+
+.hub-section h2 + .area-grid,
+.hub-section h2 + .area-state {
+  margin-block-start: var(--s-4);
+}

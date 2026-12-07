@@ -7,6 +7,8 @@ import { Community } from './pages/Community';
 import { Community as CommunityHe } from './pages/he/Community';
 import { WhatsNew } from './pages/WhatsNew';
 import { WhatsNew as WhatsNewHe } from './pages/he/WhatsNew';
+import { Collections } from './pages/Collections';
+import { Collections as CollectionsHe } from './pages/he/Collections';
 import { Signin } from './pages/Signin';
 import { Signin as SigninHe } from './pages/he/Signin';
 import { Account } from './pages/Account';
@@ -121,6 +123,14 @@ const ACCOUNT_COPY: Record<AccountSection, { en: [string, string]; he: [string, 
   overview: {
     en: ['Your account', 'Your WindoM account: name, email, verification and member since.'],
     he: ['החשבון שלך', 'חשבון WindoM שלך: שם, אימייל, אימות וחבר מאז.'],
+  },
+  profile: {
+    en: ['Your profile', 'Your public creator profile: handle, bio and whether anyone can see it.'],
+    he: ['הפרופיל שלך', 'פרופיל היוצר שלכם: כינוי, תיאור והאם הוא ציבורי.'],
+  },
+  collections: {
+    en: ['My collections', 'The collections of community templates you put together.'],
+    he: ['האוספים שלי', 'אוספי תבניות הקהילה שליקטתם.'],
   },
   templates: {
     en: ['My templates', 'The community templates you published: edit, hide or delete them.'],
@@ -815,6 +825,24 @@ export const ROUTES: SiteRoute[] = [
     headTitle: 'קהילת WindoM: פריסות משותפות ללשונית החדשה',
     description: 'פריסות ללשונית החדשה ששיתפו משתמשי WindoM: פופולריות, חדשות ואהובות, תגיות, אוספים ואיך משתפים.',
     twinOf: '/community',
+  },
+  {
+    path: '/collections',
+    element: <Collections />,
+    locale: 'en',
+    title: 'Collections',
+    headTitle: 'Collections of New Tab Layouts',
+    description: 'Sets of new tab layouts put together by WindoM users: browse the newest and the largest collections.',
+    twinOf: '/collections',
+  },
+  {
+    path: '/he/collections',
+    element: <CollectionsHe />,
+    locale: 'he',
+    title: 'אוספים',
+    headTitle: 'אוספים של פריסות ללשונית החדשה',
+    description: 'קבוצות של פריסות ללשונית החדשה שמשתמשי WindoM ליקטו: החדשים והגדולים ביותר.',
+    twinOf: '/collections',
   },
   {
     path: '/whats-new',

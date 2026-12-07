@@ -68,6 +68,8 @@ describe('ProfileMenu', () => {
     mount();
     await user.click(screen.getByRole('button', { name: 'Profile and settings' }));
     expect(screen.getByRole('link', { name: 'My templates' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Profile' }).getAttribute('href')).toBe('/account/profile');
+    expect(screen.getByRole('link', { name: 'My collections' }).getAttribute('href')).toBe('/account/collections');
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
     cleanup();
     status = 'unknown';
@@ -118,8 +120,10 @@ describe('ProfileMenu link targets', () => {
     status = 'authed';
     expect(await targets(locale)).toEqual([
       `${p}/account`,
+      `${p}/account/profile`,
       `${p}/account/templates`,
       `${p}/account/liked`,
+      `${p}/account/collections`,
       `${p}/account/data`,
     ]);
     status = 'anon';

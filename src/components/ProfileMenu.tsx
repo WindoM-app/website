@@ -14,6 +14,8 @@ const T = {
     create: 'Create account',
     why: 'An account lets you publish layouts and like other people’s. Browsing needs none.',
     account: 'Account',
+    profile: 'Profile',
+    collections: 'My collections',
     templates: 'My templates',
     liked: 'Liked',
     data: 'Sessions & data',
@@ -31,6 +33,8 @@ const T = {
     create: 'יצירת חשבון',
     why: 'חשבון מאפשר לפרסם פריסות ולסמן אהבתי לפריסות של אחרים. לגלישה אין צורך בו.',
     account: 'החשבון שלי',
+    profile: 'פרופיל',
+    collections: 'האוספים שלי',
     templates: 'התבניות שלי',
     liked: 'אהבתי',
     data: 'התחברויות ונתונים',
@@ -143,11 +147,17 @@ export function ProfileMenu({ locale, current, onNavigate }: Props) {
               <Link className="profile-item" to={to('/account')} onClick={close}>
                 {t.account}
               </Link>
+              <Link className="profile-item" to={to('/account/profile')} onClick={close}>
+                {t.profile}
+              </Link>
               <Link className="profile-item" to={to('/account/templates')} onClick={close}>
                 {t.templates}
               </Link>
               <Link className="profile-item" to={to('/account/liked')} onClick={close}>
                 {t.liked}
+              </Link>
+              <Link className="profile-item" to={to('/account/collections')} onClick={close}>
+                {t.collections}
               </Link>
               <Link className="profile-item" to={to('/account/data')} onClick={close}>
                 {t.data}
