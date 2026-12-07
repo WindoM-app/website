@@ -15,6 +15,7 @@ import '../styles/stage.css';
 import '../styles/motion.css';
 import '../styles/written.css';
 import '../styles/area.css';
+import '../styles/community.css';
 
 /**
  * One entry for the whole site, replacing thirteen.

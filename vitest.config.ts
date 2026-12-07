@@ -11,7 +11,7 @@ import react from '@vitejs/plugin-react';
 const emptyFeed: Plugin = {
   name: 'empty-release-feed',
   resolveId: (id) => (id === 'virtual:release-feed' ? '\0empty-feed' : undefined),
-  load: (id) => (id === '\0empty-feed' ? 'export default [];' : undefined),
+  load: (id) => (id === '\0empty-feed' ? 'export default []; export const allReleases = [];' : undefined),
 };
 
 export default defineConfig({

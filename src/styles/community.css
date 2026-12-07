@@ -1,0 +1,144 @@
+/**
+ * The community hub and What's new. Sits on area.css (grid, cards, states) and
+ * uses logical properties only, so the Hebrew pages mirror from `dir` alone.
+ */
+
+.hub-search {
+  flex-wrap: nowrap;
+}
+
+.hub-search .area-search {
+  flex: 1 1 0;
+}
+
+.hub-browse,
+.hub-more {
+  margin-block: var(--s-2) 0;
+}
+
+.hub-browse a,
+.hub-more a,
+.hub-release > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.hub-section {
+  margin-block-start: var(--s-7);
+}
+
+.hub-section h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  margin-block-end: var(--s-1);
+}
+
+.hub-section h2 + .hub-releases {
+  margin-block-start: var(--s-4);
+}
+
+.hub-note {
+  color: var(--muted-strong);
+  margin-block-end: var(--s-4);
+}
+
+.hub-tags,
+.hub-collections,
+.hub-releases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.hub-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--s-4);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.hub-tag:hover {
+  border-color: var(--accent);
+}
+
+.hub-tag-count {
+  color: var(--muted-strong);
+  font-size: 0.82rem;
+}
+
+.hub-collections,
+.hub-releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--s-4);
+}
+
+.hub-collection,
+.hub-release {
+  min-inline-size: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  overflow-wrap: anywhere;
+}
+
+.hub-collection h3,
+.hub-release h3 {
+  font-size: 1.05rem;
+  margin-block-end: var(--s-2);
+}
+
+.hub-collection p,
+.hub-release p {
+  color: var(--muted-strong);
+  font-size: 0.92rem;
+  margin-block-end: var(--s-2);
+}
+
+/* English notes on a Hebrew page read left to right but stay on the card's side. */
+[dir='rtl'] .hub-release p[dir='ltr'] {
+  text-align: right;
+}
+
+.hub-collection .hub-collection-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-block-end: 0;
+  font-size: 0.82rem;
+}
+
+.hub-date {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-block-end: var(--s-1);
+}
+
+.hub-share {
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--card-bg);
+}
+
+.hub-share ol {
+  margin-block: 0 var(--s-5);
+  padding-inline-start: 1.25rem;
+}
+
+.hub-share li {
+  margin-block-end: var(--s-2);
+}

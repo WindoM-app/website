@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { searchIndexDevPlugin } from './scripts/search-index.mjs';
-import { FEED_SIZE, parseChangelog } from './src/lib/changelog.ts';
+import { ARCHIVE_SIZE, FEED_SIZE, parseChangelog } from './src/lib/changelog.ts';
 
 /**
  * `virtual:release-feed` - the newest releases from the repository's
@@ -34,7 +34,10 @@ function releaseFeedPlugin(): Plugin {
       if (!releases.length) {
         this.error(`release feed: no "## [x.y.z] - YYYY-MM-DD" headings in ${changelog}`);
       }
-      return `export default ${JSON.stringify(releases.slice(0, FEED_SIZE))};`;
+      return [
+        `export default ${JSON.stringify(releases.slice(0, FEED_SIZE))};`,
+        `export const allReleases = ${JSON.stringify(releases.slice(0, ARCHIVE_SIZE))};`,
+      ].join('\n');
     },
   };
 }

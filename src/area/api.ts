@@ -3,13 +3,16 @@ import { auth as sharedAuth, type Auth } from './auth.ts';
 import { ApiError, errorFrom, send } from './errors.ts';
 import type {
   ActivityEvent,
+  CollectionSummary,
   EditBody,
   MeProfile,
   OwnTemplate,
   Page,
   ReportReason,
+  ListSort,
   SessionInfo,
   Sort,
+  TagCount,
   TemplateData,
   TemplateDetail,
   TemplateSummary,
@@ -93,7 +96,7 @@ export function createClient(options: ClientOptions) {
 
   return {
     listTemplates(
-      p: { q?: string; tag?: string; sort?: Sort; cursor?: string | null; limit?: number },
+      p: { q?: string; tag?: string; sort?: ListSort; cursor?: string | null; limit?: number },
       signal?: AbortSignal,
     ) {
       return request<Page<TemplateSummary>>(
@@ -101,6 +104,9 @@ export function createClient(options: ClientOptions) {
         { signal },
       );
     },
+    listTags: (signal?: AbortSignal) => request<{ tags: TagCount[] }>('/tags', { signal }),
+    listCollections: (p: { sort?: Sort; limit?: number }, signal?: AbortSignal) =>
+      request<Page<CollectionSummary>>(`/collections${qs({ sort: p.sort, limit: p.limit })}`, { signal }),
     getTemplate: (tid: string, signal?: AbortSignal) => request<TemplateDetail>(`/templates/${id(tid)}`, { signal }),
     getTemplateData: (tid: string, signal?: AbortSignal) =>
       request<TemplateData>(`/templates/${id(tid)}/data`, { signal }),

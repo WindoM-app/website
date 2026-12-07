@@ -14,6 +14,8 @@ interface Props {
   title: ReactNode;
   lede?: ReactNode;
   children: ReactNode;
+  /** Puts the page's headings in the site search index (scripts/search-index.mjs). */
+  searchable?: boolean;
 }
 
 /**
@@ -21,7 +23,7 @@ interface Props {
  * page header, and the footer in the page's language. Hebrew sets `dir="rtl"` on
  * the wrapper, so every logical property below it mirrors.
  */
-export function AreaLayout({ locale, path, eyebrow, title, lede, children }: Props) {
+export function AreaLayout({ locale, path, eyebrow, title, lede, children, searchable }: Props) {
   const t = STRINGS[locale];
   const dir = locale === 'he' ? 'rtl' : 'ltr';
   const to = (p: string) => areaPath(locale, p);
@@ -41,7 +43,7 @@ export function AreaLayout({ locale, path, eyebrow, title, lede, children }: Pro
         </div>
       </header>
 
-      <main id="content" tabIndex={-1} className="area-main">
+      <main id="content" tabIndex={-1} className="area-main" data-search={searchable || undefined}>
         <div className="wrap area-wrap">{children}</div>
       </main>
 
