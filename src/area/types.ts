@@ -16,7 +16,7 @@ export interface TemplateSummary {
   v: number;
   minApp: string | null;
   likes: number;
-  /** `handle` is not sent yet; when the API adds it (public profiles only) names become links. */
+  /** `handle` is non-null only while the creator's profile is public; the name then links to `/u/<handle>`. */
   author: { name: string; handle?: string | null };
   preview: PreviewTile[];
   createdAt: string;
