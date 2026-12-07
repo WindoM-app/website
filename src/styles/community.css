@@ -33,6 +33,10 @@
   margin-block-end: var(--s-1);
 }
 
+.hub-section h2 + .hub-releases {
+  margin-block-start: var(--s-4);
+}
+
 .hub-note {
   color: var(--muted-strong);
   margin-block-end: var(--s-4);
