@@ -1,4 +1,5 @@
 import { STAGES, DAY, wallpaperSrcSet } from '../lib/day';
+import { HOME_STRINGS } from '../pages/home/strings';
 
 /**
  * The four bundled backgrounds, fanned.
@@ -28,7 +29,7 @@ export function Wallpapers({ locale = 'en' }: { locale?: 'en' | 'he' }) {
             sizes="(max-width: 700px) 46vw, (max-width: 1100px) 22vw, 260px"
             width="640"
             height="385"
-            alt={locale === 'he' ? '' : DAY[s].scene}
+            alt={HOME_STRINGS[locale].stage.story[s].scene}
             loading="lazy"
             decoding="async"
           />

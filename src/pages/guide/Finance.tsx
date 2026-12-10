@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Finance';
 
 /**
  * The guide page for one feature: Finance.
@@ -8,9 +9,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. The Hebrew page mirrors it.
  */
-export function Finance() {
+function Body() {
   return (
-    <DocsLayout path="/guide/finance" eyebrow="User Guide" title="Finance Dashboard">
+    <>
       <h2>Overview</h2>
 
       <p>
@@ -174,6 +175,14 @@ export function Finance() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Finance Dashboard',
+  Body,
+};
+
+export const Finance = docsPage('/guide/finance', { en, he });

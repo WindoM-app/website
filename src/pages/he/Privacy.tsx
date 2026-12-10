@@ -1,4 +1,4 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../../lib/site';
 
@@ -15,15 +15,9 @@ import { CONTACT_EMAIL } from '../../lib/site';
  * those are the exact strings Google's consent screen and Chrome's permission
  * prompts show.
  */
-export function Privacy() {
+function Body() {
   return (
-    <DocsLayout
-      path="/he/privacy"
-      eyebrow="משפטי"
-      title="מדיניות פרטיות"
-      subtitle="עודכן לאחרונה: 7 בדצמבר 2026"
-      dir="rtl"
-    >
+    <>
       <div className="callout">
         <strong>הנוסח המחייב הוא האנגלי.</strong> תרגום זה ניתן לנוחות הקריאה בלבד. במקרה של סתירה או אי-בהירות,{' '}
         <Link to="/privacy">הנוסח האנגלי</Link> הוא הקובע.
@@ -139,6 +133,12 @@ export function Privacy() {
         הלייקים ציבורי; מי סימן תבנית בלייק אינו מוצג. כשאתה מדווח על תבנית אנו שומרים על איזו תבנית, את הסיבה שבחרת
         (ספאם, פוגענית, שבורה או אחר) ואת העובדה שהדיווח שלך, כדי שכל חשבון ייספר פעם אחת. הדיווחים אינם ציבוריים,
         והמחבר אינו רואה מי דיווח. כשחמישה חשבונות שונים דיווחו על תבנית, היא מוסתרת מהרשימות הציבוריות עד שתיבדק.
+      </p>
+      <p>
+        כדי להגביל ניפוח לייקים, לייק שומר גם תקציר עם מפתח של הרשת שממנה הגיע (כתובת IPv4, או בלוק /64 של כתובת IPv6),
+        שנוצר בעזרת סוד שנמצא רק בשרת שלנו. הכתובת עצמה אינה נשמרת עם הלייק. התקציר משמש רק להגבלת מספר הלייקים שתבנית
+        אחת מקבלת מרשת אחת. הוא נמחק אחרי 30 יום בניקוי שוטף, מוסר מיד אם ביטלת את הלייק או מחקת את החשבון, ואינו חלק
+        מייצוא הנתונים.
       </p>
       <h3>הסרה, מחיקה וייצוא</h3>
       <p>
@@ -390,6 +390,16 @@ export function Privacy() {
           </tr>
           <tr>
             <td>
+              <code>favicon</code>
+            </td>
+            <td>
+              הצגת הסמל של כל קישור מהיר ושל כל רשומת היסטוריה מתוך הסמלים ש-Chrome כבר שמר. הם נקראים במכשיר שלך בלבד,
+              ושום דבר אינו נשלח לשום מקום. המתג הנפרד והאופציונלי &quot;Get icons from Google&quot; שונה: ראו Google
+              Favicons בטבלת השירותים שלהלן.
+            </td>
+          </tr>
+          <tr>
+            <td>
               <code>history</code>
             </td>
             <td>
@@ -513,8 +523,11 @@ export function Privacy() {
             <td>
               <strong>Google Favicons</strong> (<code>google.com/s2/favicons</code>)
             </td>
-            <td>שם דומיין</td>
-            <td>משיכת סמלי אתר עבור הקישורים המהירים</td>
+            <td>שמות המארח של הקישורים המהירים ושל רשומות ההיסטוריה</td>
+            <td>
+              משיכת הסמלים שלהם מ-Google, רק אם הפעלת את &quot;Get icons from Google&quot; בהגדרות הקישורים המהירים
+              (כבוי כברירת מחדל)
+            </td>
           </tr>
           <tr>
             <td>
@@ -550,7 +563,7 @@ export function Privacy() {
               <strong>שליחת אימייל</strong> (ספק SMTP)
             </td>
             <td>כתובת האימייל שלך ותוכן ההודעה</td>
-            <td>שליחת אימיילי האימות ואיפוס הסיסמה, ותו לא. לעולם לא נשלח דיוור שיווקי.</td>
+            <td>שליחת הודעות האימות, איפוס הסיסמה ושינוי כתובת האימייל, ותו לא. לעולם לא נשלח דיוור שיווקי.</td>
           </tr>
         </tbody>
       </table>
@@ -592,6 +605,10 @@ export function Privacy() {
           <tr>
             <td>תבניות קהילה שפרסמת, הלייקים והדיווחים שלך</td>
             <td>עד שתמחק את התבנית, או עד שתמחק את החשבון</td>
+          </tr>
+          <tr>
+            <td>תקציר הרשת שנשמר עם לייק</td>
+            <td>נמחק אחרי 30 יום</td>
           </tr>
           <tr>
             <td>כינוי, תיאור ואוספים</td>
@@ -685,6 +702,13 @@ export function Privacy() {
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. דרכי יצירת קשר נוספות מופיעות ב
         <Link to="/he/contact">עמוד יצירת הקשר</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'משפטי',
+  title: 'מדיניות פרטיות',
+  subtitle: 'עודכן לאחרונה: 7 בדצמבר 2026',
+  Body,
+};

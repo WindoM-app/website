@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { AUTHOR, BLOG_URL, CONTACT_EMAIL, GITHUB_URL, PROJECT_PAGE, STORE_URL } from '../../lib/site';
 
 /**
@@ -9,15 +9,9 @@ import { AUTHOR, BLOG_URL, CONTACT_EMAIL, GITHUB_URL, PROJECT_PAGE, STORE_URL } 
  * against Hebrew text and an English one against Latin. Product names and
  * interface labels stay in English, as on the other Hebrew pages.
  */
-export function About() {
+function Body() {
   return (
-    <DocsLayout
-      path="/he/about"
-      eyebrow="אודות"
-      title="אודות WindoM ומי שמפתח אותו"
-      subtitle="נבנה על ידי אדם אחד, בקוד פתוח, ומתועד בגלוי"
-      dir="rtl"
-    >
+    <>
       <h2>מי מפתח את WindoM</h2>
       <p>
         את WindoM מפתח{' '}
@@ -65,6 +59,13 @@ export function About() {
           לפנות למפתח ב-<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'אודות',
+  title: 'אודות WindoM ומי שמפתח אותו',
+  subtitle: 'נבנה על ידי אדם אחד, בקוד פתוח, ומתועד בגלוי',
+  Body,
+};

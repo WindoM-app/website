@@ -16,7 +16,8 @@ export interface TemplateSummary {
   v: number;
   minApp: string | null;
   likes: number;
-  author: { name: string };
+  /** `handle` is non-null only while the creator's profile is public; the name then links to `/u/<handle>`. */
+  author: { name: string; handle?: string | null };
   preview: PreviewTile[];
   createdAt: string;
   updatedAt: string;
@@ -57,6 +58,37 @@ export interface CollectionSummary {
   updatedAt: string;
 }
 
+/** Your own collection, with its moderation status. */
+export interface OwnCollection extends CollectionSummary {
+  status: 'visible' | 'hidden' | 'removed';
+}
+
+export interface CollectionDetail extends CollectionSummary {
+  items: TemplateSummary[];
+}
+
+export interface CollectionInput {
+  name: string;
+  description: string;
+  visibility: 'public' | 'private';
+}
+
+export interface CreatorProfile {
+  handle: string;
+  name: string;
+  bio: string;
+  /** `YYYY-MM`. */
+  joined: string;
+  totals: { templates: number; likes: number; collections: number };
+  templates: Page<TemplateSummary>;
+}
+
+export interface ProfileUpdate {
+  handle?: string;
+  bio?: string;
+  profilePublic?: boolean;
+}
+
 /** The `SavedTemplate` the extension applies. */
 export interface TemplateData {
   v: number;
@@ -75,6 +107,10 @@ export interface MeProfile {
   createdAt: string;
   hasPassword: boolean;
   emailVerified: boolean;
+  /** Absent on a backend without creator profiles. */
+  handle?: string | null;
+  bio?: string;
+  profilePublic?: boolean;
 }
 
 export interface SessionInfo {

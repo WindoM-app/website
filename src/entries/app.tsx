@@ -5,7 +5,8 @@ import { ROUTES, legacyPathOf } from '../routes';
 import { RouteChrome } from '../components/RouteChrome';
 import { NotFound } from '../pages/NotFound';
 import { TemplateDetail } from '../pages/TemplateDetail';
-import { TemplateDetail as TemplateDetailHe } from '../pages/he/TemplateDetail';
+import { CollectionDetail } from '../pages/CollectionDetail';
+import { Creator } from '../pages/Creator';
 import { dynamicRoute } from '../area/paths';
 import '../styles/base.css';
 import '../styles/pages.css';
@@ -45,10 +46,14 @@ const router = createBrowserRouter([
         entries.push({ path: legacyPathOf(route.path), element: route.element });
         return entries;
       }),
-      // Dynamic: no file exists for one template's page, so GitHub Pages answers with the 404
-      // shell and this route draws the page. See area/paths.ts.
-      { path: '/templates/:id', element: <TemplateDetail /> },
-      { path: '/he/templates/:id', element: <TemplateDetailHe /> },
+      // Dynamic: no file exists for one template, collection or creator, so GitHub Pages answers
+      // with the 404 shell and these routes draw the page. See area/paths.ts.
+      { path: '/templates/:id', element: <TemplateDetail locale="en" /> },
+      { path: '/he/templates/:id', element: <TemplateDetail locale="he" /> },
+      { path: '/collections/:id', element: <CollectionDetail locale="en" /> },
+      { path: '/he/collections/:id', element: <CollectionDetail locale="he" /> },
+      { path: '/u/:handle', element: <Creator locale="en" /> },
+      { path: '/he/u/:handle', element: <Creator locale="he" /> },
       { path: '*', element: <NotFound /> },
     ],
   },
@@ -63,7 +68,7 @@ const app = (
   </StrictMode>
 );
 
-// A template's page arrives inside the prerendered 404 shell, which is not the tree this
+// A dynamic page arrives inside the prerendered 404 shell, which is not the tree this
 // route renders: hydrating over it would be a mismatch, so it is drawn from scratch.
 if (dynamicRoute(window.location.pathname)) {
   root.replaceChildren();

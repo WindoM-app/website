@@ -1,22 +1,25 @@
 import { Link } from 'react-router';
 import type { Locale } from '../../routes';
 import { formatCount } from '../format';
+import { useAuthStatus } from '../hooks';
 import { STRINGS } from '../strings';
 import type { TemplateSummary } from '../types';
 import { areaPath } from '../paths';
+import { AddToCollection } from './AddToCollection';
+import { AuthorName } from './AuthorName';
 import { TemplatePreview } from './TemplatePreview';
 
 /**
  * One template in the gallery.
  *
- * The whole card is one link (the name's link stretches over it), so there is a
- * single tab stop per template and a large target. Names and authors are user
+ * The whole card is one link (the name's link stretches over it), so it is a large
+ * target; the creator link and "Add to collection" sit above that stretched area. Names and authors are user
  * text: rendered as text, inside `<bdi>` so an English name in a Hebrew page (or
  * the reverse) keeps its own direction and cannot reorder its neighbours.
  */
 export function TemplateCard({ template, locale }: { template: TemplateSummary; locale: Locale }) {
   const t = STRINGS[locale];
-  const author = template.author.name || t.common.anonymous;
+  const authed = useAuthStatus() === 'authed';
   return (
     <article className="area-card">
       <TemplatePreview tiles={template.preview} locale={locale} className="area-card-preview" />
@@ -28,7 +31,7 @@ export function TemplateCard({ template, locale }: { template: TemplateSummary; 
         </h3>
         <p className="area-card-meta">
           <span className="area-card-author">
-            {t.common.by} <bdi>{author}</bdi>
+            {t.common.by} <AuthorName name={template.author.name} handle={template.author.handle} locale={locale} />
           </span>
           <span className="area-likes" aria-label={t.card.likes(template.likes)}>
             <HeartIcon />
@@ -45,6 +48,14 @@ export function TemplateCard({ template, locale }: { template: TemplateSummary; 
               </li>
             ))}
           </ul>
+        )}
+        {authed && (
+          <AddToCollection
+            templateId={template.id}
+            templateName={template.name}
+            locale={locale}
+            className="area-card-collect"
+          />
         )}
       </div>
     </article>

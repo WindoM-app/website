@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/About';
 import { AUTHOR, BLOG_URL, CONTACT_EMAIL, GITHUB_URL, PROJECT_PAGE, STORE_URL } from '../lib/site';
 
 /**
@@ -13,14 +14,9 @@ import { AUTHOR, BLOG_URL, CONTACT_EMAIL, GITHUB_URL, PROJECT_PAGE, STORE_URL } 
  * It names no employer and gives no user numbers, because neither is the
  * extension's to state.
  */
-export function About() {
+function Body() {
   return (
-    <DocsLayout
-      path="/about"
-      eyebrow="About"
-      title="About WindoM and its author"
-      subtitle="Made by one person, open source, and described in the open"
-    >
+    <>
       <h2>Who makes WindoM</h2>
       <p>
         WindoM is made by{' '}
@@ -71,6 +67,15 @@ export function About() {
           how to reach the author at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </li>
       </ul>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'About',
+  title: 'About WindoM and its author',
+  subtitle: 'Made by one person, open source, and described in the open',
+  Body,
+};
+
+export const About = docsPage('/about', { en, he });

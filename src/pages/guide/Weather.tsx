@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../../components/DocsPage';
+import { doc as he } from '../he/guide/Weather';
 
 /**
  * The guide page for one feature: Weather.
@@ -8,9 +9,9 @@ import { DocsLayout } from '../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. The Hebrew page mirrors it.
  */
-export function Weather() {
+function Body() {
   return (
-    <DocsLayout path="/guide/weather" eyebrow="User Guide" title="Weather Widget">
+    <>
       <h2>Overview</h2>
 
       <p>
@@ -194,6 +195,14 @@ export function Weather() {
       <p>
         Back to the <Link to="/guide">User Guide</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'User Guide',
+  title: 'Weather Widget',
+  Body,
+};
+
+export const Weather = docsPage('/guide/weather', { en, he });

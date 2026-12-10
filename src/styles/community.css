@@ -142,3 +142,17 @@
 .hub-share li {
   margin-block-end: var(--s-2);
 }
+
+/* The name's link covers the card; the owner's link sits above it. */
+.hub-collection {
+  position: relative;
+}
+
+.hub-collection:hover {
+  border-color: var(--border-strong);
+}
+
+.hub-collection:has(.hub-collection-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

@@ -1,4 +1,4 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { GITHUB_URL, STORE_URL } from '../../lib/site';
 import { Link } from 'react-router';
 
@@ -12,9 +12,9 @@ import { Link } from 'react-router';
  * "Settings → Apps → Calendar" has to match the English interface the
  * extension actually shows.
  */
-export function Support() {
+function Body() {
   return (
-    <DocsLayout path="/he/support" eyebrow="עזרה" title="תמיכה" subtitle="פתרונות לתקלות שבאמת קורות" dir="rtl">
+    <>
       <p>
         רוב התקלות ב-WindoM נופלות לאחת מכמה קטגוריות. כדאי לנסות קודם את הפתרון המתאים למטה. אם שום דבר לא עוזר,{' '}
         <a href={`${GITHUB_URL}/issues/new`}>אפשר לפתוח issue ב-GitHub</a> - או לעבור ל
@@ -188,6 +188,13 @@ export function Support() {
         <a href={STORE_URL}>Chrome Web Store</a> נקראים, אם כי GitHub הוא הדרך המהירה יותר - בחנות אין אפשרות להשיב
         בשאלת המשך.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'עזרה',
+  title: 'תמיכה',
+  subtitle: 'פתרונות לתקלות שבאמת קורות',
+  Body,
+};

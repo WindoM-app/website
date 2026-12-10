@@ -1,17 +1,11 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL, SITE } from '../../lib/site';
 
 /** Hebrew accessibility statement. Mirrors `pages/Accessibility.tsx`; keep the two in step. */
-export function Accessibility() {
+function Body() {
   return (
-    <DocsLayout
-      path="/he/accessibility"
-      eyebrow="משפטי"
-      title="הצהרת נגישות"
-      subtitle="עודכן לאחרונה: 9 בנובמבר 2026"
-      dir="rtl"
-    >
+    <>
       <p>
         {SITE.name} הוא תוסף חינמי בקוד פתוח ל-Chrome, והאתר הזה מתאר אותו. הוא נוצר בידי יחיד, יהודה בריסקמן, שרוצה
         שכמה שיותר אנשים יוכלו להשתמש בו, ובהם אנשים עם מוגבלויות.
@@ -40,6 +34,13 @@ export function Accessibility() {
         הצהרה זו עודכנה לאחרונה ב-9 בנובמבר 2026. הנוסח האנגלי הוא הקובע ונמצא בכתובת{' '}
         <Link to="/accessibility">/accessibility</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'משפטי',
+  title: 'הצהרת נגישות',
+  subtitle: 'עודכן לאחרונה: 9 בנובמבר 2026',
+  Body,
+};

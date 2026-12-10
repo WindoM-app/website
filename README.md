@@ -22,6 +22,10 @@ npm run dev
 | `bash scripts/verify-dist.sh` | Every public URL still exists |
 | `npm run audit:overflow` | No horizontal overflow at any scroll position (needs Playwright Chromium) |
 
+## Two languages, one component
+
+Each route has one component taking `locale`. The landing page reads every word from `src/pages/home/strings.ts`; documentation pages are built by `docsPage()` (`src/components/DocsPage.tsx`) from an English body in `src/pages/` and a Hebrew one in `src/pages/he/`. `src/pages/parity.spec.tsx` fails when the two outlines drift.
+
 ## Community area (`src/area/`)
 
 `/templates` (open gallery), `/templates/:id`, `/signin` and `/account`, English and Hebrew. These are client-rendered against the WindoM API: the build prerenders only the shell, title and meta (sign-in and account are `noindex` and not in the sitemap), and `/templates/:id` is drawn by the router from the 404 shell, since no file exists per template.
@@ -36,6 +40,6 @@ Merging to `main` does **not** deploy. Publishing is a tag: after looking at the
 
 ## Things that must be edited by hand
 
-When the product changes, mirror it here: env vars (`src/lib/env-reference.ts` and the Local Setup pages), features (`src/data/features.ts`), and the glass styles/time helpers noted in their file headers.
+When the product changes, mirror it here: env vars (`src/lib/env-reference.ts` and the Local Setup pages), features (`src/data/features.ts` and the Hebrew list in `src/pages/home/strings.ts`), and the glass styles/time helpers noted in their file headers.
 
 MIT licensed. See [CONTRIBUTING](https://github.com/WindoM-app/windom/blob/main/CONTRIBUTING.md) and the org [security policy](https://github.com/WindoM-app/.github/blob/main/SECURITY.md).

@@ -102,10 +102,11 @@ describe('Community hub', () => {
     expect(heading('Share your layout')).toBeTruthy();
   });
 
-  it('never links to pages that do not exist yet', async () => {
+  it('links collection cards, public owners and the collections page', async () => {
     const { container } = hub();
-    await screen.findByText('Quiet mornings');
-    expect(hrefs(container).filter((h) => /\/(collections|u|tags)(\/|$|\?)/.test(h))).toEqual([]);
+    expect((await screen.findByRole('link', { name: 'Quiet mornings' })).getAttribute('href')).toBe('/collections/c1');
+    expect(screen.getByRole('link', { name: 'Noa' }).getAttribute('href')).toBe('/u/noa');
+    expect(hrefs(container)).toContain('/collections');
   });
 
   it('drops the sections an older backend does not have, without an error', async () => {

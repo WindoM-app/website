@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Accessibility';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL, SITE } from '../lib/site';
 
@@ -11,14 +12,9 @@ import { CONTACT_EMAIL, SITE } from '../lib/site';
  * running separately; update the conformance paragraph and the date only after
  * it has finished, never before. Hebrew twin: pages/he/Accessibility.tsx.
  */
-export function Accessibility() {
+function Body() {
   return (
-    <DocsLayout
-      path="/accessibility"
-      eyebrow="Legal"
-      title="Accessibility Statement"
-      subtitle="Last updated: November 9, 2026"
-    >
+    <>
       <p>
         {SITE.name} is a free, open-source Chrome extension and this website describes it. It is made by one individual,
         Yehuda Briskman, who wants it to be usable by as many people as possible, including people with disabilities.
@@ -48,6 +44,15 @@ export function Accessibility() {
         This statement was last updated on November 9, 2026. The English version governs; a Hebrew version is at{' '}
         <Link to="/he/accessibility">/he/accessibility</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Legal',
+  title: 'Accessibility Statement',
+  subtitle: 'Last updated: November 9, 2026',
+  Body,
+};
+
+export const Accessibility = docsPage('/accessibility', { en, he });

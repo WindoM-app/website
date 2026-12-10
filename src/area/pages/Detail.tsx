@@ -8,20 +8,21 @@ import { AreaLayout } from '../components/AreaLayout';
 import { ErrorState } from '../components/States';
 import { HeartIcon } from '../components/TemplateCard';
 import { TemplatePreview } from '../components/TemplatePreview';
-import { VerifyNotice } from '../components/VerifyNotice';
+import { ActionError } from '../components/ActionError';
+import { AddToCollection } from '../components/AddToCollection';
+import { AuthorName } from '../components/AuthorName';
+import { ReportForm } from '../components/ReportForm';
 import { formatCount, formatDate, messageFor } from '../format';
 import { useBootstrappedAuth, useCopy } from '../hooks';
 import { areaPath } from '../paths';
 import { STRINGS } from '../strings';
-import type { ReportReason, TemplateData, TemplateDetail } from '../types';
+import type { TemplateData, TemplateDetail } from '../types';
 
 type Load =
   | { status: 'loading' }
   | { status: 'ready'; template: TemplateDetail }
   | { status: 'missing' }
   | { status: 'error'; error: unknown };
-
-const REASONS: ReportReason[] = ['spam', 'offensive', 'broken', 'other'];
 
 /** `/templates/:id`: the large preview, what the template does, and the ways to take it into WindoM. */
 export function Detail({ locale }: { locale: Locale }) {
@@ -97,7 +98,7 @@ export function Detail({ locale }: { locale: Locale }) {
 
 function DetailBody({ template, locale }: { template: TemplateDetail; locale: Locale }) {
   const t = STRINGS[locale];
-  const author = template.author.name || t.common.anonymous;
+  const authed = useBootstrappedAuth() === 'authed';
   const off = template.off ?? [];
   const here = areaPath(locale, `/templates/${encodeURIComponent(template.id)}`);
   const link = `${SITE.origin}${here}`;
@@ -110,7 +111,7 @@ function DetailBody({ template, locale }: { template: TemplateDetail; locale: Lo
 
       <div className="area-detail-info">
         <p className="area-detail-meta">
-          {t.detail.by} <bdi>{author}</bdi>
+          {t.detail.by} <AuthorName name={template.author.name} handle={template.author.handle} locale={locale} />
           <span aria-hidden="true"> · </span>
           <span>
             {t.detail.shared} {formatDate(template.createdAt, locale)}
@@ -161,6 +162,7 @@ function DetailBody({ template, locale }: { template: TemplateDetail; locale: Lo
 
         <div className="area-actions">
           <LikeButton template={template} locale={locale} />
+          {authed && <AddToCollection templateId={template.id} templateName={template.name} locale={locale} />}
           <ShareLink link={link} locale={locale} />
         </div>
       </div>
@@ -169,7 +171,12 @@ function DetailBody({ template, locale }: { template: TemplateDetail; locale: Lo
         <ApplyPanel id={template.id} locale={locale} />
         <div className="area-more-actions">
           <JsonView id={template.id} locale={locale} />
-          <ReportForm id={template.id} locale={locale} />
+          <ReportForm
+            locale={locale}
+            title={t.detail.reportTitle}
+            already={t.detail.reportAlready}
+            send={(reason) => api.report(template.id, reason)}
+          />
         </div>
       </div>
     </div>
@@ -272,16 +279,6 @@ function LikeButton({ template, locale }: { template: TemplateDetail; locale: Lo
   );
 }
 
-/** A like or report that failed. An unverified address gets the explanation and the resend. */
-function ActionError({ error, locale }: { error: unknown; locale: Locale }) {
-  if (error instanceof ApiError && error.code === 'EMAIL_NOT_VERIFIED') return <VerifyNotice locale={locale} alert />;
-  return (
-    <p className="area-inline-error" role="alert">
-      {messageFor(error, locale)}
-    </p>
-  );
-}
-
 function ApplyPanel({ id, locale }: { id: string; locale: Locale }) {
   const t = STRINGS[locale];
   const { copied, copy } = useCopy();
@@ -358,89 +355,6 @@ function JsonView({ id, locale }: { id: string; locale: Locale }) {
             <p role="status">{t.detail.jsonLoading}</p>
           )}
         </div>
-      )}
-    </div>
-  );
-}
-
-function ReportForm({ id, locale }: { id: string; locale: Locale }) {
-  const t = STRINGS[locale];
-  const status = useBootstrappedAuth();
-  const location = useLocation();
-  const [open, setOpen] = useState(false);
-  const [reason, setReason] = useState<ReportReason>('spam');
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<'sent' | 'already' | null>(null);
-  const [error, setError] = useState<unknown>(null);
-
-  if (status === 'unknown') {
-    return (
-      <button type="button" className="btn btn-secondary area-btn" disabled>
-        {t.detail.report}
-      </button>
-    );
-  }
-
-  if (status !== 'authed') {
-    return (
-      <Link
-        className="btn btn-secondary area-btn"
-        to={`${areaPath(locale, '/signin')}?next=${encodeURIComponent(location.pathname)}`}
-      >
-        {t.detail.reportSignIn}
-      </Link>
-    );
-  }
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    try {
-      const res = await api.report(id, reason);
-      setResult(res?.alreadyReported ? 'already' : 'sent');
-    } catch (err) {
-      setError(err);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <div className="area-disclosure">
-      <button
-        type="button"
-        className="btn btn-secondary area-btn"
-        aria-expanded={open}
-        aria-controls="report-form"
-        onClick={() => setOpen((v) => !v)}
-      >
-        {t.detail.report}
-      </button>
-      {open && (
-        <form id="report-form" className="area-panel" onSubmit={(e) => void submit(e)}>
-          <h2 className="area-h2">{t.detail.reportTitle}</h2>
-          {result ? (
-            <p role="status">{result === 'sent' ? t.detail.reportThanks : t.detail.reportAlready}</p>
-          ) : (
-            <>
-              <label className="area-field">
-                <span>{t.detail.reportReason}</span>
-                <select value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
-                  {REASONS.map((r) => (
-                    <option key={r} value={r}>
-                      {t.detail.reasons[r]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {error !== null && <ActionError error={error} locale={locale} />}
-              <button type="submit" className="btn btn-primary area-btn" disabled={busy}>
-                {t.detail.reportSend}
-              </button>
-            </>
-          )}
-        </form>
       )}
     </div>
   );

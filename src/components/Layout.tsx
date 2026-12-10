@@ -2,6 +2,35 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { STORE_URL, GITHUB_URL, CONTACT_EMAIL, AUTHOR } from '../lib/site';
 import { SiteNav } from './SiteNav';
+import { areaPath } from '../area/paths';
+import type { Locale } from '../routes';
+
+/** The shell's own words. */
+const T: Record<
+  Locale,
+  Record<'skip' | 'home' | 'guide' | 'about' | 'local' | 'privacy' | 'terms' | 'accessibility', string>
+> = {
+  en: {
+    skip: 'Skip to content',
+    home: 'Home',
+    guide: 'User Guide',
+    about: 'About',
+    local: 'Local Setup',
+    privacy: 'Privacy',
+    terms: 'Terms',
+    accessibility: 'Accessibility',
+  },
+  he: {
+    skip: 'דילוג לתוכן',
+    home: 'דף הבית',
+    guide: 'המדריך למשתמש',
+    about: 'אודות',
+    local: 'הרצה מקומית',
+    privacy: 'פרטיות',
+    terms: 'תנאי שימוש',
+    accessibility: 'נגישות',
+  },
+};
 
 interface LayoutProps {
   children: ReactNode;
@@ -13,8 +42,8 @@ interface LayoutProps {
   subtitle?: ReactNode;
   /** Landing page suppresses the back link and the header padding. */
   variant?: 'home' | 'page';
-  /** Hebrew pages set this so the shell mirrors with the content. */
-  dir?: 'ltr' | 'rtl';
+  /** Hebrew pages set this: the shell's own words, and the direction it mirrors to. */
+  locale?: Locale;
 }
 
 /**
@@ -24,17 +53,19 @@ interface LayoutProps {
  * all five pages, so a change to any of them meant five edits and usually got
  * four. The legal pages alone shared about 91% of their CSS.
  */
-export function Layout({ children, eyebrow, title, subtitle, variant = 'page', dir = 'ltr' }: LayoutProps) {
+export function Layout({ children, eyebrow, title, subtitle, variant = 'page', locale = 'en' }: LayoutProps) {
+  const t = T[locale];
+  const to = (path: string) => areaPath(locale, path);
   return (
-    <div dir={dir}>
+    <div dir={locale === 'he' ? 'rtl' : 'ltr'}>
       <a className="skip-link" href="#content">
-        Skip to content
+        {t.skip}
       </a>
       <div className="ambient" aria-hidden="true" />
 
       {/* The home page names itself so the bar can offer its Hebrew twin; the
           other pages here are not in the route table's twin pairs. */}
-      <SiteNav current={variant === 'home' ? '/' : undefined} />
+      <SiteNav current={variant === 'home' ? (locale === 'he' ? '/he' : '/') : undefined} locale={locale} />
 
       {variant === 'page' && (
         <header className="page-header">
@@ -65,20 +96,20 @@ export function Layout({ children, eyebrow, title, subtitle, variant = 'page', d
               the site reloaded the whole document and flipped the address bar
               to the legacy shape mid-session. */}
           <nav aria-label="Footer">
-            <Link to="/">Home</Link>
-            <Link to="/guide">User Guide</Link>
-            <Link to="/about">About</Link>
-            <Link to="/local-setup">Local Setup</Link>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-            <Link to="/accessibility">Accessibility</Link>
+            <Link to={locale === 'he' ? '/he' : '/'}>{t.home}</Link>
+            <Link to={to('/guide')}>{t.guide}</Link>
+            <Link to={to('/about')}>{t.about}</Link>
+            <Link to={to('/local-setup')}>{t.local}</Link>
+            <Link to={to('/privacy')}>{t.privacy}</Link>
+            <Link to={to('/terms')}>{t.terms}</Link>
+            <Link to={to('/accessibility')}>{t.accessibility}</Link>
             <a href={STORE_URL}>Chrome Web Store</a>
             <a href={GITHUB_URL}>GitHub</a>
           </nav>
           <p>
             MIT License © {new Date().getFullYear()}{' '}
             <a href={AUTHOR.url} rel="author">
-              {AUTHOR.name}
+              {locale === 'he' ? AUTHOR.nameHe : AUTHOR.name}
             </a>{' '}
             &nbsp;·&nbsp; <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </p>

@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/LocalSetup';
 import { EnvTable } from '../components/EnvTable';
 import { EXAMPLE_ENV } from '../lib/env-reference';
 import { NODE_MIN_VERSION } from '../lib/site';
@@ -7,9 +8,9 @@ import { NODE_MIN_VERSION } from '../lib/site';
  * reference table is the authoritative list of what the backend needs to boot,
  * so it is reproduced rather than summarised.
  */
-export function LocalSetup() {
+function Body() {
   return (
-    <DocsLayout path="/local-setup" eyebrow="Developer Guide" title="Running WindoM locally">
+    <>
       <h2 id="extension-only">
         Option A - Extension Only <span className="badge">Recommended to start</span>
       </h2>
@@ -207,6 +208,14 @@ export function LocalSetup() {
       <pre>
         <code>{EXAMPLE_ENV('en')}</code>
       </pre>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Developer Guide',
+  title: 'Running WindoM locally',
+  Body,
+};
+
+export const LocalSetup = docsPage('/local-setup', { en, he });

@@ -1,4 +1,4 @@
-import { DocsLayout } from '../../components/DocsLayout';
+import type { DocsDoc } from '../../components/DocsPage';
 import { EnvTable } from '../../components/EnvTable';
 import { EXAMPLE_ENV } from '../../lib/env-reference';
 import { NODE_MIN_VERSION } from '../../lib/site';
@@ -11,9 +11,9 @@ import { NODE_MIN_VERSION } from '../../lib/site';
  * environment table comes from the same shared list the English page renders,
  * so the two cannot drift.
  */
-export function LocalSetup() {
+function Body() {
   return (
-    <DocsLayout path="/he/local-setup" eyebrow="מדריך למפתחים" title="הרצת WindoM מקומית" dir="rtl">
+    <>
       <h2 id="extension-only">
         אפשרות א׳ - התוסף בלבד <span className="badge">מומלץ להתחלה</span>
       </h2>
@@ -222,6 +222,12 @@ export function LocalSetup() {
       <pre>
         <code>{EXAMPLE_ENV('he')}</code>
       </pre>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למפתחים',
+  title: 'הרצת WindoM מקומית',
+  Body,
+};

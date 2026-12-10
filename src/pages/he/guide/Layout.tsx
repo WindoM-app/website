@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: סידור הווידג'טים ברשת של הלשונית החדשה.
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * extension shows (Settings, Templates, Arrange widgets, the toolbar buttons
  * and the sidebar section names) stay in English, as on the other Hebrew pages.
  */
-export function Layout() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/layout" eyebrow="מדריך למשתמש" title="סידור ווידג'טים" dir="rtl">
+    <>
       <h2>סקירה</h2>
       <p>
         הלשונית החדשה היא רשת שממלאת את החלון: 32 עמודות ו-18 שורות, או 16 שורות כשהחלון נמוך. לכל ווידג'ט יש תאים משלו,
@@ -190,6 +190,12 @@ export function Layout() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: "סידור ווידג'טים",
+  Body,
+};

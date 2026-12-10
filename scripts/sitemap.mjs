@@ -70,8 +70,10 @@ ${urls.join('\n')}
 
 /**
  * The page component a route renders, by the convention the route table
- * follows: `/` -> pages/Home.tsx, `/he` -> pages/he/Home.tsx,
- * `/he/guide/tab-sidebar` -> pages/he/guide/TabSidebar.tsx. A route that breaks
+ * follows: `/guide` -> pages/Guide.tsx,
+ * `/he/guide/tab-sidebar` -> pages/he/guide/TabSidebar.tsx (the Hebrew body of a
+ * documentation page). A page whose two languages share one component is dated
+ * by that file: `/` and `/he` both -> pages/Home.tsx. A route that breaks
  * the convention fails the build here rather than shipping without a date.
  */
 function sourceOf(path) {
@@ -84,7 +86,9 @@ function sourceOf(path) {
         .split('-')
         .map((w) => w[0].toUpperCase() + w.slice(1))
         .join('');
-  return resolve(siteRoot, 'src/pages', ...segments, `${name}.tsx`);
+  const file = resolve(siteRoot, 'src/pages', ...segments, `${name}.tsx`);
+  if (existsSync(file) || segments[0] !== 'he') return file;
+  return resolve(siteRoot, 'src/pages', ...segments.slice(1), `${name}.tsx`);
 }
 
 /**

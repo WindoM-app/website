@@ -3,6 +3,11 @@ import { auth as sharedAuth, type Auth } from './auth.ts';
 import { ApiError, errorFrom, send } from './errors.ts';
 import type {
   ActivityEvent,
+  CollectionDetail,
+  CollectionInput,
+  CreatorProfile,
+  OwnCollection,
+  ProfileUpdate,
   CollectionSummary,
   EditBody,
   MeProfile,
@@ -105,8 +110,37 @@ export function createClient(options: ClientOptions) {
       );
     },
     listTags: (signal?: AbortSignal) => request<{ tags: TagCount[] }>('/tags', { signal }),
-    listCollections: (p: { sort?: Sort; limit?: number }, signal?: AbortSignal) =>
-      request<Page<CollectionSummary>>(`/collections${qs({ sort: p.sort, limit: p.limit })}`, { signal }),
+    listCollections: (p: { sort?: Sort; cursor?: string | null; limit?: number }, signal?: AbortSignal) =>
+      request<Page<CollectionSummary>>(
+        `/collections${qs({ sort: p.sort, cursor: p.cursor ?? undefined, limit: p.limit })}`,
+        { signal },
+      ),
+    getCollection: (cid: string, signal?: AbortSignal) =>
+      request<CollectionDetail>(`/collections/${id(cid)}`, { signal }),
+    getCreator: (handle: string, cursor?: string | null, signal?: AbortSignal) =>
+      request<CreatorProfile>(`/creators/${id(handle)}${qs({ cursor: cursor ?? undefined })}`, { signal }),
+    reportCollection: (cid: string, reason: ReportReason) =>
+      request<{ alreadyReported?: boolean }>(`/collections/${id(cid)}/report`, {
+        method: 'POST',
+        mode: 'authed',
+        body: { reason },
+      }),
+    myCollections: (cursor?: string | null) =>
+      request<Page<OwnCollection>>(`/me/collections${qs({ cursor: cursor ?? undefined, limit: 50 })}`, {
+        mode: 'authed',
+      }),
+    myCollection: (cid: string) => request<CollectionDetail>(`/me/collections/${id(cid)}`, { mode: 'authed' }),
+    createCollection: (body: CollectionInput) =>
+      request<{ id: string }>('/collections', { method: 'POST', mode: 'authed', body }),
+    updateCollection: (cid: string, body: CollectionInput) =>
+      request<{ id: string }>(`/collections/${id(cid)}`, { method: 'PATCH', mode: 'authed', body }),
+    deleteCollection: (cid: string) =>
+      request<{ success: boolean }>(`/collections/${id(cid)}`, { method: 'DELETE', mode: 'authed' }),
+    setCollectionItem: (cid: string, tid: string, included: boolean) =>
+      request<{ inCollection: boolean; itemsCount: number }>(`/collections/${id(cid)}/items/${id(tid)}`, {
+        method: included ? 'PUT' : 'DELETE',
+        mode: 'authed',
+      }),
     getTemplate: (tid: string, signal?: AbortSignal) => request<TemplateDetail>(`/templates/${id(tid)}`, { signal }),
     getTemplateData: (tid: string, signal?: AbortSignal) =>
       request<TemplateData>(`/templates/${id(tid)}/data`, { signal }),
@@ -132,6 +166,9 @@ export function createClient(options: ClientOptions) {
 
     me: () => request<MeProfile>('/me', { mode: 'authed' }),
     rename: (name: string) => request<MeProfile>('/me', { method: 'PATCH', mode: 'authed', body: { name } }),
+    updateProfile: (body: ProfileUpdate) => request<MeProfile>('/me', { method: 'PATCH', mode: 'authed', body }),
+    changeEmail: (newEmail: string, currentPassword: string) =>
+      request<{ ok: boolean }>('/me/email', { method: 'POST', mode: 'authed', body: { newEmail, currentPassword } }),
     sessions: async () => (await request<{ sessions: SessionInfo[] }>('/me/sessions', { mode: 'authed' })).sessions,
     revokeSession: (sid: string) =>
       request<void>(`/me/sessions/${id(sid)}`, { method: 'DELETE', mode: 'authed', parse: 'none' }),

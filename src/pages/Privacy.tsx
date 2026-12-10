@@ -1,4 +1,5 @@
-import { DocsLayout } from '../components/DocsLayout';
+import { docsPage, type DocsDoc } from '../components/DocsPage';
+import { doc as he } from './he/Privacy';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '../lib/site';
 
@@ -10,9 +11,9 @@ import { CONTACT_EMAIL } from '../lib/site';
  * needs a lawyer's review. Every factual claim here should be re-checked against
  * the code when it changes.
  */
-export function Privacy() {
+function Body() {
   return (
-    <DocsLayout path="/privacy" eyebrow="Legal" title="Privacy Policy" subtitle="Last updated: December 7, 2026">
+    <>
       <p>
         WindoM is a Chrome extension that replaces your new tab page with a personal productivity dashboard. This policy
         explains exactly what data we collect, what stays entirely on your device, and how we use it. We do not
@@ -135,6 +136,13 @@ export function Privacy() {
         template, the reason you chose (spam, offensive, broken or other) and that the report is yours, so that one
         account counts once. Reports are not public and the author does not see who made them. When five different
         accounts have reported a template, it is hidden from the public lists until it has been reviewed.
+      </p>
+      <p>
+        To limit like farming, a like also stores a keyed digest of the network it came from (an IPv4 address, or the
+        /64 block of an IPv6 address), made with a secret only our server holds. The address itself is not stored with
+        the like. The digest is used only to cap how many likes one template takes from one network. It is cleared after
+        30 days by a routine cleanup, removed at once if you withdraw the like or delete your account, and is not part
+        of the data export.
       </p>
       <h3>Removing, deleting and exporting</h3>
       <p>
@@ -403,6 +411,16 @@ export function Privacy() {
           </tr>
           <tr>
             <td>
+              <code>favicon</code>
+            </td>
+            <td>
+              Show the icon of each quick link and history entry from the icons Chrome has already saved. They are read
+              on your device only and nothing is sent anywhere. The separate, optional &ldquo;Get icons from
+              Google&rdquo; switch is different: see Google Favicons in the table of services below.
+            </td>
+          </tr>
+          <tr>
+            <td>
               <code>history</code>
             </td>
             <td>
@@ -530,8 +548,11 @@ export function Privacy() {
             <td>
               <strong>Google Favicons</strong> (<code>google.com/s2/favicons</code>)
             </td>
-            <td>Domain name</td>
-            <td>Fetch favicon icons for quick links</td>
+            <td>The hostnames of your quick links and history entries</td>
+            <td>
+              Fetch their icons from Google, only if you turn on &ldquo;Get icons from Google&rdquo; in the quick links
+              settings (off by default)
+            </td>
           </tr>
           <tr>
             <td>
@@ -569,7 +590,10 @@ export function Privacy() {
               <strong>Email delivery</strong> (an SMTP provider)
             </td>
             <td>Your email address and the text of the message</td>
-            <td>Send the verification and password-reset emails, and nothing else. No marketing email is ever sent.</td>
+            <td>
+              Send the verification, password-reset and email-change messages, and nothing else. No marketing email is
+              ever sent.
+            </td>
           </tr>
         </tbody>
       </table>
@@ -613,6 +637,10 @@ export function Privacy() {
           <tr>
             <td>Community templates you published, your likes and your reports</td>
             <td>Until you delete the template, or until you delete the account</td>
+          </tr>
+          <tr>
+            <td>The network digest stored with a like</td>
+            <td>Cleared after 30 days</td>
           </tr>
           <tr>
             <td>Handle, bio and collections</td>
@@ -705,6 +733,15 @@ export function Privacy() {
         reach out at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. More ways to reach us are on the{' '}
         <Link to="/contact">contact page</Link>.
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+const en: DocsDoc = {
+  eyebrow: 'Legal',
+  title: 'Privacy Policy',
+  subtitle: 'Last updated: December 7, 2026',
+  Body,
+};
+
+export const Privacy = docsPage('/privacy', { en, he });

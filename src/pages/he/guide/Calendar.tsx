@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { DocsLayout } from '../../../components/DocsLayout';
+import type { DocsDoc } from '../../../components/DocsPage';
 
 /**
  * The Hebrew guide page for one feature: הציגו את היום ומה שמגיע מ-Google Calendar בסרגל הצד של WindoM, לקריאה בלבד..
@@ -8,9 +8,9 @@ import { DocsLayout } from '../../../components/DocsLayout';
  * and description to be found by. The copy is the guide's own section, moved
  * verbatim. Mirrors the English page of the same name.
  */
-export function Calendar() {
+function Body() {
   return (
-    <DocsLayout path="/he/guide/calendar" eyebrow="מדריך למשתמש" title="חיבור Google Calendar" dir="rtl">
+    <>
       <h2>סקירה</h2>
 
       <p>
@@ -165,6 +165,12 @@ export function Calendar() {
       <p>
         חזרה אל <Link to="/he/guide">המדריך למשתמש</Link>
       </p>
-    </DocsLayout>
+    </>
   );
 }
+
+export const doc: DocsDoc = {
+  eyebrow: 'מדריך למשתמש',
+  title: 'חיבור Google Calendar',
+  Body,
+};
