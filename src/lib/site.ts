@@ -110,8 +110,10 @@ export const FEATURES = [
   'Search to Google, Bing, DuckDuckGo or Brave',
   'Daily quote',
   'Open tabs sidebar and recent pages',
-  'Layout templates: Minimal, Deep Focus, Dashboard',
+  'Drag-and-resize widget grid',
+  'Layout templates: built-in, your own and community-shared',
+  'Ready-made Spotify playlists with no account',
   'Live stocks and crypto',
-  'Google Calendar, Spotify and GitHub with a free account',
+  'Google Calendar, Gmail and GitHub with a free account',
   'Settings sync across browsers',
 ] as const;

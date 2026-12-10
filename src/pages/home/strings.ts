@@ -52,6 +52,7 @@ export interface HomeStrings {
     local: string;
     compat: string;
   };
+  layout: { eyebrow: string; title: AccentTitle; body: string; alt: string; caption: string };
   sidebar: { eyebrow: string; title: AccentTitle; body: string; alt: string; caption: string };
   settings: { eyebrow: string; title: AccentTitle; body: string; alt: string; caption: string };
   rest: { eyebrow: string; title: AccentTitle; features: Feature[] };
@@ -74,7 +75,7 @@ const en: HomeStrings = {
     eyebrow: 'Chrome extension',
     line1: 'A new tab',
     line2: 'worth opening.',
-    lede: 'Your calendar, the weather and what you meant to do today - waiting on the tab you already open fifty times a day, on a wallpaper that moves with the hour.',
+    lede: 'Your layout, your music and your wallpaper, with the calendar, the weather and what you meant to do today - on the tab you already open fifty times a day.',
     add: 'Add to Chrome',
     see: 'See what it does',
     specLabel: 'What it shows',
@@ -104,6 +105,13 @@ const en: HomeStrings = {
     guide: 'User Guide',
     local: 'Run it locally',
     compat: 'Works on Chrome, Arc, Brave, Edge and any Chromium-based browser.',
+  },
+  layout: {
+    eyebrow: 'Your layout',
+    title: { before: 'Put it ', accent: 'where you want it' },
+    body: 'Drag a widget to move it, drop it on another to swap them, pull its corner to resize. Start from a template, save your own, or apply one that someone else shared.',
+    alt: 'The WindoM layout editor: the Spotify player, clock, finance, quote and quick links widgets, each outlined and labelled, with an editing bar below',
+    caption: 'Arranging widgets on the new tab.',
   },
   sidebar: {
     eyebrow: 'One panel',
@@ -139,8 +147,8 @@ const en: HomeStrings = {
   },
   trust: {
     title: { before: 'No tracking. ', accent: 'Ever.' },
-    lede: 'WindoM does not track you. There is no analytics, no telemetry and no advertising. Your data stays in your browser unless you explicitly connect an account.',
-    pills: ['Open Source', 'MIT License', 'No Telemetry', 'No Ads', 'Self-hostable', 'Account Optional'],
+    lede: 'WindoM has no analytics and no advertising. Your settings stay in your browser until you sign in; the privacy policy lists what each feature sends, and what the server logs.',
+    pills: ['Open Source', 'MIT License', 'No Analytics', 'No Ads', 'Self-hostable', 'Account Optional'],
   },
   faq: {
     eyebrow: 'FAQ',
@@ -148,7 +156,7 @@ const en: HomeStrings = {
     items: [
       {
         q: 'Do I need an account?',
-        a: 'No. The clock, backgrounds, weather, todos, quick links, quotes, search and focus mode all work with no account at all. An account is only needed for Google Calendar, Spotify and GitHub, because those have to authenticate with their own providers.',
+        a: 'No. The clock, backgrounds, weather, todos, quick links, quotes, search, focus mode, ready-made Spotify playlists and browsing shared templates all work without one. A free account is for Google Calendar, Gmail, GitHub, publishing templates and syncing settings between browsers.',
       },
       {
         q: 'Does it work offline?',
@@ -156,7 +164,7 @@ const en: HomeStrings = {
       },
       {
         q: 'Does it track me?',
-        a: 'No analytics, no telemetry, no ads. Your settings live in Chrome storage. If you create an account, settings sync through the backend so they follow you between devices - nothing else is collected.',
+        a: 'No analytics and no ads. Your settings live in Chrome storage. If you create an account, the server stores what that account needs, such as synced settings and connected services, and keeps logs to find faults and abuse. The privacy policy lists all of it.',
       },
       {
         q: 'Which browsers work?',
@@ -188,7 +196,7 @@ const he: HomeStrings = {
     eyebrow: 'תוסף ל-Chrome',
     line1: 'לשונית חדשה',
     line2: 'ששווה לפתוח.',
-    lede: 'היומן, מזג האוויר ומה שתכננתם לעשות היום - מחכים בלשונית שאתם ממילא פותחים חמישים פעם ביום, על רקע שמשתנה עם השעה.',
+    lede: 'הפריסה, המוזיקה והרקע שלכם, יחד עם היומן, מזג האוויר ומה שתכננתם לעשות היום - בלשונית שאתם ממילא פותחים חמישים פעם ביום.',
     add: 'הוספה ל-Chrome',
     see: 'מה אפשר לעשות עם זה',
     specLabel: 'מה מוצג',
@@ -238,6 +246,13 @@ const he: HomeStrings = {
     local: 'הרצה מקומית',
     compat: 'עובד ב-Chrome, Arc, Brave, Edge ובכל דפדפן מבוסס Chromium.',
   },
+  layout: {
+    eyebrow: 'הפריסה שלכם',
+    title: { before: 'כל דבר ', accent: 'איפה שנוח לכם' },
+    body: 'גוררים ווידג׳ט כדי להזיז אותו, מניחים אותו על אחר כדי להחליף ביניהם, ומושכים בפינה כדי לשנות גודל. אפשר להתחיל מתבנית, לשמור תבנית משלכם, או להחיל תבנית שמישהו אחר שיתף.',
+    alt: 'עורך הפריסה של WindoM: נגן Spotify, שעון, שוקי הון, ציטוט וקישורים מהירים, כל אחד מסומן במסגרת ובשם, ומתחתם סרגל עריכה',
+    caption: 'סידור הווידג׳טים בלשונית החדשה.',
+  },
   sidebar: {
     eyebrow: 'פאנל אחד',
     title: { before: 'היום ו', accent: 'מחר', after: ', באותו מקום' },
@@ -256,11 +271,13 @@ const he: HomeStrings = {
     eyebrow: 'יש שם גם',
     title: { before: 'וה', accent: 'דברים השקטים' },
     features: [
+      { title: 'פריסה', detail: 'גוררים, מחליפים ומשנים גודל של ווידג׳טים ברשת.' },
+      { title: 'תבניות', detail: 'מוכנות, שלכם, או כאלה שאחרים שיתפו.' },
       { title: 'שעון וברכה', detail: 'אישיים, ומשתנים לפי שעת היום.' },
       { title: 'מזג אוויר', detail: 'תנאים בזמן אמת מ-Open-Meteo. בלי מפתח API ובלי חשבון.' },
       { title: 'רקעים', detail: 'תמונות מתחלפות מ-Unsplash, או תמונה שלכם.' },
       { title: 'Google Calendar', detail: 'האירועים הקרובים, מסונכרנים לסרגל הצד.' },
-      { title: 'Spotify', detail: 'מה מתנגן, בקרי השמעה והשירים המובילים.' },
+      { title: 'Spotify', detail: 'פלייליסטים בלי חשבון. מתחברים לספרייה שלכם; עם Premium, ההשמעה בתוך הלשונית.' },
       { title: 'פיננסים', detail: 'מניות וקריפטו מ-Yahoo Finance ומ-CoinGecko.' },
       { title: 'GitHub', detail: 'pull requests ו-issues פתוחים מכל המאגרים שלכם.' },
       { title: 'משימות', detail: 'רשימה מקומית שתמיד במרחק לשונית אחת.' },
@@ -291,8 +308,8 @@ const he: HomeStrings = {
   },
   trust: {
     title: { before: 'בלי מעקב. ', accent: 'אף פעם.' },
-    lede: 'WindoM לא עוקב אחריכם. אין אנליטיקה, אין טלמטריה ואין פרסומות. הנתונים נשארים בדפדפן שלכם, אלא אם חיברתם חשבון במפורש.',
-    pills: ['קוד פתוח', 'רישיון MIT', 'בלי טלמטריה', 'בלי פרסומות', 'אפשר לארח עצמאית', 'חשבון לא חובה'],
+    lede: 'ב-WindoM אין אנליטיקה ואין פרסומות. ההגדרות נשארות בדפדפן שלכם עד שאתם מתחברים לחשבון; מדיניות הפרטיות מפרטת מה כל תכונה שולחת ומה השרת רושם ביומנים.',
+    pills: ['קוד פתוח', 'רישיון MIT', 'בלי אנליטיקה', 'בלי פרסומות', 'אפשר לארח עצמאית', 'חשבון לא חובה'],
   },
   faq: {
     eyebrow: 'שאלות ותשובות',
@@ -300,7 +317,7 @@ const he: HomeStrings = {
     items: [
       {
         q: 'צריך חשבון?',
-        a: 'לא. השעון, הרקעים, מזג האוויר, המשימות, הקישורים המהירים, הציטוטים, החיפוש ומצב הפוקוס עובדים בלי שום חשבון. חשבון נדרש רק ל-Google Calendar, ל-Spotify ול-GitHub, כי הם דורשים אימות מול הספקים שלהם.',
+        a: 'לא. השעון, הרקעים, מזג האוויר, המשימות, הקישורים המהירים, הציטוטים, החיפוש, מצב הפוקוס, הפלייליסטים המוכנים של Spotify והעיון בתבניות משותפות עובדים בלי חשבון. חשבון חינמי נדרש ל-Google Calendar, ל-Gmail, ל-GitHub, לפרסום תבניות ולסנכרון הגדרות בין דפדפנים.',
       },
       {
         q: 'זה עובד בלי אינטרנט?',
@@ -308,7 +325,7 @@ const he: HomeStrings = {
       },
       {
         q: 'זה עוקב אחריי?',
-        a: 'אין אנליטיקה, אין טלמטריה ואין פרסומות. ההגדרות שמורות באחסון של Chrome. אם פתחתם חשבון, ההגדרות מסתנכרנות דרך השרת כדי לעבור איתכם בין מכשירים - ושום דבר אחר לא נאסף.',
+        a: 'אין אנליטיקה ואין פרסומות. ההגדרות שמורות באחסון של Chrome. אם פתחתם חשבון, השרת שומר את מה שהחשבון צריך, כמו הגדרות מסונכרנות ושירותים מחוברים, ורושם יומנים כדי לאתר תקלות ושימוש לרעה. הכול מפורט במדיניות הפרטיות.',
       },
       {
         q: 'באילו דפדפנים זה עובד?',
