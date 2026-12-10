@@ -117,7 +117,17 @@ export function Home({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* ── Two beats, each one a real screenshot ──────────────────── */}
+      {/* ── Three beats, each one a real screenshot ────────────────── */}
+      <Beat
+        side="left"
+        eyebrow={t.layout.eyebrow}
+        title={<Accented title={t.layout.title} />}
+        body={t.layout.body}
+        shot="layout"
+        alt={t.layout.alt}
+        caption={t.layout.caption}
+      />
+
       <Beat
         side="right"
         eyebrow={t.sidebar.eyebrow}

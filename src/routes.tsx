@@ -143,7 +143,7 @@ export const ROUTES: SiteRoute[] = [
     locale: 'en',
     title: 'WindoM - a new tab worth opening',
     description:
-      'WindoM replaces the Chrome new tab with your calendar, the weather, todos and markets, on a wallpaper that moves with the hour.',
+      'A Chrome new tab you arrange yourself: Spotify, calendar, weather, tasks and markets in glass widgets over your wallpaper.',
     twinOf: '/',
   },
   {
@@ -152,7 +152,7 @@ export const ROUTES: SiteRoute[] = [
     locale: 'he',
     title: 'WindoM - לשונית חדשה ששווה לפתוח',
     description:
-      'WindoM מחליף את הלשונית החדשה ב-Chrome בשעון, מזג אוויר, משימות, קישורים מהירים, פוקוס, ציטוט יומי ומחירי שוק. תוסף חינמי בקוד פתוח מאת יהודה בריסקמן.',
+      'לשונית חדשה ל-Chrome שמסדרים לבד: Spotify, יומן, מזג אוויר, משימות ושוק ההון בווידג׳טים מזכוכית על הרקע שלכם. תוסף חינמי בקוד פתוח מאת יהודה בריסקמן.',
     twinOf: '/',
   },
   {

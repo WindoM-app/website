@@ -6,6 +6,7 @@
  * reserve the space and the text below jumps when the image arrives (CLS).
  */
 export const SHOTS = {
+  layout: { src: '/images/shot-layout.webp', width: 1200, height: 571 },
   settings: { src: '/images/shot-settings.webp', width: 1200, height: 949 },
   sidebar: { src: '/images/shot-sidebar.webp', width: 1200, height: 747 },
 } as const;

@@ -14,11 +14,16 @@ export interface Feature {
 }
 
 export const FEATURES: Feature[] = [
+  { title: 'Layout', detail: 'Drag, swap and resize widgets on a grid.' },
+  { title: 'Templates', detail: 'Built-in, your own, or ones other people shared.' },
   { title: 'Clock & Greeting', detail: 'Personalised, and it adapts to the time of day.' },
   { title: 'Weather', detail: 'Live conditions via Open-Meteo. No API key, no account.' },
   { title: 'Backgrounds', detail: 'Unsplash rotation, or upload your own image.' },
   { title: 'Google Calendar', detail: 'Your upcoming events, synced to the sidebar.' },
-  { title: 'Spotify', detail: 'Now playing, playback controls and your top tracks.' },
+  {
+    title: 'Spotify',
+    detail: 'Playlists with no account. Sign in for your library; with Premium, it plays in the tab.',
+  },
   { title: 'Finance', detail: 'Stocks and crypto from Yahoo Finance and CoinGecko.' },
   { title: 'GitHub', detail: 'Open pull requests and issues across your repositories.' },
   { title: 'Todos', detail: 'A local task list that is always one tab away.' },
